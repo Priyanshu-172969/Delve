@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h2>Log in</h2>
+<p>To continue learning with DELVE.</p>
+<form method = "POST" action = "{{url_for('auth.login')}}">  
+{% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+{% endif %}
+
+<div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" value="{{ email or '' }}" class="form-control" name="email" id="email" aria-describedby="emailHelp" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" class="form-control" name="password" id="password" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Login</button>
+</form> 
+<p>Don't have an account? <a href = "{{url_for('auth.register')}}">Register</a></p>
+{% endblock %}

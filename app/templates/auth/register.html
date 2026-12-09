@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+{% block title %}Registration{% endblock %}
+
+{% block content %}
+
+{% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+{% endif %}
+
+<form method="POST" action = "{{url_for('auth.register')}}">
+    
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" value="{{ username or '' }}" class="form-control" name = "username" id="username">
+    </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" value="{{ email or '' }}" class="form-control" name="email" id="email" aria-describedby="emailHelp">
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" class="form-control" name="password" id="password">
+  </div>
+  <div class="mb-3">
+    <label for="confirm_password" class="form-label">Confirm Password</label>
+    <input type="password" class="form-control" name="confirm_password" id="confirm_password">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Register</button>
+</form>
+
+<p>Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+
+{% endblock %}
