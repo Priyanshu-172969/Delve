@@ -1,0 +1,216 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Configure Quiz | DELVE
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <p class="text-primary fw-semibold mb-2">
+            TEST YOUR KNOWLEDGE
+        </p>
+
+        <h1 class="fw-bold">Create Your Quiz</h1>
+
+        <p class="text-muted">
+            Choose your subject and customize your learning experience.
+        </p>
+    </div>
+
+
+    <!-- Configuration Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+
+                    <h4 class="fw-bold mb-4">
+                        Quiz Configuration
+                    </h4>
+
+                    <!-- Error Message -->
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Success Message -->
+                    {% if success %}
+                        <div class="alert alert-success" role="alert">
+                            {{ success }}
+                        </div>
+                    {% endif %}
+
+
+                    <form method="POST"
+                          action="{{ url_for('quizzes.create') }}">
+
+                        <!-- Category Selection -->
+                        <div class="mb-4">
+
+                            <label for="category"
+                                   class="form-label fw-semibold">
+                                Select Biotechnology Category
+                            </label>
+
+                            <select class="form-select"
+                                    id="category"
+                                    name="category"
+                                    required>
+
+                                <option value=""
+                                        disabled
+                                        {% if not selected_category %}selected{% endif %}>
+                                    Choose a category
+                                </option>
+
+                                {% for category in categories %}
+                                    <option value="{{ category }}"
+                                        {% if selected_category == category %}selected{% endif %}>
+                                        {{ category }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Question Count -->
+                        <div class="mb-4">
+
+                            <label for="question_count"
+                                   class="form-label fw-semibold">
+                                Number of Questions
+                            </label>
+
+                            <select class="form-select"
+                                    id="question_count"
+                                    name="question_count"
+                                    required>
+
+                                <option value=""
+                                        disabled
+                                        {% if not selected_count %}selected{% endif %}>
+                                    Choose question count
+                                </option>
+
+                                {% for count in question_counts %}
+                                    <option value="{{ count }}"
+                                        {% if selected_count == count %}selected{% endif %}>
+                                        {{ count }} Questions
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Dynamic Quiz Summary -->
+                        <div class="bg-light border rounded-3 p-3 mb-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                                <h6 class="fw-semibold mb-0">
+                                    Quiz Summary
+                                </h6>
+
+                                <span class="badge bg-primary"
+                                      id="question-count-summary">
+                                    Select a length
+                                </span>
+
+                            </div>
+
+                            <p class="text-muted mb-3"
+                               id="question-count-description">
+                                Choose your preferred number of questions.
+                            </p>
+
+                            <hr>
+
+                            <p class="text-muted small mb-1">
+                                Each question has four answer options.
+                            </p>
+
+                            <p class="text-muted small mb-0">
+                                Exactly one correct answer per question.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+                                Confirm Configuration
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Dynamic Question Count Script -->
+<script>
+
+    const questionCountSelect = document.getElementById("question_count");
+
+    const questionCountSummary = document.getElementById("question-count-summary");
+
+    const questionCountDescription = document.getElementById("question-count-description");
+
+
+    function updateQuestionSummary() {
+
+        const selectedCount = questionCountSelect.value;
+
+        if (selectedCount === "") {
+
+            questionCountSummary.textContent = "Select a length";
+
+            questionCountDescription.textContent =
+                "Choose your preferred number of questions.";
+
+        } else {
+
+            questionCountSummary.textContent =
+                selectedCount + " Questions";
+
+            questionCountDescription.textContent =
+                "You have selected " + selectedCount +
+                " questions for this quiz.";
+
+        }
+
+    }
+
+
+    // Set the summary when the page loads
+    updateQuestionSummary();
+
+
+    // Update the summary whenever the selection changes
+    questionCountSelect.addEventListener("change", updateQuestionSummary);
+
+</script>
+
+{% endblock %}
