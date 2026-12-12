@@ -11,6 +11,7 @@ class Config:
     DB_USER = os.getenv("DB_USER")
     DB_PASSWORD = quote_plus(os.getenv("DB_PASSWORD",""))
     SECRET_KEY = os.getenv("SECRET_KEY")
+    MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # 10 MB
 
     SQLALCHEMY_DATABASE_URI =  f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
     SQLALCHEMY_TRACK_MODIFICATIONS = False

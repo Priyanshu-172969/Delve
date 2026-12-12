@@ -1,5 +1,6 @@
 from flask import Blueprint,render_template,request
 from flask_login import login_required
+from app.services.document_service import extract_document_text
 quizzes = Blueprint("quizzes", __name__)
 
 
@@ -37,8 +38,51 @@ def create():
     ,selected_count = selected_count,error = error,success = success)
 
 
+
 @quizzes.route("/history")
 @login_required
 def history():
     return render_template("quizzes/history.html")
 
+
+
+
+@quizzes.route("/document-upload", methods=["GET", "POST"])
+@login_required
+def document_upload():
+
+    if request.method == "GET":
+        return render_template(
+            "quizzes/document_upload.html",
+            error=None,
+            upload_success=False
+        )
+
+    uploaded_file = request.files.get("document")
+
+    if uploaded_file is None or uploaded_file.filename == "":
+        return render_template(
+            "quizzes/document_upload.html",
+            error="Please select a document to upload.",
+            upload_success=False
+        ), 400
+
+    try:
+        extract_document_text(uploaded_file)
+
+    except ValueError as error:
+        return render_template(
+            "quizzes/document_upload.html",
+            error=str(error),
+            upload_success=False
+        ), 400
+
+    document_type = uploaded_file.filename.rsplit(".", 1)[1].upper()
+
+    return render_template(
+        "quizzes/document_upload.html",
+        error=None,
+        upload_success=True,
+        document_name=uploaded_file.filename,
+        document_type=document_type
+    )
