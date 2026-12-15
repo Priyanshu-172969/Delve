@@ -36,8 +36,23 @@ def test_groq_request():
             },
             {
                 "role": "user",
-                "content": "Generate exactly ONE challenging question about DNA replication. Give it difficulty score 8, exactly four options, one correct option and a one-line explanation."
+                "content": """
+                Generate exactly 10 challenging questions about DNA replication.
+
+                Difficulty distribution:
+                - 8 questions with scores 7 or 8.
+                - 2 questions with scores 9 or 10.
+
+                Every question must contain:
+                - Exactly four options (A, B, C, D).
+                - Exactly one correct option.
+                - A brief one-line explanation.
+
+                Focus on application, analysis and multi-step reasoning.
+                Avoid basic definition-based questions.
+                """
             }
+ 
         ],
         response_format = {
             "type" : "json_schema",
@@ -48,7 +63,7 @@ def test_groq_request():
             }
         },
 
-        max_completion_tokens=1000
+        max_completion_tokens=6000
     )
     print("Token usage:", response.usage)
     return json.loads(response.choices[0].message.content)
@@ -129,6 +144,79 @@ QUIZ_SCHEMA = {
 
     "additionalProperties": False
 }
+
+quiz_data = test_groq_request()
+
+def validate_quiz_data(quiz_data, question_count):
+        
+    if not isinstance(quiz_data,dict):
+        raise ValueError("Quiz data must be a Dictionary")
+
+    questions = quiz_data.get("questions")
+    if not isinstance(questions,list):
+        raise ValueError("Questions must be presented in a list")
+    
+    if len(questions) != question_count:
+        raise ValueError(f"Expected questions :{question_count} but Recieved : {len(questions)} questions")
+    
+    
+    for question in questions:
+        if not isinstance(question,dict):
+            raise ValueError("Every Question must be a dictionary")
+        
+        required_fields = [
+            "question",
+            "difficulty_score",
+            "options",
+            "correct_option",
+            "explanation"
+        ]
+        
+        for field in required_fields:
+            if field not in question:
+              raise ValueError(f" {field} is missing")
+        
+        options = question.get("options")
+        correct_option = question.get("correct_option")
+        explanation = question.get("explanation")
+        difficulty_score = question.get("difficulty_score")
+
+        question_text = question.get("question")
+        if not isinstance(question_text, str) or not question_text.strip():
+            raise ValueError("Question must be a non-empty string.")
+        
+        
+        if not isinstance(options, dict):
+            raise ValueError("Options must be a dictionary.")
+          
+        if set(options.keys()) != {"A", "B", "C", "D"}:
+            raise ValueError("Options must contain exactly A, B, C and D.")
+        
+        for option_text in options.values():
+            if not isinstance(option_text,str) or not option_text.strip():
+                raise ValueError("Options cant be empty")
+
+
+        
+        if correct_option not in ["A","B","C","D"]:
+            raise ValueError (f"Correct option must be one among A/B/C/D ")
+
+        
+        
+        if not isinstance(explanation,str) or not explanation.strip():
+            raise ValueError("Explanation must be present")
+
+        
+
+        if not isinstance(difficulty_score, int) or isinstance(difficulty_score, bool):
+            raise ValueError("Difficulty score must be an integer.")
+        
+        if difficulty_score not in range(7,11):
+            raise ValueError("Quetion not accepted")
+
+
+    return 
+
 
 
 
