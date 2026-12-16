@@ -5,11 +5,6 @@ import json
 import copy
 from dotenv import load_dotenv
 
-
-# --------------------------------------------------
-# 1. ENVIRONMENT CONFIGURATION
-# --------------------------------------------------
-
 load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
@@ -22,10 +17,6 @@ client = groq.Groq(api_key=GROQ_API_KEY)
 class QuizGenerationError(Exception):
     """Raised when DELVE cannot generate a valid quiz."""
 
-
-# --------------------------------------------------
-# 2. FIRST GROQ API REQUEST
-# --------------------------------------------------
 
 def generate_quiz(source_text, question_count):
 
@@ -45,6 +36,7 @@ def generate_quiz(source_text, question_count):
     expected_7_8 = question_count - expected_9_10
 
     request_schema = copy.deepcopy(QUIZ_SCHEMA)
+
     request_schema["properties"]["questions"]["minItems"] = question_count
     request_schema["properties"]["questions"]["maxItems"] = question_count
 
@@ -370,7 +362,7 @@ def generate_quiz(source_text, question_count):
             max_completion_tokens=20000
         )
     except groq.RateLimitError as error:
-        raise QuizGenerationError(
+        raise QuizGenerationError(  #we are calling this class
             "Groq rate limit reached. Please try again later."
         ) from error
 
@@ -433,7 +425,6 @@ def generate_quiz(source_text, question_count):
 
     
     return quiz_data
-
 
 
 
@@ -518,10 +509,13 @@ def validate_quiz_data(quiz_data, question_count):
     
     if not isinstance(question_count, int) or isinstance(question_count, bool):  #Why? Because in Python, bool is a subclass of int.
         raise ValueError("Question count must be an integer.")
+    
     if question_count not in [10,20,30] :
         raise ValueError("Question count must be 10, 20, or 30.")
+    
     if not isinstance(quiz_data,dict):
         raise ValueError("Quiz data must be a Dictionary")
+    
     if set(quiz_data.keys()) != {"questions"}:
         raise ValueError("Unexpected fields in quiz data.")
 
@@ -536,6 +530,7 @@ def validate_quiz_data(quiz_data, question_count):
     
     count_7_8 = 0
     count_9_10 = 0
+
     for question in questions:
 
         if not isinstance(question,dict):
@@ -590,6 +585,7 @@ def validate_quiz_data(quiz_data, question_count):
         
         if difficulty_score not in range(7,11):
             raise ValueError("Quetion not accepted")
+        
         if difficulty_score in [7,8]:
             count_7_8 += 1
         elif difficulty_score in [9,10]:

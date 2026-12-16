@@ -18,6 +18,7 @@ def is_allowed_document(filename):
 def extract_document_text(uploaded_file):
 
     filename = uploaded_file.filename
+    
     if not is_allowed_document(filename):
         raise ValueError(
             "Only Documents of PDF, DOCX and TXT type are allowed"
