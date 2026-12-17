@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}Quiz Attempt | DELVE{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Quiz Attempt</h2>
+            <p class="text-muted mb-0">
+                Test your knowledge by answering the following questions.
+            </p>
+        </div>
+
+        <span class="badge bg-primary fs-6">
+            In Progress
+        </span>
+    </div>
+
+
+    <!-- Quiz information -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted">Total Questions</span>
+                <strong>{{ questions|length }}</strong>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Quiz form -->
+    <form method="POST">
+
+        {% for question in questions %}
+
+            {% set question_number = loop.index %}
+
+            <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-body p-4">
+
+                    <!-- Question heading -->
+                    <h5 class="fw-bold mb-3">
+                        Question {{ question_number }}
+                        <span class="text-muted fw-normal">
+                            of {{ questions|length }}
+                        </span>
+                    </h5>
+
+                    <!-- Question text -->
+                    <p class="fs-5 mb-4">
+                        {{ question.question }}
+                    </p>
+
+
+                    <!-- Answer options -->
+                    <div class="options-container">
+
+                        {% for key, value in question.options.items() %}
+
+                            <div class="form-check border rounded p-3 mb-3">
+
+                                <input
+                                    class="form-check-input"
+                                    type="radio"
+                                    name="answer_{{ question_number }}"
+                                    id="question_{{ question_number }}_{{ key }}"
+                                    value="{{ key }}"
+                                >
+
+                                <label
+                                    class="form-check-label ms-2"
+                                    for="question_{{ question_number }}_{{ key }}"
+                                >
+                                    <strong>{{ key }}.</strong>
+                                    {{ value }}
+                                </label>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+
+        <!-- Submit button -->
+        <div class="d-flex justify-content-end mt-4 mb-5">
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-lg px-5"
+            >
+                Submit Quiz
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

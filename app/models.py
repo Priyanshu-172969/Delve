@@ -41,7 +41,7 @@ class QuizAttempt(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     quiz_session_id = db.Column(db.Integer, db.ForeignKey("quiz_sessions.id"), nullable = True, unique = True)
-    score = db.Column(db.Float, nullable=False)
+    score = db.Column(db.Integer, nullable=False)
     total_questions = db.Column(db.Integer, nullable=False)
     created_at = db.Column(db.DateTime, default = datetime.utcnow, nullable = True )
 

@@ -483,6 +483,25 @@ Document Quiz | DELVE
                       action="{{ url_for('quizzes.document_upload') }}"
                       enctype="multipart/form-data"
                       id="upload-form">
+                      <div class="mb-4">
+
+                    <label for="question_count" class="form-label">
+                        Number of Questions
+                    </label>
+
+                        <select class="form-select"
+                            id="question_count"
+                            name="question_count"
+                            required>
+
+                        <option value="" disabled selected>Choose question count</option>
+                        <option value="10">10 Questions</option>
+                        <option value="20">20 Questions</option>
+                        <option value="30">30 Questions</option>
+
+                    </select>
+
+                </div>
 
 
                     <input type="file"

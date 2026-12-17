@@ -1,0 +1,382 @@
+
+{% extends "base.html" %}
+
+{% block title %}Quiz Results | DELVE{% endblock %}
+
+{% block content %}
+
+<style>
+    .result-wrapper {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .result-hero {
+        background: linear-gradient(135deg, #172554, #1e40af);
+        color: white;
+        border-radius: 20px;
+    }
+
+    .score-circle {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        border: 8px solid rgba(255, 255, 255, 0.75);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .score-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .result-stat {
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        background: white;
+    }
+
+    .review-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .review-option {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px 15px;
+        margin-bottom: 10px;
+    }
+
+    .option-correct {
+        background: #ecfdf5;
+        border-color: #86efac;
+    }
+
+    .option-wrong {
+        background: #fef2f2;
+        border-color: #fca5a5;
+    }
+
+    .explanation-box {
+        background: #eff6ff;
+        border-left: 4px solid #3b82f6;
+        border-radius: 8px;
+        padding: 15px;
+    }
+</style>
+
+
+<div class="container py-5">
+<div class="result-wrapper">
+
+    {% set percentage = ((attempt.score / attempt.total_questions) * 100) | round(1) %}
+    {% set incorrect = attempt.total_questions - attempt.score %}
+
+    {% set quiz_session = attempt.quiz_sessions %}
+    {% set review_questions = quiz_session.quiz_data["questions"] %}
+    {% set user_answers = quiz_session.user_answers %}
+
+
+    <!-- Results heading -->
+    <div class="text-center mb-4">
+
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
+            Quiz Completed
+        </span>
+
+        <h1 class="fw-bold mb-2">Your Results</h1>
+
+        <p class="text-muted">
+            Here is a breakdown of your quiz performance.
+        </p>
+
+    </div>
+
+
+    <!-- Main score card -->
+    <div class="result-hero shadow-sm p-4 p-md-5 mb-4">
+
+        <div class="row align-items-center text-center">
+
+            <div class="col-md-6 mb-4 mb-md-0">
+
+                <div class="score-circle">
+
+                    <div class="score-number">
+                        {{ percentage }}%
+                    </div>
+
+                    <small class="mt-2">Your Score</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                {% if percentage >= 80 %}
+
+                    <h2 class="fw-bold mb-3">Excellent Work!</h2>
+
+                    <p class="mb-0 opacity-75">
+                        Outstanding performance. You have demonstrated
+                        a strong understanding of the material.
+                    </p>
+
+                {% elif percentage >= 60 %}
+
+                    <h2 class="fw-bold mb-3">Good Job!</h2>
+
+                    <p class="mb-0 opacity-75">
+                        A good attempt. Review the questions you missed
+                        to strengthen your understanding.
+                    </p>
+
+                {% elif percentage >= 40 %}
+
+                    <h2 class="fw-bold mb-3">Keep Practising!</h2>
+
+                    <p class="mb-0 opacity-75">
+                        You have made a start. Review the explanations
+                        and keep improving your knowledge.
+                    </p>
+
+                {% else %}
+
+                    <h2 class="fw-bold mb-3">Don't Give Up!</h2>
+
+                    <p class="mb-0 opacity-75">
+                        Every attempt is a learning opportunity.
+                        Review the material and try again.
+                    </p>
+
+                {% endif %}
+
+                <p class="mt-4 mb-0">
+                    You scored
+                    <strong>{{ attempt.score }}</strong>
+                    out of
+                    <strong>{{ attempt.total_questions }}</strong>
+                    questions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Performance statistics -->
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-4">
+            <div class="result-stat shadow-sm p-4 text-center h-100">
+
+                <h2 class="fw-bold text-success mb-1">
+                    {{ attempt.score }}
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Correct Answers
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="result-stat shadow-sm p-4 text-center h-100">
+
+                <h2 class="fw-bold text-danger mb-1">
+                    {{ incorrect }}
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Incorrect / Unanswered
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="result-stat shadow-sm p-4 text-center h-100">
+
+                <h2 class="fw-bold text-primary mb-1">
+                    {{ attempt.total_questions }}
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Total Questions
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Question review heading -->
+    <div class="mb-4">
+
+        <h3 class="fw-bold mb-2">
+            Review Your Answers
+        </h3>
+
+        <p class="text-muted mb-0">
+            Compare your selected answers with the correct answers
+            and read the explanations.
+        </p>
+
+    </div>
+
+
+    <!-- Question-by-question review -->
+    {% for question in review_questions %}
+
+        {% set question_number = loop.index %}
+        {% set selected_answer = user_answers[loop.index0] %}
+
+        <div class="review-card shadow-sm mb-4">
+
+            <div class="p-4">
+
+                <!-- Question heading -->
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <h5 class="fw-bold mb-0">
+                        Question {{ question_number }}
+                    </h5>
+
+
+                    {% if selected_answer == question["correct_option"] %}
+
+                        <span class="badge bg-success-subtle text-success">
+                            Correct
+                        </span>
+
+                    {% elif selected_answer is none %}
+
+                        <span class="badge bg-secondary-subtle text-secondary">
+                            Not Answered
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger-subtle text-danger">
+                            Incorrect
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Question text -->
+                <p class="fs-5 mb-4">
+                    {{ question["question"] }}
+                </p>
+
+
+                <!-- All answer options -->
+                {% for key, value in question["options"].items() %}
+
+                    <div class="review-option
+
+                        {% if key == question['correct_option'] %}
+                            option-correct
+
+                        {% elif key == selected_answer %}
+                            option-wrong
+
+                        {% endif %}
+
+                    ">
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                            <span>
+                                <strong>{{ key }}.</strong>
+                                {{ value }}
+                            </span>
+
+
+                            {% if key == question["correct_option"] %}
+
+                                <span class="badge bg-success">
+                                    Correct Answer
+                                </span>
+
+                            {% elif key == selected_answer %}
+
+                                <span class="badge bg-danger">
+                                    Your Answer
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- Explanation -->
+                <div class="explanation-box mt-4">
+
+                    <h6 class="fw-bold mb-2">
+                        Explanation
+                    </h6>
+
+                    <p class="mb-0">
+                        {{ question["explanation"] }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- Bottom navigation -->
+    <div class="d-flex justify-content-center flex-wrap gap-3 mt-5 mb-4">
+
+        <a
+            href="{{ url_for('quizzes.history') }}"
+            class="btn btn-outline-primary btn-lg px-4"
+        >
+            View Quiz History
+        </a>
+
+        <a
+            href="{{ url_for('quizzes.document_upload') }}"
+            class="btn btn-primary btn-lg px-4"
+        >
+            Generate Another Quiz
+        </a>
+
+    </div>
+
+
+    <div class="text-center text-muted small">
+        DELVE | From Curiosity to Clarity.
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

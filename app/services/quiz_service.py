@@ -43,6 +43,8 @@ def get_attempt_questions(quiz_id , user_id):  #Retrieves a quiz using get_quiz_
 
     return attempt_questions
 
+
+
 def save_quiz_answers(quiz_id, user_id, user_answers):
     session = get_quiz_session_for_user(quiz_id, user_id)
     if not session :
@@ -105,7 +107,7 @@ def complete_quiz(quiz_id, user_id, user_answers):
         # 4. Add the new record.
         db.session.add(attempt)
         db.session.commit()
-        return session  
+        return attempt  
     
     except Exception :
         db.session.rollback()
