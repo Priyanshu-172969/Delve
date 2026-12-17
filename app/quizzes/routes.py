@@ -4,7 +4,7 @@ from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app.services.document_service import extract_document_text
 from app.services.ai_service import generate_quiz, QuizGenerationError
-from app.services.quiz_service import create_quiz_session, get_attempt_questions, complete_quiz
+from app.services.quiz_service import create_quiz_session, get_attempt_questions, complete_quiz, get_user_quiz_history
 
 quizzes = Blueprint("quizzes", __name__)
 
@@ -46,8 +46,10 @@ def create():
 
 @quizzes.route("/history")
 @login_required
+@login_required
 def history():
-    return render_template("quizzes/history.html")
+    quiz_history = get_user_quiz_history(current_user.id)
+    return render_template("quizzes/history.html", quiz_history = quiz_history)
 
 
 

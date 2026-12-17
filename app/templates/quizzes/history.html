@@ -1,0 +1,398 @@
+
+{% extends "base.html" %}
+
+{% block title %}Quiz History | DELVE{% endblock %}
+
+{% block content %}
+
+<style>
+    .history-wrapper {
+        max-width: 1050px;
+        margin: 0 auto;
+    }
+
+    .history-header {
+        background: linear-gradient(135deg, #172554, #1e40af);
+        color: white;
+        border-radius: 18px;
+    }
+
+    .history-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .history-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+    }
+
+    .document-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        background: #eff6ff;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+    }
+
+    .score-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    /* Progress bar */
+    .history-progress {
+        display: block;
+        width: 100%;
+        height: 8px;
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        appearance: none;
+        -webkit-appearance: none;
+        background-color: #e5e7eb;
+    }
+
+    /* Progress bar background for Chrome and Safari */
+    .history-progress::-webkit-progress-bar {
+        background-color: #e5e7eb;
+        border-radius: 20px;
+    }
+
+    /* Green progress */
+    .history-progress.bg-success::-webkit-progress-value {
+        background-color: #198754;
+    }
+
+    .history-progress.bg-success::-moz-progress-bar {
+        background-color: #198754;
+    }
+
+    /* Blue progress */
+    .history-progress.bg-primary::-webkit-progress-value {
+        background-color: #0d6efd;
+    }
+
+    .history-progress.bg-primary::-moz-progress-bar {
+        background-color: #0d6efd;
+    }
+
+    /* Grey progress */
+    .history-progress.bg-secondary::-webkit-progress-value {
+        background-color: #6c757d;
+    }
+
+    .history-progress.bg-secondary::-moz-progress-bar {
+        background-color: #6c757d;
+    }
+
+    .empty-history {
+        border: 2px dashed #d1d5db;
+        border-radius: 18px;
+        background: #f9fafb;
+    }
+</style>
+
+
+<div class="container py-5">
+
+    <div class="history-wrapper">
+
+        <!-- Page heading -->
+        <div class="history-header shadow-sm p-4 p-md-5 mb-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <span class="badge bg-light text-primary mb-3 px-3 py-2">
+                        Your Learning Journey
+                    </span>
+
+                    <h1 class="fw-bold mb-2">
+                        Quiz History
+                    </h1>
+
+                    <p class="mb-0 opacity-75">
+                        Track your previous attempts and see how far you've progressed.
+                    </p>
+
+                </div>
+
+                <div class="text-center">
+
+                    <div class="display-4 fw-bold">
+                        {{ quiz_history|length }}
+                    </div>
+
+                    <small class="opacity-75">
+                        Completed Quizzes
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- History section heading -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+                    Previous Attempts
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Your most recent quiz attempts appear first.
+                </p>
+
+            </div>
+
+            <a
+                href="{{ url_for('quizzes.document_upload') }}"
+                class="btn btn-primary"
+            >
+                Generate New Quiz
+            </a>
+
+        </div>
+
+
+        {% if quiz_history %}
+
+            <!-- Completed quiz records -->
+            {% for record in quiz_history %}
+
+                {% set quiz_session = record.quiz_sessions %}
+
+                <!-- Calculate percentage safely -->
+                {% if record.total_questions %}
+                    {% set percentage = ((record.score / record.total_questions) * 100) | round(1) %}
+                {% else %}
+                    {% set percentage = 0 %}
+                {% endif %}
+
+
+                <!-- Determine performance colors and labels -->
+                {% if percentage >= 80 %}
+
+                    {% set progress_color = "bg-success" %}
+                    {% set score_color = "text-success" %}
+                    {% set performance_label = "Excellent" %}
+                    {% set badge_color = "bg-success-subtle text-success" %}
+
+                {% elif percentage >= 60 %}
+
+                    {% set progress_color = "bg-primary" %}
+                    {% set score_color = "text-primary" %}
+                    {% set performance_label = "Good Progress" %}
+                    {% set badge_color = "bg-primary-subtle text-primary" %}
+
+                {% else %}
+
+                    {% set progress_color = "bg-secondary" %}
+                    {% set score_color = "text-dark" %}
+                    {% set performance_label = "Keep Practising" %}
+                    {% set badge_color = "bg-secondary-subtle text-secondary" %}
+
+                {% endif %}
+
+
+                <!-- Individual history card -->
+                <div class="history-card shadow-sm p-4 mb-3">
+
+                    <div class="row align-items-center g-3">
+
+
+                        <!-- Document information -->
+                        <div class="col-lg-5 col-md-6">
+
+                            <div class="d-flex align-items-center gap-3">
+
+                                <div class="document-icon">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+
+                                <div class="overflow-hidden">
+
+                                    <h5 class="fw-bold mb-1 text-truncate">
+
+                                        {{ quiz_session.source_filename if quiz_session else "Quiz session" }}
+
+                                    </h5>
+
+                                    <div class="text-muted small">
+
+                                        {% if quiz_session %}
+
+                                            {{ quiz_session.source_type }} document
+
+                                        {% else %}
+
+                                            Document information unavailable
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Completion date -->
+                        <div class="col-lg-2 col-md-6">
+
+                            <div class="text-muted small mb-1">
+                                Completed On
+                            </div>
+
+                            <div class="fw-semibold">
+
+                                {% if record.created_at %}
+
+                                    {{ record.created_at.strftime('%d %b %Y') }}
+
+                                {% else %}
+
+                                    Date unavailable
+
+                                {% endif %}
+
+                            </div>
+
+                            {% if record.created_at %}
+
+                                <small class="text-muted">
+                                    {{ record.created_at.strftime('%I:%M %p') }}
+                                </small>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Score -->
+                        <div class="col-lg-2 col-md-6 text-lg-center">
+
+                            <div class="text-muted small mb-1">
+                                Score
+                            </div>
+
+                            <div class="score-value {{ score_color }}">
+                                {{ record.score }}/{{ record.total_questions }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- Percentage and progress -->
+                        <div class="col-lg-3 col-md-6">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                                <span class="text-muted small">
+                                    Performance
+                                </span>
+
+                                <strong class="{{ score_color }}">
+                                    {{ percentage }}%
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Native HTML progress bar -->
+                            <progress
+                                class="history-progress {{ progress_color }}"
+                                value="{{ percentage }}"
+                                max="100"
+                                aria-label="Quiz performance">
+                            </progress>
+
+
+                            <!-- Performance label -->
+                            <div class="mt-2">
+
+                                <span class="badge {{ badge_color }}">
+                                    {{ performance_label }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <!-- Empty history state -->
+            <div class="empty-history text-center py-5 px-3">
+
+                <div class="mb-3">
+                    <i class="bi bi-journal-text display-2 text-secondary"></i>
+                </div>
+
+                <h4 class="fw-bold mb-2">
+                    No Quiz History Yet
+                </h4>
+
+                <p class="text-muted mx-auto mb-4" style="max-width: 430px;">
+                    You haven't completed any quizzes yet.
+                    Generate your first quiz, test your knowledge,
+                    and your results will appear here.
+                </p>
+
+                <a
+                    href="{{ url_for('quizzes.document_upload') }}"
+                    class="btn btn-primary px-4"
+                >
+                    Create Your First Quiz
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Bottom navigation -->
+        <div class="text-center mt-5">
+
+            <a
+                href="{{ url_for('quizzes.document_upload') }}"
+                class="btn btn-outline-primary px-4"
+            >
+                Generate Another Quiz
+            </a>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="text-center text-muted small mt-4">
+            DELVE | From Curiosity to Clarity.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
