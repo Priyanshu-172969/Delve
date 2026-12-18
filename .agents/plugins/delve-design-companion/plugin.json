@@ -1,0 +1,12 @@
+{
+  "name": "delve-design-companion",
+  "displayName": "DELVE Design Companion",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "description": "Free design-research companion for DELVE combining public MotionSites visual research and the React Bits registry via shadcn MCP, with adaptation rules for Flask, Jinja2, Bootstrap 5, and vanilla JavaScript.",
+  "suggestedPrompts": [
+    "Research public MotionSites landing page references and recommend layout and motion patterns for DELVE",
+    "Search React Bits for subtle text and scroll-reveal effects and adapt them to Jinja2, CSS, and vanilla JS",
+    "Audit a proposed DELVE UI section for Bootstrap 5 compatibility, accessibility, and zero-React constraints"
+  ]
+}
