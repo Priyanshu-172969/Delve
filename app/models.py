@@ -66,7 +66,7 @@ class QuizSession(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"),nullable = False)
     quiz_data = db.Column(db.JSON, nullable = False)
     user_answers = db.Column(db.JSON, nullable = True)
-    source_filename =  db.Column(db.String(255), nullable = False)
+    source_filename =  db.Column(db.String(255), nullable = True)
     source_type =db.Column(db.String(10), nullable = False)
     question_count =db.Column(db.Integer, nullable = False)
     status =db.Column(db.String(20), nullable = False, default = "in_progress")
@@ -81,8 +81,23 @@ class QuizSession(db.Model):
     quiz_attempts = db.relationship(
         "QuizAttempt",
         back_populates = "quiz_sessions",
-        uselist = False         #uselist=False tells SQLAlchemy that the relationship should return one object rather than a list of objects.
+        uselist = False         #uselist=False : tells SQLAlchemy that the relationship should return one object rather than a list of objects.
     )
+
+
+class Question(db.Model):
+
+    __tablename__ = "questions"
+
+    id = db.Column(db.Integer, primary_key = True)
+    category = db.Column(db.String(64),nullable = False)
+    question = db.Column(db.Text, nullable = False)
+    options = db.Column(db.JSON, nullable = False)
+    correct_option = db.Column(db.String(1),nullable = False)
+    explanation = db.Column(db.Text, nullable = False)
+    question_hash = db.Column(db.String(64), unique = True, nullable = False)
+    is_active = db.Column(db.Boolean,default = True, nullable = False)
+    created_at = db.Column(db.DateTime, default = datetime.utcnow, nullable = False)
 
 
     

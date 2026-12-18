@@ -7,7 +7,7 @@
 
 
 from app.extensions import db
-from app.models import QuizSession, QuizAttempt
+from app.models import QuizSession, QuizAttempt, Question
 from datetime import datetime
 
 def create_quiz_session(user_id, quiz_data, source_filename, source_type, question_count):  #This function takes quiz_data and creates a QuizSession database record.
@@ -114,8 +114,29 @@ def complete_quiz(quiz_id, user_id, user_answers):
         raise 
 
 
+
 def get_user_quiz_history(user_id):
     history = QuizAttempt.query.filter_by(user_id = user_id).order_by(QuizAttempt.created_at.desc()).all()     
     return history 
- 
 
+
+def get_questions_by_category(category, question_count):
+    query = Question.query.filter_by(category = category, is_active = True)
+    if query.count() < question_count :
+        return None
+    questions = query.order_by(db.func.rand()).limit(question_count).all()
+
+    return questions
+ 
+def prepare_quiz_data(questions):
+    quiz_data = { "questions" : [] }
+    for q in questions:
+        question_data = {
+            "question": q.question,
+            "options": q.options,
+            "correct_option" : q.correct_option,
+            "explanation" : q.explanation     
+        }
+        quiz_data["questions"].append(question_data)
+
+    return quiz_data

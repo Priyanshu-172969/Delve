@@ -4,7 +4,7 @@ from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app.services.document_service import extract_document_text
 from app.services.ai_service import generate_quiz, QuizGenerationError
-from app.services.quiz_service import create_quiz_session, get_attempt_questions, complete_quiz, get_user_quiz_history
+from app.services.quiz_service import create_quiz_session, get_attempt_questions, complete_quiz, get_user_quiz_history,get_questions_by_category,prepare_quiz_data
 
 quizzes = Blueprint("quizzes", __name__)
 
@@ -36,8 +36,17 @@ def create():
             error = "Please Select a valid category"
         elif selected_count not in  QUESTION_COUNTS:
             error = "Please Select a valid question count"
-        else:
+        else:    
+            question_count = int(selected_count)
+            questions = get_questions_by_category(selected_category, question_count)
+            if questions is None:
+               error = "Not enough questions available in this category."
+               
             success = "Quiz Configuration accepted! Ready to generate your quiz" 
+            quiz_data =  prepare_quiz_data(questions)  
+            quiz_session = create_quiz_session(current_user.id, quiz_data, None, "built_in", question_count)
+
+            return redirect(url_for("quizzes.quiz_attempt",quiz_id = quiz_session.id))
         
     return render_template("quizzes/create.html",categories=QUIZ_CATEGORIES, question_counts=QUESTION_COUNTS, selected_category = selected_category
     ,selected_count = selected_count,error = error,success = success)
@@ -45,7 +54,6 @@ def create():
 
 
 @quizzes.route("/history")
-@login_required
 @login_required
 def history():
     quiz_history = get_user_quiz_history(current_user.id)
