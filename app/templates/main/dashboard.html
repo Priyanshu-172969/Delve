@@ -1,111 +1,156 @@
-
 {% extends "base.html" %}
 
-{% block title %}
-Dashboard | DELVE
-{% endblock %}
+{% block title %}Dashboard | DELVE{% endblock %}
 
 {% block content %}
-
-<div class="container py-4">
-
-    <!-- Welcome Section -->
-    <div class="row align-items-center mb-5">
-        <div class="col-md-8">
-            <p class="text-primary fw-semibold mb-2">
-                YOUR LEARNING SPACE
-            </p>
-
-            <h1 class="fw-bold">
-                Welcome back, {{ current_user.username }}!
-            </h1>
-
-            <p class="text-muted">
-                Ready to explore something new today?
-            </p>
-        </div>
-
-        <div class="col-md-4 text-md-end mt-3 mt-md-0">
-            <a href="{{ url_for('quizzes.create') }}"
-               class="btn btn-primary btn-lg">
-                Start a Quiz
-            </a>
-        </div>
-    </div>
-
-    <!-- Dashboard Content -->
-    <div class="row g-4">
-
-        <!-- Profile Card -->
-        <div class="col-lg-7">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-
-                    <h4 class="fw-bold mb-4">
-                        Your Profile
-                    </h4>
-
-                    <div class="mb-4">
-                        <p class="text-muted small mb-1">
-                            USERNAME
-                        </p>
-                        <h5>{{ current_user.username }}</h5>
-                    </div>
-
-                    <hr>
-
-                    <div class="mb-2">
-                        <p class="text-muted small mb-1">
-                            EMAIL ADDRESS
-                        </p>
-                        <h5>{{ current_user.email }}</h5>
-                    </div>
-
+<section class="dlv-section">
+    <div class="dlv-container">
+        <!-- Welcome Banner -->
+        <div class="dlv-dash-banner">
+            <div class="dlv-dash-banner-inner row align-items-center g-4">
+                <div class="col-lg-8">
+                    <div class="dlv-eyebrow mb-2" style="color: #7dd3fc;">Your Learning Workspace</div>
+                    <h1 class="text-white fw-bold mb-2" style="font-size: clamp(1.75rem, 3.2vw, 2.35rem);">
+                        Welcome back, {{ current_user.username }}
+                    </h1>
+                    <p class="mb-0" style="color: var(--dlv-ink-inverse-muted); max-width: 560px;">
+                        Choose how you would like to study today—launch a curated bioscience quiz or upload a document from any subject.
+                    </p>
+                </div>
+                <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--inverse">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        <span>Start a Quiz</span>
+                    </a>
                 </div>
             </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="col-lg-5">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
+        <!-- Primary Action Tiles -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 col-lg-4">
+                <a href="{{ url_for('quizzes.create') }}" class="dlv-card dlv-card--interactive dlv-spotlight dlv-action-tile">
+                    <div class="dlv-icon-box dlv-icon-box--brand mb-3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Built-in Quiz</h2>
+                    <p class="text-muted small mb-0">
+                        Select from five bioscience categories with 10, 20, or 30 randomized questions from the curated bank.
+                    </p>
+                    <span class="dlv-action-tile-footer">
+                        <span>Configure quiz</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
 
-                    <h4 class="fw-bold mb-4">
-                        Quick Actions
-                    </h4>
+            <div class="col-md-6 col-lg-4">
+                <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-card dlv-card--interactive dlv-spotlight dlv-spotlight--teal dlv-action-tile dlv-action-tile--teal">
+                    <div class="dlv-icon-box dlv-icon-box--teal mb-3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Document Quiz</h2>
+                    <p class="text-muted small mb-0">
+                        Upload a PDF, DOCX, or TXT file on any subject to generate a custom AI-powered quiz with explanations.
+                    </p>
+                    <span class="dlv-action-tile-footer">
+                        <span>Upload document</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
 
+            <div class="col-md-12 col-lg-4">
+                <a href="{{ url_for('quizzes.history') }}" class="dlv-card dlv-card--interactive dlv-spotlight dlv-action-tile">
+                    <div class="dlv-icon-box dlv-icon-box--neutral mb-3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Quiz History</h2>
+                    <p class="text-muted small mb-0">
+                        Review completed built-in and document quiz records, including scores, percentages, and completion dates.
+                    </p>
+                    <span class="dlv-action-tile-footer" style="color: var(--dlv-ink-secondary);">
+                        <span>View history</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Account Profile + Quick Guide -->
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="dlv-card dlv-card-pad h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="dlv-profile-avatar-lg" aria-hidden="true">
+                            {{ current_user.username[0] if current_user.username else 'U' }}
+                        </div>
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">Your Profile</h2>
+                            <p class="text-muted small mb-0">Account details registered with DELVE</p>
+                        </div>
+                    </div>
+
+                    <div class="dlv-profile-row">
+                        <span class="dlv-profile-label">Username</span>
+                        <span class="dlv-profile-value">{{ current_user.username }}</span>
+                    </div>
+
+                    <div class="dlv-profile-row">
+                        <span class="dlv-profile-label">Email Address</span>
+                        <span class="dlv-profile-value">{{ current_user.email }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="dlv-card dlv-card-pad h-100" style="background: var(--dlv-surface-subtle);">
+                    <h2 class="h5 fw-bold mb-3">Study Format Notes</h2>
                     <div class="d-grid gap-3">
-
-                        <a href="{{ url_for('quizzes.create') }}"
-                           class="btn btn-outline-primary">
-                            Explore Quizzes
-                        </a>
-
-                        <a href="{{ url_for('quizzes.history') }}"
-                           class="btn btn-outline-secondary">
-                            View Quiz History
-                        </a>
-
-                        <a href="{{ url_for('main.home') }}"
-                           class="btn btn-outline-secondary">
-                            Visit Homepage
-                        </a>
-
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="dlv-badge dlv-badge--brand mt-1">10 / 20 / 30</span>
+                            <p class="text-muted small mb-0">
+                                Both built-in and document quizzes support choosing 10, 20, or 30 multiple-choice questions per attempt.
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="dlv-badge dlv-badge--teal dlv-badge--mono mt-1">PDF/DOCX/TXT</span>
+                            <p class="text-muted small mb-0">
+                                Upload one readable document (up to 9 MB client check) covering any discipline you want to practise.
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="dlv-badge dlv-badge--neutral mt-1">Unpaced</span>
+                            <p class="text-muted small mb-0">
+                                Answer questions at your own pace with explanations revealed right after you submit.
+                            </p>
+                        </div>
                     </div>
-
                 </div>
             </div>
         </div>
-
     </div>
-
-    <!-- Footer Note -->
-    <div class="mt-5 text-center">
-        <p class="text-muted small">
-            DELVE | From Curiosity to Clarity.
-        </p>
-    </div>
-
-</div>
-
+</section>
 {% endblock %}

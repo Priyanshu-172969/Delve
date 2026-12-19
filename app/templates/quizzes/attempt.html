@@ -1,113 +1,160 @@
-
 {% extends "base.html" %}
 
 {% block title %}Quiz Attempt | DELVE{% endblock %}
 
 {% block content %}
+{% set total_questions = questions|length %}
 
-<div class="container py-5">
-
-    <!-- Page heading -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="fw-bold mb-1">Quiz Attempt</h2>
-            <p class="text-muted mb-0">
-                Test your knowledge by answering the following questions.
-            </p>
-        </div>
-
-        <span class="badge bg-primary fs-6">
-            In Progress
-        </span>
-    </div>
-
-
-    <!-- Quiz information -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted">Total Questions</span>
-                <strong>{{ questions|length }}</strong>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Quiz form -->
-    <form method="POST">
-
-        {% for question in questions %}
-
-            {% set question_number = loop.index %}
-
-            <div class="card border-0 shadow-sm mb-4">
-
-                <div class="card-body p-4">
-
-                    <!-- Question heading -->
-                    <h5 class="fw-bold mb-3">
-                        Question {{ question_number }}
-                        <span class="text-muted fw-normal">
-                            of {{ questions|length }}
-                        </span>
-                    </h5>
-
-                    <!-- Question text -->
-                    <p class="fs-5 mb-4">
-                        {{ question.question }}
-                    </p>
-
-
-                    <!-- Answer options -->
-                    <div class="options-container">
-
-                        {% for key, value in question.options.items() %}
-
-                            <div class="form-check border rounded p-3 mb-3">
-
-                                <input
-                                    class="form-check-input"
-                                    type="radio"
-                                    name="answer_{{ question_number }}"
-                                    id="question_{{ question_number }}_{{ key }}"
-                                    value="{{ key }}"
-                                >
-
-                                <label
-                                    class="form-check-label ms-2"
-                                    for="question_{{ question_number }}_{{ key }}"
-                                >
-                                    <strong>{{ key }}.</strong>
-                                    {{ value }}
-                                </label>
-
-                            </div>
-
-                        {% endfor %}
-
-                    </div>
-
+<form method="POST" id="dlv-attempt-form" data-total-questions="{{ total_questions }}">
+    <!-- Sticky Progress Bar -->
+    <div class="dlv-attempt-bar">
+        <div class="dlv-container dlv-container--quiz">
+            <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="dlv-badge dlv-badge--brand">In Progress</span>
+                    <span class="small fw-semibold dlv-tabular" id="dlv-answered-counter" style="color: var(--dlv-ink-secondary);">
+                        0 / {{ total_questions }} answered
+                    </span>
                 </div>
 
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button"
+                            class="dlv-btn dlv-btn--secondary dlv-btn--sm"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#dlvQuestionNavigator"
+                            aria-expanded="false"
+                            aria-controls="dlvQuestionNavigator">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Questions</span>
+                    </button>
+                    <button type="submit"
+                            class="dlv-btn dlv-btn--primary dlv-btn--sm"
+                            data-dlv-submit-trigger>
+                        Submit Quiz
+                    </button>
+                </div>
             </div>
 
-        {% endfor %}
+            <div class="dlv-progress-track" role="progressbar" aria-label="Quiz completion progress" aria-valuemin="0" aria-valuemax="{{ total_questions }}" aria-valuenow="0" id="dlv-progress-bar">
+                <div class="dlv-progress-fill" id="dlv-progress-fill"></div>
+            </div>
 
-
-        <!-- Submit button -->
-        <div class="d-flex justify-content-end mt-4 mb-5">
-
-            <button
-                type="submit"
-                class="btn btn-primary btn-lg px-5"
-            >
-                Submit Quiz
-            </button>
-
+            <!-- Collapsible Question Jump Grid -->
+            <div class="collapse mt-3" id="dlvQuestionNavigator">
+                <div class="dlv-card p-3">
+                    <div class="small text-muted fw-semibold mb-2">Jump to question</div>
+                    <div class="dlv-qnav-grid">
+                        {% for question in questions %}
+                            <a href="#question-card-{{ loop.index }}"
+                               class="dlv-qnav-btn"
+                               data-qnav-index="{{ loop.index }}"
+                               aria-label="Jump to question {{ loop.index }}">
+                                {{ loop.index }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
         </div>
+    </div>
 
-    </form>
+    <section class="pb-5">
+        <div class="dlv-container dlv-container--quiz">
+            <!-- Page Intro -->
+            <div class="mb-4">
+                <h1 class="dlv-page-title mb-2" style="font-size: clamp(1.55rem, 2.6vw, 2rem);">Quiz Attempt</h1>
+                <p class="text-muted mb-0">
+                    Select one option per question. You may leave questions unanswered and submit whenever you are ready—explanations appear on the results page.
+                </p>
+            </div>
 
-</div>
+            <!-- Question Cards -->
+            {% for question in questions %}
+                {% set question_number = loop.index %}
+                <fieldset class="dlv-card dlv-question-card border" id="question-card-{{ question_number }}" data-question-card="{{ question_number }}">
+                    <div class="dlv-question-meta">
+                        <legend class="mb-0 d-flex align-items-center gap-2 fs-6 fw-bold" style="width: auto; float: none;">
+                            <span class="dlv-tabular">Question {{ question_number }}</span>
+                            <span class="text-muted fw-normal small dlv-tabular">of {{ total_questions }}</span>
+                        </legend>
+                        <span class="dlv-badge dlv-badge--neutral" data-question-status="{{ question_number }}">
+                            Unanswered
+                        </span>
+                    </div>
 
+                    <p class="dlv-question-text">{{ question.question }}</p>
+
+                    <div class="dlv-option-list">
+                        {% for key, value in question.options.items() %}
+                            <div class="dlv-option-row">
+                                <input class="dlv-option-input"
+                                       type="radio"
+                                       name="answer_{{ question_number }}"
+                                       id="question_{{ question_number }}_{{ key }}"
+                                       value="{{ key }}"
+                                       data-question-index="{{ question_number }}">
+                                <label class="dlv-option-label" for="question_{{ question_number }}_{{ key }}">
+                                    <span class="dlv-option-key" aria-hidden="true">{{ key }}</span>
+                                    <span>{{ value }}</span>
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            {% endfor %}
+
+            <!-- Submit Bar -->
+            <div class="dlv-attempt-footer">
+                <div>
+                    <div class="fw-bold dlv-tabular" id="dlv-footer-summary">0 of {{ total_questions }} questions answered</div>
+                    <div class="small text-muted">Double-check your selections before submitting. Unanswered questions are permitted.</div>
+                </div>
+                <button type="submit"
+                        class="dlv-btn dlv-btn--primary dlv-btn--lg px-4"
+                        data-dlv-submit-trigger>
+                    <span>Submit Quiz</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessible Confirmation Modal (Progressive Enhancement via quiz.js) -->
+    <div class="modal fade" id="dlvSubmitModal" tabindex="-1" aria-labelledby="dlvSubmitModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: var(--dlv-radius-lg); border: 1px solid var(--dlv-border); box-shadow: var(--dlv-shadow-lg);">
+                <div class="modal-header border-bottom-0 pb-2 px-4 pt-4">
+                    <h2 class="modal-title h5 fw-bold" id="dlvSubmitModalTitle">Submit your quiz?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 py-2">
+                    <p class="text-muted mb-3" id="dlv-modal-body-text">
+                        Once submitted, your answers will be graded and explanations will be displayed.
+                    </p>
+                    <div class="p-3 rounded-3" style="background: var(--dlv-surface-subtle); border: 1px solid var(--dlv-border);">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-muted">Answered</span>
+                            <strong id="dlv-modal-answered" class="dlv-tabular">0</strong>
+                        </div>
+                        <div class="d-flex justify-content-between small">
+                            <span class="text-muted">Unanswered</span>
+                            <strong id="dlv-modal-unanswered" class="dlv-tabular">{{ total_questions }}</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 px-4 pb-4 pt-3">
+                    <button type="button" class="dlv-btn dlv-btn--secondary" data-bs-dismiss="modal">Keep Reviewing</button>
+                    <button type="button" class="dlv-btn dlv-btn--primary" id="dlv-confirm-submit">Submit &amp; View Results</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
 {% endblock %}

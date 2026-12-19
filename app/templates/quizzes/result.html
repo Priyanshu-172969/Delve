@@ -1,382 +1,254 @@
-
 {% extends "base.html" %}
 
 {% block title %}Quiz Results | DELVE{% endblock %}
 
 {% block content %}
+{% set total = attempt.total_questions %}
+{% set percentage = ((attempt.score / total) * 100) | round(1) if total else 0 %}
+{% set quiz_session = attempt.quiz_sessions %}
+{% set review_questions = quiz_session.quiz_data["questions"] %}
+{% set user_answers = quiz_session.user_answers %}
 
-<style>
-    .result-wrapper {
-        max-width: 950px;
-        margin: 0 auto;
-    }
+{% set counts = namespace(incorrect=0, unanswered=0) %}
+{% for q in review_questions %}
+    {% set ans = user_answers[loop.index0] %}
+    {% if ans is none %}
+        {% set counts.unanswered = counts.unanswered + 1 %}
+    {% elif ans != q["correct_option"] %}
+        {% set counts.incorrect = counts.incorrect + 1 %}
+    {% endif %}
+{% endfor %}
 
-    .result-hero {
-        background: linear-gradient(135deg, #172554, #1e40af);
-        color: white;
-        border-radius: 20px;
-    }
+{% set ring_circumference = 427.256 %}
+{% set ring_offset = (ring_circumference * (1 - (percentage / 100))) | round(2) %}
+{% set ring_class = "" if percentage >= 80 else ("dlv-score-ring-value--mid" if percentage >= 60 else "dlv-score-ring-value--low") %}
 
-    .score-circle {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.12);
-        border: 8px solid rgba(255, 255, 255, 0.75);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto;
-    }
+<section class="dlv-section">
+    <div class="dlv-container dlv-container--quiz">
+        <!-- Heading -->
+        <div class="text-center mb-4">
+            <span class="dlv-badge dlv-badge--success mb-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Quiz Completed</span>
+            </span>
+            <h1 class="dlv-page-title">Your Results</h1>
+            <p class="dlv-page-subtitle mx-auto">
+                A complete breakdown of your submitted answers and explanations.
+            </p>
+        </div>
 
-    .score-number {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1;
-    }
-
-    .result-stat {
-        border: 1px solid #e5e7eb;
-        border-radius: 14px;
-        background: white;
-    }
-
-    .review-card {
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        overflow: hidden;
-    }
-
-    .review-option {
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 12px 15px;
-        margin-bottom: 10px;
-    }
-
-    .option-correct {
-        background: #ecfdf5;
-        border-color: #86efac;
-    }
-
-    .option-wrong {
-        background: #fef2f2;
-        border-color: #fca5a5;
-    }
-
-    .explanation-box {
-        background: #eff6ff;
-        border-left: 4px solid #3b82f6;
-        border-radius: 8px;
-        padding: 15px;
-    }
-</style>
-
-
-<div class="container py-5">
-<div class="result-wrapper">
-
-    {% set percentage = ((attempt.score / attempt.total_questions) * 100) | round(1) %}
-    {% set incorrect = attempt.total_questions - attempt.score %}
-
-    {% set quiz_session = attempt.quiz_sessions %}
-    {% set review_questions = quiz_session.quiz_data["questions"] %}
-    {% set user_answers = quiz_session.user_answers %}
-
-
-    <!-- Results heading -->
-    <div class="text-center mb-4">
-
-        <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
-            Quiz Completed
-        </span>
-
-        <h1 class="fw-bold mb-2">Your Results</h1>
-
-        <p class="text-muted">
-            Here is a breakdown of your quiz performance.
-        </p>
-
-    </div>
-
-
-    <!-- Main score card -->
-    <div class="result-hero shadow-sm p-4 p-md-5 mb-4">
-
-        <div class="row align-items-center text-center">
-
-            <div class="col-md-6 mb-4 mb-md-0">
-
-                <div class="score-circle">
-
-                    <div class="score-number">
-                        {{ percentage }}%
+        <!-- Score Hero Card -->
+        <div class="dlv-result-hero mb-4">
+            <div class="dlv-result-hero-inner row align-items-center g-4 text-center text-md-start">
+                <div class="col-md-5">
+                    <div class="dlv-score-ring-wrap" role="img" aria-label="Score {{ percentage }} percent">
+                        <svg class="dlv-score-ring" viewBox="0 0 160 160" aria-hidden="true">
+                            <circle class="dlv-score-ring-track" cx="80" cy="80" r="68"/>
+                            <circle class="dlv-score-ring-value {{ ring_class }}"
+                                    cx="80"
+                                    cy="80"
+                                    r="68"
+                                    style="--dlv-ring-offset: {{ ring_offset }};"/>
+                        </svg>
+                        <div class="dlv-score-ring-text">
+                            <span class="dlv-score-pct dlv-tabular">{{ percentage }}%</span>
+                            <span class="small mt-1" style="color: var(--dlv-ink-inverse-muted);">Score</span>
+                        </div>
                     </div>
-
-                    <small class="mt-2">Your Score</small>
-
                 </div>
 
-            </div>
-
-
-            <div class="col-md-6">
-
-                {% if percentage >= 80 %}
-
-                    <h2 class="fw-bold mb-3">Excellent Work!</h2>
-
-                    <p class="mb-0 opacity-75">
-                        Outstanding performance. You have demonstrated
-                        a strong understanding of the material.
-                    </p>
-
-                {% elif percentage >= 60 %}
-
-                    <h2 class="fw-bold mb-3">Good Job!</h2>
-
-                    <p class="mb-0 opacity-75">
-                        A good attempt. Review the questions you missed
-                        to strengthen your understanding.
-                    </p>
-
-                {% elif percentage >= 40 %}
-
-                    <h2 class="fw-bold mb-3">Keep Practising!</h2>
-
-                    <p class="mb-0 opacity-75">
-                        You have made a start. Review the explanations
-                        and keep improving your knowledge.
-                    </p>
-
-                {% else %}
-
-                    <h2 class="fw-bold mb-3">Don't Give Up!</h2>
-
-                    <p class="mb-0 opacity-75">
-                        Every attempt is a learning opportunity.
-                        Review the material and try again.
-                    </p>
-
-                {% endif %}
-
-                <p class="mt-4 mb-0">
-                    You scored
-                    <strong>{{ attempt.score }}</strong>
-                    out of
-                    <strong>{{ attempt.total_questions }}</strong>
-                    questions.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Performance statistics -->
-    <div class="row g-3 mb-5">
-
-        <div class="col-md-4">
-            <div class="result-stat shadow-sm p-4 text-center h-100">
-
-                <h2 class="fw-bold text-success mb-1">
-                    {{ attempt.score }}
-                </h2>
-
-                <p class="text-muted mb-0">
-                    Correct Answers
-                </p>
-
-            </div>
-        </div>
-
-
-        <div class="col-md-4">
-            <div class="result-stat shadow-sm p-4 text-center h-100">
-
-                <h2 class="fw-bold text-danger mb-1">
-                    {{ incorrect }}
-                </h2>
-
-                <p class="text-muted mb-0">
-                    Incorrect / Unanswered
-                </p>
-
-            </div>
-        </div>
-
-
-        <div class="col-md-4">
-            <div class="result-stat shadow-sm p-4 text-center h-100">
-
-                <h2 class="fw-bold text-primary mb-1">
-                    {{ attempt.total_questions }}
-                </h2>
-
-                <p class="text-muted mb-0">
-                    Total Questions
-                </p>
-
-            </div>
-        </div>
-
-    </div>
-
-
-    <!-- Question review heading -->
-    <div class="mb-4">
-
-        <h3 class="fw-bold mb-2">
-            Review Your Answers
-        </h3>
-
-        <p class="text-muted mb-0">
-            Compare your selected answers with the correct answers
-            and read the explanations.
-        </p>
-
-    </div>
-
-
-    <!-- Question-by-question review -->
-    {% for question in review_questions %}
-
-        {% set question_number = loop.index %}
-        {% set selected_answer = user_answers[loop.index0] %}
-
-        <div class="review-card shadow-sm mb-4">
-
-            <div class="p-4">
-
-                <!-- Question heading -->
-                <div class="d-flex justify-content-between align-items-start mb-3">
-
-                    <h5 class="fw-bold mb-0">
-                        Question {{ question_number }}
-                    </h5>
-
-
-                    {% if selected_answer == question["correct_option"] %}
-
-                        <span class="badge bg-success-subtle text-success">
-                            Correct
-                        </span>
-
-                    {% elif selected_answer is none %}
-
-                        <span class="badge bg-secondary-subtle text-secondary">
-                            Not Answered
-                        </span>
-
+                <div class="col-md-7">
+                    {% if percentage >= 80 %}
+                        <h2 class="text-white fw-bold mb-2">Excellent Work</h2>
+                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
+                            Strong command of this material. Take a quick look through any missed explanations below to lock in the details.
+                        </p>
+                    {% elif percentage >= 60 %}
+                        <h2 class="text-white fw-bold mb-2">Solid Progress</h2>
+                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
+                            A good attempt. Reviewing the questions you missed or skipped is the fastest way to close the remaining gaps.
+                        </p>
+                    {% elif percentage >= 40 %}
+                        <h2 class="text-white fw-bold mb-2">Keep Practising</h2>
+                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
+                            You have a foundation to build on. Read each explanation carefully and revisit this topic when ready.
+                        </p>
                     {% else %}
-
-                        <span class="badge bg-danger-subtle text-danger">
-                            Incorrect
-                        </span>
-
+                        <h2 class="text-white fw-bold mb-2">Good Starting Point</h2>
+                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
+                            Every attempt clarifies what to study next. Use the explanations below to review the core concepts.
+                        </p>
                     {% endif %}
 
-                </div>
-
-
-                <!-- Question text -->
-                <p class="fs-5 mb-4">
-                    {{ question["question"] }}
-                </p>
-
-
-                <!-- All answer options -->
-                {% for key, value in question["options"].items() %}
-
-                    <div class="review-option
-
-                        {% if key == question['correct_option'] %}
-                            option-correct
-
-                        {% elif key == selected_answer %}
-                            option-wrong
-
-                        {% endif %}
-
-                    ">
-
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-
-                            <span>
-                                <strong>{{ key }}.</strong>
-                                {{ value }}
-                            </span>
-
-
-                            {% if key == question["correct_option"] %}
-
-                                <span class="badge bg-success">
-                                    Correct Answer
-                                </span>
-
-                            {% elif key == selected_answer %}
-
-                                <span class="badge bg-danger">
-                                    Your Answer
-                                </span>
-
-                            {% endif %}
-
-                        </div>
-
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3"
+                         style="background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);">
+                        <span class="small" style="color: var(--dlv-ink-inverse-muted);">Final score:</span>
+                        <strong class="text-white dlv-tabular">{{ attempt.score }} / {{ total }}</strong>
                     </div>
-
-                {% endfor %}
-
-
-                <!-- Explanation -->
-                <div class="explanation-box mt-4">
-
-                    <h6 class="fw-bold mb-2">
-                        Explanation
-                    </h6>
-
-                    <p class="mb-0">
-                        {{ question["explanation"] }}
-                    </p>
-
                 </div>
-
             </div>
-
         </div>
 
-    {% endfor %}
+        <!-- Actual Result Breakdown -->
+        <div class="row g-3 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="dlv-card dlv-stat-card">
+                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-teal);">{{ attempt.score }}</div>
+                    <div class="dlv-stat-label">Correct</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="dlv-card dlv-stat-card">
+                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-danger);">{{ counts.incorrect }}</div>
+                    <div class="dlv-stat-label">Incorrect</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="dlv-card dlv-stat-card">
+                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-ink-muted);">{{ counts.unanswered }}</div>
+                    <div class="dlv-stat-label">Unanswered</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="dlv-card dlv-stat-card">
+                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-brand);">{{ total }}</div>
+                    <div class="dlv-stat-label">Total Questions</div>
+                </div>
+            </div>
+        </div>
 
+        <!-- Review Header + Filters -->
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Review Your Answers</h2>
+                <p class="text-muted small mb-0">
+                    Compare your selections with the correct options and read each explanation.
+                </p>
+            </div>
 
-    <!-- Bottom navigation -->
-    <div class="d-flex justify-content-center flex-wrap gap-3 mt-5 mb-4">
+            <div class="dlv-filter-bar" role="group" aria-label="Filter reviewed questions" id="dlv-result-filters">
+                <button type="button" class="dlv-filter-btn is-active" data-filter="all" aria-pressed="true">
+                    All ({{ total }})
+                </button>
+                <button type="button" class="dlv-filter-btn" data-filter="correct" aria-pressed="false">
+                    Correct ({{ attempt.score }})
+                </button>
+                <button type="button" class="dlv-filter-btn" data-filter="incorrect" aria-pressed="false">
+                    Incorrect ({{ counts.incorrect }})
+                </button>
+                <button type="button" class="dlv-filter-btn" data-filter="unanswered" aria-pressed="false">
+                    Unanswered ({{ counts.unanswered }})
+                </button>
+            </div>
+        </div>
 
-        <a
-            href="{{ url_for('quizzes.history') }}"
-            class="btn btn-outline-primary btn-lg px-4"
-        >
-            View Quiz History
-        </a>
+        <!-- Question-by-Question Review -->
+        <div id="dlv-review-list">
+            {% for question in review_questions %}
+                {% set question_number = loop.index %}
+                {% set selected_answer = user_answers[loop.index0] %}
+                {% set is_correct = (selected_answer == question["correct_option"]) %}
+                {% set is_unanswered = (selected_answer is none) %}
+                {% set status_key = "correct" if is_correct else ("unanswered" if is_unanswered else "incorrect") %}
 
-        <a
-            href="{{ url_for('quizzes.document_upload') }}"
-            class="btn btn-primary btn-lg px-4"
-        >
-            Generate Another Quiz
-        </a>
+                <article class="dlv-card dlv-card-pad mb-3" data-review-item data-status="{{ status_key }}">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h3 class="h6 fw-bold mb-0 dlv-tabular">Question {{ question_number }}</h3>
 
+                        {% if is_correct %}
+                            <span class="dlv-badge dlv-badge--success">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>Correct</span>
+                            </span>
+                        {% elif is_unanswered %}
+                            <span class="dlv-badge dlv-badge--neutral">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                <span>Not Answered</span>
+                            </span>
+                        {% else %}
+                            <span class="dlv-badge dlv-badge--danger">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                                <span>Incorrect</span>
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <p class="dlv-question-text mb-3">{{ question["question"] }}</p>
+
+                    <div class="d-grid gap-2">
+                        {% for key, value in question["options"].items() %}
+                            {% set is_option_correct = (key == question["correct_option"]) %}
+                            {% set is_option_selected = (key == selected_answer) %}
+                            <div class="dlv-review-option {% if is_option_correct %}dlv-review-option--correct{% elif is_option_selected %}dlv-review-option--wrong{% endif %}">
+                                <div class="d-flex align-items-start gap-2" style="flex: 1; min-width: 200px;">
+                                    <strong class="font-monospace">{{ key }}.</strong>
+                                    <span>{{ value }}</span>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    {% if is_option_correct %}
+                                        <span class="dlv-badge dlv-badge--success">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="20 6 9 17 4 12"/>
+                                            </svg>
+                                            <span>{% if is_option_selected %}Your Answer &middot; Correct{% else %}Correct Answer{% endif %}</span>
+                                        </span>
+                                    {% elif is_option_selected %}
+                                        <span class="dlv-badge dlv-badge--danger">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                                <line x1="6" y1="6" x2="18" y2="18"/>
+                                            </svg>
+                                            <span>Your Answer</span>
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="dlv-explanation">
+                        <div class="dlv-explanation-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <span>Explanation</span>
+                        </div>
+                        <p class="mb-0 small" style="color: var(--dlv-ink-secondary); line-height: 1.6;">
+                            {{ question["explanation"] }}
+                        </p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div class="dlv-card dlv-card-pad text-center dlv-is-hidden" id="dlv-filter-empty">
+            <p class="text-muted mb-0">No questions match this filter.</p>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-5">
+            <a href="{{ url_for('quizzes.history') }}" class="dlv-btn dlv-btn--secondary dlv-btn--lg">
+                View Quiz History
+            </a>
+            <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">
+                Start Built-in Quiz
+            </a>
+            <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-btn dlv-btn--teal dlv-btn--lg">
+                Upload New Document
+            </a>
+        </div>
     </div>
-
-
-    <div class="text-center text-muted small">
-        DELVE | From Curiosity to Clarity.
-    </div>
-
-</div>
-</div>
-
+</section>
 {% endblock %}

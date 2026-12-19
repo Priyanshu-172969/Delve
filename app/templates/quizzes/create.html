@@ -1,216 +1,180 @@
-
 {% extends "base.html" %}
 
-{% block title %}
-Configure Quiz | DELVE
-{% endblock %}
+{% block title %}Configure Built-in Quiz | DELVE{% endblock %}
 
 {% block content %}
+<section class="dlv-section">
+    <div class="dlv-container" style="max-width: 1020px;">
+        <!-- Mode Switcher -->
+        <div class="dlv-mode-tabs" role="navigation" aria-label="Quiz creation modes">
+            <a href="{{ url_for('quizzes.create') }}" class="dlv-mode-tab is-active" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                <span>Built-in Quiz Bank</span>
+            </a>
+            <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-mode-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Document Quiz (AI)</span>
+            </a>
+        </div>
 
-<div class="container py-5">
+        <!-- Heading -->
+        <div class="dlv-page-header">
+            <div class="dlv-eyebrow">Built-in Quiz Mode</div>
+            <h1 class="dlv-page-title">Configure your quiz</h1>
+            <p class="dlv-page-subtitle">
+                Pick a bioscience category from DELVE&rsquo;s question bank and choose how many questions you would like to attempt.
+            </p>
+        </div>
 
-    <!-- Page Heading -->
-    <div class="text-center mb-5">
-        <p class="text-primary fw-semibold mb-2">
-            TEST YOUR KNOWLEDGE
-        </p>
+        {% if error %}
+            <div class="dlv-alert dlv-alert--danger mb-4" role="alert">
+                <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <div class="dlv-alert-body">{{ error }}</div>
+            </div>
+        {% endif %}
 
-        <h1 class="fw-bold">Create Your Quiz</h1>
+        {% if success %}
+            <div class="dlv-alert dlv-alert--success mb-4" role="alert">
+                <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <div class="dlv-alert-body">{{ success }}</div>
+            </div>
+        {% endif %}
 
-        <p class="text-muted">
-            Choose your subject and customize your learning experience.
-        </p>
-    </div>
-
-
-    <!-- Configuration Card -->
-    <div class="row justify-content-center">
-        <div class="col-lg-7 col-md-9">
-
-            <div class="card border-0 shadow-sm">
-                <div class="card-body p-4 p-md-5">
-
-                    <h4 class="fw-bold mb-4">
-                        Quiz Configuration
-                    </h4>
-
-                    <!-- Error Message -->
-                    {% if error %}
-                        <div class="alert alert-danger" role="alert">
-                            {{ error }}
-                        </div>
-                    {% endif %}
-
-                    <!-- Success Message -->
-                    {% if success %}
-                        <div class="alert alert-success" role="alert">
-                            {{ success }}
-                        </div>
-                    {% endif %}
-
-
-                    <form method="POST"
-                          action="{{ url_for('quizzes.create') }}">
-
-                        <!-- Category Selection -->
-                        <div class="mb-4">
-
-                            <label for="category"
-                                   class="form-label fw-semibold">
-                                Select Biotechnology Category
-                            </label>
-
-                            <select class="form-select"
-                                    id="category"
-                                    name="category"
-                                    required>
-
-                                <option value=""
-                                        disabled
-                                        {% if not selected_category %}selected{% endif %}>
-                                    Choose a category
-                                </option>
-
+        <form method="POST" action="{{ url_for('quizzes.create') }}" id="dlv-create-form">
+            <div class="row g-4 align-items-start">
+                <!-- Left: Selectors -->
+                <div class="col-lg-8">
+                    <div class="dlv-card dlv-card-pad">
+                        <!-- Category Selector -->
+                        <fieldset class="mb-4 pb-2 border-0 p-0">
+                            <legend class="dlv-label fs-6 mb-3">
+                                1. Select category
+                            </legend>
+                            <div class="dlv-choice-grid">
                                 {% for category in categories %}
-                                    <option value="{{ category }}"
-                                        {% if selected_category == category %}selected{% endif %}>
-                                        {{ category }}
-                                    </option>
+                                    <div class="dlv-choice-option">
+                                        <input type="radio"
+                                               class="dlv-choice-input"
+                                               name="category"
+                                               id="category_{{ loop.index }}"
+                                               value="{{ category }}"
+                                               {% if selected_category == category %}checked{% endif %}
+                                               required>
+                                        <label class="dlv-choice-label" for="category_{{ loop.index }}">
+                                            <span>{{ category }}</span>
+                                            <span class="dlv-choice-check" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polyline points="20 6 9 17 4 12"/>
+                                                </svg>
+                                            </span>
+                                        </label>
+                                    </div>
                                 {% endfor %}
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- Question Count -->
-                        <div class="mb-4">
-
-                            <label for="question_count"
-                                   class="form-label fw-semibold">
-                                Number of Questions
-                            </label>
-
-                            <select class="form-select"
-                                    id="question_count"
-                                    name="question_count"
-                                    required>
-
-                                <option value=""
-                                        disabled
-                                        {% if not selected_count %}selected{% endif %}>
-                                    Choose question count
-                                </option>
-
-                                {% for count in question_counts %}
-                                    <option value="{{ count }}"
-                                        {% if selected_count == count %}selected{% endif %}>
-                                        {{ count }} Questions
-                                    </option>
-                                {% endfor %}
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- Dynamic Quiz Summary -->
-                        <div class="bg-light border rounded-3 p-3 mb-4">
-
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-
-                                <h6 class="fw-semibold mb-0">
-                                    Quiz Summary
-                                </h6>
-
-                                <span class="badge bg-primary"
-                                      id="question-count-summary">
-                                    Select a length
-                                </span>
-
                             </div>
+                        </fieldset>
 
-                            <p class="text-muted mb-3"
-                               id="question-count-description">
-                                Choose your preferred number of questions.
-                            </p>
+                        <hr class="my-4" style="border-color: var(--dlv-border);">
 
-                            <hr>
+                        <!-- Question Count Selector -->
+                        <fieldset class="border-0 p-0">
+                            <legend class="dlv-label fs-6 mb-3">
+                                2. Number of questions
+                            </legend>
+                            <div class="dlv-count-grid">
+                                {% for count in question_counts %}
+                                    <div class="dlv-choice-option">
+                                        <input type="radio"
+                                               class="dlv-choice-input"
+                                               name="question_count"
+                                               id="count_{{ count }}"
+                                               value="{{ count }}"
+                                               {% if selected_count == count %}checked{% endif %}
+                                               required>
+                                        <label class="dlv-count-label" for="count_{{ count }}">
+                                            <span class="dlv-count-num dlv-tabular">{{ count }}</span>
+                                            <span class="dlv-count-sub">Questions</span>
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
 
-                            <p class="text-muted small mb-1">
-                                Each question has four answer options.
-                            </p>
-
-                            <p class="text-muted small mb-0">
-                                Exactly one correct answer per question.
-                            </p>
-
+                <!-- Right: Live Summary -->
+                <div class="col-lg-4">
+                    <div class="dlv-summary-panel" aria-live="polite">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                            <h2 class="h6 fw-bold mb-0">Quiz Summary</h2>
+                            <span class="dlv-badge dlv-badge--brand">Built-in</span>
                         </div>
 
-
-                        <!-- Submit Button -->
-                        <div class="d-grid">
-
-                            <button type="submit"
-                                    class="btn btn-primary btn-lg">
-                                Confirm Configuration
-                            </button>
-
+                        <div class="dlv-summary-item">
+                            <span class="text-muted">Subject</span>
+                            <strong id="dlv-summary-category" class="text-end">{{ selected_category if selected_category else "Not selected" }}</strong>
+                        </div>
+                        <div class="dlv-summary-item">
+                            <span class="text-muted">Length</span>
+                            <strong id="dlv-summary-count" class="dlv-tabular">{{ (selected_count ~ " Questions") if selected_count else "Not selected" }}</strong>
+                        </div>
+                        <div class="dlv-summary-item">
+                            <span class="text-muted">Source</span>
+                            <strong>Question Bank</strong>
                         </div>
 
-                    </form>
+                        <div class="dlv-summary-rules">
+                            <div class="dlv-summary-rule">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>Four answer options per question (A&ndash;D).</span>
+                            </div>
+                            <div class="dlv-summary-rule">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>Exactly one correct answer per question.</span>
+                            </div>
+                            <div class="dlv-summary-rule">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>Explanations appear after submission.</span>
+                            </div>
+                        </div>
 
+                        <button type="submit" class="dlv-btn dlv-btn--primary dlv-btn--lg w-100 mt-4">
+                            <span>Start Quiz</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
+
+                        <p class="text-muted small text-center mt-3 mb-0">
+                            Have your own notes?
+                            <a href="{{ url_for('quizzes.document_upload') }}" class="fw-semibold text-decoration-none" style="color: var(--dlv-teal);">
+                                Upload a document
+                            </a>
+                        </p>
+                    </div>
                 </div>
             </div>
-
-        </div>
+        </form>
     </div>
-
-</div>
-
-
-<!-- Dynamic Question Count Script -->
-<script>
-
-    const questionCountSelect = document.getElementById("question_count");
-
-    const questionCountSummary = document.getElementById("question-count-summary");
-
-    const questionCountDescription = document.getElementById("question-count-description");
-
-
-    function updateQuestionSummary() {
-
-        const selectedCount = questionCountSelect.value;
-
-        if (selectedCount === "") {
-
-            questionCountSummary.textContent = "Select a length";
-
-            questionCountDescription.textContent =
-                "Choose your preferred number of questions.";
-
-        } else {
-
-            questionCountSummary.textContent =
-                selectedCount + " Questions";
-
-            questionCountDescription.textContent =
-                "You have selected " + selectedCount +
-                " questions for this quiz.";
-
-        }
-
-    }
-
-
-    // Set the summary when the page loads
-    updateQuestionSummary();
-
-
-    // Update the summary whenever the selection changes
-    questionCountSelect.addEventListener("change", updateQuestionSummary);
-
-</script>
-
+</section>
 {% endblock %}

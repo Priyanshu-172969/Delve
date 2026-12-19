@@ -1,83 +1,237 @@
-
-<!-- base.html -> Elements common to almost every page -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{% block title %}{% endblock %}</title>
-    <link href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"  integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin = "anonymous">
+    <title>{% block title %}DELVE — From Curiosity to Clarity.{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head_extra %}{% endblock %}
 </head>
-<body>
+<body class="dlv-body">
+    <a class="dlv-skip-link" href="#dlv-main-content">Skip to main content</a>
 
-    <header>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <header class="dlv-header">
+        <nav class="navbar navbar-expand-lg dlv-navbar" aria-label="Primary navigation">
+            <div class="dlv-container d-flex align-items-center justify-content-between flex-wrap">
+                <a class="dlv-brand" href="{{ url_for('main.home') }}" aria-label="DELVE Home">
+                    <span class="dlv-brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z"/>
+                            <circle cx="12" cy="12" r="2.6"/>
+                            <path d="M12 3v6.4M20 7.5l-5.7 3.2M4 7.5l5.7 3.2"/>
+                        </svg>
+                    </span>
+                    <span>DELVE</span>
+                </a>
 
-          <div class="container-fluid">
-            <a class="navbar-brand" href="/">DELVE</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            
-            
-            
-      {% if current_user.is_authenticated %}
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="{{url_for('main.home')}}">Homepage</a>
-            </li>
-            <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('main.dashboard') }}">
-              Dashboard
-            </a>
-            </li>
+                <button class="navbar-toggler dlv-navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#dlvNavbarMenu"
+                        aria-controls="dlvNavbarMenu"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
 
-            <li class="nav-item">
-            <a class="nav-link" href="{{url_for('quizzes.create')}}">Explore</a>
-            </li>
-            
-            <li>
-            <form method="POST" action="{{ url_for('auth.logout') }}">
-            <button type="submit" class="btn btn-link nav-link">
-                  Logout
-            </button>
-            </form>  
-            </li>
+                <div class="collapse navbar-collapse dlv-nav-collapse" id="dlvNavbarMenu">
+                    {% if current_user.is_authenticated %}
+                        <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0 gap-lg-1">
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link {% if request.endpoint == 'main.home' %}is-active{% endif %}"
+                                   {% if request.endpoint == 'main.home' %}aria-current="page"{% endif %}
+                                   href="{{ url_for('main.home') }}">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link {% if request.endpoint == 'main.dashboard' %}is-active{% endif %}"
+                                   {% if request.endpoint == 'main.dashboard' %}aria-current="page"{% endif %}
+                                   href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link {% if request.endpoint == 'quizzes.create' %}is-active{% endif %}"
+                                   {% if request.endpoint == 'quizzes.create' %}aria-current="page"{% endif %}
+                                   href="{{ url_for('quizzes.create') }}">Built-in Quizzes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link {% if request.endpoint == 'quizzes.document_upload' %}is-active{% endif %}"
+                                   {% if request.endpoint == 'quizzes.document_upload' %}aria-current="page"{% endif %}
+                                   href="{{ url_for('quizzes.document_upload') }}">Document Quiz</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link {% if request.endpoint == 'quizzes.history' %}is-active{% endif %}"
+                                   {% if request.endpoint == 'quizzes.history' %}aria-current="page"{% endif %}
+                                   href="{{ url_for('quizzes.history') }}">History</a>
+                            </li>
+                        </ul>
 
-      {% else %}
+                        <div class="dlv-nav-actions">
+                            <span class="dlv-nav-user" title="{{ current_user.username }}">
+                                <span class="dlv-nav-avatar" aria-hidden="true">{{ current_user.username[0] if current_user.username else 'U' }}</span>
+                                <span class="dlv-nav-username">{{ current_user.username }}</span>
+                            </span>
+                            <form method="POST" action="{{ url_for('auth.logout') }}" class="m-0" id="dlv-logout-form">
+                                <button type="submit"
+                                        class="dlv-btn dlv-btn--secondary dlv-btn--sm"
+                                        id="dlv-logout-trigger"
+                                        aria-haspopup="dialog"
+                                        aria-controls="dlvLogoutModal">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                        <polyline points="16 17 21 12 16 7"/>
+                                        <line x1="21" y1="12" x2="9" y2="12"/>
+                                    </svg>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0 gap-lg-1">
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link {% if request.endpoint == 'main.home' %}is-active{% endif %}"
+                                   {% if request.endpoint == 'main.home' %}aria-current="page"{% endif %}
+                                   href="{{ url_for('main.home') }}">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link" href="{{ url_for('main.home') }}#modes">Quiz Modes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link dlv-nav-link" href="{{ url_for('main.home') }}#how-it-works">How It Works</a>
+                            </li>
+                        </ul>
 
-          <li class="nav-item">
-          <a class="nav-link" href= "{{url_for('auth.register')}}">Register</a>
-          </li>
-          <li class="nav-item">
-          <a class="nav-link" href= "{{url_for('auth.login')}}">Login</a>
-          </li>
-      {% endif %}
-      </ul>
-    </div>
-  </div>
-</nav>
+                        <div class="dlv-nav-actions">
+                            <a class="dlv-btn dlv-btn--ghost dlv-btn--sm" href="{{ url_for('auth.login') }}">Login</a>
+                            <a class="dlv-btn dlv-btn--primary dlv-btn--sm" href="{{ url_for('auth.register') }}">Register</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
     </header>
 
-<main class="container mt-4">
+    <main id="dlv-main-content" class="dlv-main">
+        {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                <div class="dlv-container dlv-flash-region" aria-live="polite">
+                    {% for category, message in messages %}
+                        {% set alert_variant = category if category in ['success', 'danger', 'error', 'warning', 'info'] else 'info' %}
+                        <div class="dlv-alert dlv-alert--{{ alert_variant }} alert-dismissible fade show" role="alert">
+                            {% if alert_variant == 'success' %}
+                                <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            {% elif alert_variant in ['danger', 'error'] %}
+                                <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="12"/>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                </svg>
+                            {% else %}
+                                <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="16" x2="12" y2="12"/>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                </svg>
+                            {% endif %}
+                            <div class="dlv-alert-body">{{ message }}</div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close message"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
 
-   {% with messages = get_flashed_messages(with_categories=True) %}
-    {% for category, message in messages %}
-        <div class="alert alert-{{ category }}" role="alert">
-            {{ message }}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="dlv-footer">
+        <div class="dlv-container dlv-footer-inner">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <a class="dlv-brand" href="{{ url_for('main.home') }}" style="font-size: 1rem;">
+                    <span class="dlv-brand-mark" style="width: 28px; height: 28px; border-radius: 8px;" aria-hidden="true">
+                        <svg style="width: 15px; height: 15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z"/>
+                            <circle cx="12" cy="12" r="2.6"/>
+                        </svg>
+                    </span>
+                    <span>DELVE</span>
+                </a>
+                <span class="text-muted small">From Curiosity to Clarity.</span>
+            </div>
+
+            <nav class="dlv-footer-links" aria-label="Footer navigation">
+                <a href="{{ url_for('main.home') }}">Home</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('quizzes.create') }}">Built-in Quizzes</a>
+                    <a href="{{ url_for('quizzes.document_upload') }}">Document Quiz</a>
+                    <a href="{{ url_for('quizzes.history') }}">History</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                    <a href="{{ url_for('auth.register') }}">Register</a>
+                {% endif %}
+            </nav>
         </div>
-    {% endfor %}
-  {% endwith %}
+    </footer>
 
+    {% if current_user.is_authenticated %}
+        <!-- Logout Confirmation Modal -->
+        <div class="modal fade"
+             id="dlvLogoutModal"
+             tabindex="-1"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="dlvLogoutModalTitle"
+             aria-describedby="dlvLogoutModalDesc"
+             aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered dlv-modal-dialog">
+                <div class="modal-content dlv-modal-content">
+                    <div class="modal-header dlv-modal-header">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="dlv-modal-icon dlv-modal-icon--warning" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="modal-title h5 fw-bold mb-1" id="dlvLogoutModalTitle">Are you sure you want to sign out?</h2>
+                                <p class="text-muted small mb-0" id="dlvLogoutModalDesc">
+                                    You&rsquo;ll need to log back in with your email and password to start quizzes or view your history.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close mt-1 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-footer dlv-modal-footer">
+                        <button type="button"
+                                class="dlv-btn dlv-btn--secondary"
+                                id="dlv-logout-cancel"
+                                data-bs-dismiss="modal">
+                            Stay signed in
+                        </button>
+                        <button type="button"
+                                class="dlv-btn dlv-btn--danger"
+                                id="dlv-logout-confirm">
+                            Sign out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
 
-    {% block content %}
-    {% endblock %}
-
-</main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IE0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/quiz.js') }}" defer></script>
 </body>
 </html>

@@ -1,25 +1,121 @@
 {% extends "base.html" %}
-{% block title %}Login{% endblock %}
+
+{% block title %}Log In | DELVE{% endblock %}
+
 {% block content %}
-<h2>Log in</h2>
-<p>To continue learning with DELVE.</p>
-<form method = "POST" action = "{{url_for('auth.login')}}">  
-{% if error %}
-    <div class="alert alert-danger">
-        {{ error }}
+<section class="dlv-auth-section">
+    <div class="dlv-container">
+        <div class="dlv-auth-shell">
+            <!-- Brand Panel -->
+            <aside class="dlv-auth-aside">
+                <div class="dlv-auth-aside-inner">
+                    <span class="dlv-badge" style="background: rgba(255,255,255,0.1); color: #7dd3fc; border-color: rgba(255,255,255,0.16);">
+                        DELVE Account
+                    </span>
+                    <h2 class="dlv-auth-aside-title">Pick up right where your curiosity left off.</h2>
+                    <p class="mb-0" style="color: var(--dlv-ink-inverse-muted); font-size: 0.93rem;">
+                        From Curiosity to Clarity. Sign in to access built-in quizzes, document-based generation, and your saved quiz history.
+                    </p>
+
+                    <ul class="dlv-auth-aside-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>Curated bioscience bank across five categories</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>AI-powered quizzes from PDF, DOCX, or TXT files</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>Complete explanations and attempt history</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dlv-auth-aside-inner pt-4">
+                    <span class="small" style="color: var(--dlv-ink-subtle);">DELVE &middot; Educational Quiz Platform</span>
+                </div>
+            </aside>
+
+            <!-- Login Form Pane -->
+            <div class="dlv-auth-form-pane">
+                <h1 class="dlv-auth-title">Log in</h1>
+                <p class="text-muted mb-4">Enter your email and password to continue learning with DELVE.</p>
+
+                {% if error %}
+                    <div class="dlv-alert dlv-alert--danger" role="alert">
+                        <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <div class="dlv-alert-body">{{ error }}</div>
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('auth.login') }}">
+                    <div class="mb-3">
+                        <label for="email" class="dlv-label">Email address</label>
+                        <input type="email"
+                               value="{{ email or '' }}"
+                               class="dlv-input"
+                               name="email"
+                               id="email"
+                               autocomplete="email"
+                               placeholder="you@example.com"
+                               required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="dlv-label">Password</label>
+                        <div class="dlv-password-wrap">
+                            <input type="password"
+                                   class="dlv-input"
+                                   name="password"
+                                   id="password"
+                                   autocomplete="current-password"
+                                   placeholder="Enter your password"
+                                   required>
+                            <button type="button"
+                                    class="dlv-password-toggle"
+                                    data-dlv-toggle-password="password"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+                                <svg class="dlv-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg class="dlv-icon-eye-off dlv-is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="dlv-btn dlv-btn--primary dlv-btn--lg w-100">
+                        <span>Log In</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="dlv-auth-footer-link">
+                    Don&rsquo;t have an account?
+                    <a href="{{ url_for('auth.register') }}">Create one</a>
+                </div>
+            </div>
+        </div>
     </div>
-{% endif %}
-
-<div class="mb-3">
-    <label for="email" class="form-label">Email</label>
-    <input type="email" value="{{ email or '' }}" class="form-control" name="email" id="email" aria-describedby="emailHelp" required>
-  </div>
-
-  <div class="mb-3">
-    <label for="password" class="form-label">Password</label>
-    <input type="password" class="form-control" name="password" id="password" required>
-  </div>
-  <button type="submit" class="btn btn-primary">Login</button>
-</form> 
-<p>Don't have an account? <a href = "{{url_for('auth.register')}}">Register</a></p>
+</section>
 {% endblock %}
