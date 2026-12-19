@@ -1,53 +1,43 @@
 {% extends "base.html" %}
 
-{% block title %}Register | DELVE{% endblock %}
+{% block title %}Create account | DELVE{% endblock %}
 
 {% block content %}
 <section class="dlv-auth-section">
     <div class="dlv-container">
         <div class="dlv-auth-shell">
-            <!-- Brand Panel -->
+            <!-- Observatory Side Panel -->
             <aside class="dlv-auth-aside">
                 <div class="dlv-auth-aside-inner">
-                    <span class="dlv-badge" style="background: rgba(255,255,255,0.1); color: #5eead4; border-color: rgba(255,255,255,0.16);">
-                        Get Started
-                    </span>
-                    <h2 class="dlv-auth-aside-title">Create your calm study workspace.</h2>
-                    <p class="mb-0" style="color: var(--dlv-ink-inverse-muted); font-size: 0.93rem;">
-                        Register once to generate focused quizzes from your own study documents or DELVE&rsquo;s built-in bioscience bank.
+                    <span class="dlv-badge dlv-badge--cobalt dlv-badge--mono">New Account</span>
+                    <h2 class="dlv-auth-heading">
+                        Build a calmer way to <em>check</em> what you know.
+                    </h2>
+                    <p class="dlv-text-secondary small mb-0">
+                        Create your account to practise from DELVE&rsquo;s built-in bioscience bank or generate custom quizzes from PDF, DOCX, and TXT study notes.
                     </p>
-
-                    <ul class="dlv-auth-aside-list">
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="20 6 9 17 4 12"/>
-                            </svg>
-                            <span>Personal workspace for saved quiz attempts</span>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="20 6 9 17 4 12"/>
-                            </svg>
-                            <span>Choose 10, 20, or 30 questions per session</span>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="20 6 9 17 4 12"/>
-                            </svg>
-                            <span>Clear post-quiz grading and explanations</span>
-                        </li>
-                    </ul>
                 </div>
 
-                <div class="dlv-auth-aside-inner pt-4">
-                    <span class="small" style="color: var(--dlv-ink-subtle);">From Curiosity to Clarity.</span>
+                <div class="dlv-auth-aside-inner py-4" aria-hidden="true">
+                    <svg viewBox="0 0 320 96" fill="none" style="width: 100%; height: auto;">
+                        <ellipse cx="160" cy="48" rx="136" ry="34" stroke="rgba(176,189,206,0.18)" stroke-width="1"/>
+                        <ellipse cx="160" cy="48" rx="96" ry="26" stroke="rgba(131,169,255,0.42)" stroke-width="1.2" stroke-dasharray="4 4" transform="rotate(10 160 48)"/>
+                        <circle cx="160" cy="48" r="10" fill="rgba(131,169,255,0.2)" stroke="#83a9ff" stroke-width="1.5"/>
+                        <circle cx="160" cy="48" r="3" fill="#f4f3ed"/>
+                        <circle cx="76" cy="36" r="5" fill="#43d9c2"/>
+                        <circle cx="244" cy="60" r="5.5" fill="#e6b77a"/>
+                    </svg>
+                </div>
+
+                <div class="dlv-auth-aside-inner">
+                    <span class="dlv-mono small dlv-text-muted">10, 20, or 30 questions &middot; Explanations included</span>
                 </div>
             </aside>
 
             <!-- Register Form Pane -->
-            <div class="dlv-auth-form-pane">
-                <h1 class="dlv-auth-title">Create account</h1>
-                <p class="text-muted mb-4">Fill in your details to register for DELVE.</p>
+            <div class="dlv-auth-pane">
+                <h1 class="dlv-auth-form-title">Create account</h1>
+                <p class="dlv-text-muted small mb-4">Fill in your details below to get started with DELVE.</p>
 
                 {% if error %}
                     <div class="dlv-alert dlv-alert--danger" role="alert">
@@ -142,7 +132,7 @@
                     </div>
 
                     <button type="submit" class="dlv-btn dlv-btn--primary dlv-btn--lg w-100">
-                        <span>Create Account</span>
+                        <span>Create account</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
@@ -150,7 +140,7 @@
                     </button>
                 </form>
 
-                <div class="dlv-auth-footer-link">
+                <div class="dlv-auth-switch">
                     Already have an account?
                     <a href="{{ url_for('auth.login') }}">Log in</a>
                 </div>

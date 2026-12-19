@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Quiz Results | DELVE{% endblock %}
+{% block title %}Results | DELVE{% endblock %}
 
 {% block content %}
 {% set total = attempt.total_questions %}
@@ -25,23 +25,14 @@
 
 <section class="dlv-section">
     <div class="dlv-container dlv-container--quiz">
-        <!-- Heading -->
         <div class="text-center mb-4">
-            <span class="dlv-badge dlv-badge--success mb-3">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                <span>Quiz Completed</span>
-            </span>
-            <h1 class="dlv-page-title">Your Results</h1>
-            <p class="dlv-page-subtitle mx-auto">
-                A complete breakdown of your submitted answers and explanations.
-            </p>
+            <span class="dlv-badge dlv-badge--accent dlv-badge--mono mb-3">Session Graded</span>
+            <h1 class="dlv-page-title">Your answers are ready for review.</h1>
         </div>
 
-        <!-- Score Hero Card -->
-        <div class="dlv-result-hero mb-4">
-            <div class="dlv-result-hero-inner row align-items-center g-4 text-center text-md-start">
+        <!-- Observatory Scorecard -->
+        <div class="dlv-scorecard">
+            <div class="row align-items-center g-4 text-center text-md-start">
                 <div class="col-md-5">
                     <div class="dlv-score-ring-wrap" role="img" aria-label="Score {{ percentage }} percent">
                         <svg class="dlv-score-ring" viewBox="0 0 160 160" aria-hidden="true">
@@ -54,78 +45,68 @@
                         </svg>
                         <div class="dlv-score-ring-text">
                             <span class="dlv-score-pct dlv-tabular">{{ percentage }}%</span>
-                            <span class="small mt-1" style="color: var(--dlv-ink-inverse-muted);">Score</span>
+                            <span class="dlv-mono mt-1" style="font-size: 0.68rem; color: var(--dlv-ink-muted); letter-spacing: 0.08em;">SCORE</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-7">
                     {% if percentage >= 80 %}
-                        <h2 class="text-white fw-bold mb-2">Excellent Work</h2>
-                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
-                            Strong command of this material. Take a quick look through any missed explanations below to lock in the details.
+                        <h2 class="dlv-display h2 mb-2">Strong grasp of the material.</h2>
+                        <p class="dlv-text-secondary mb-3">
+                            Skim any explanations you missed below to keep the subtler details sharp.
                         </p>
                     {% elif percentage >= 60 %}
-                        <h2 class="text-white fw-bold mb-2">Solid Progress</h2>
-                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
-                            A good attempt. Reviewing the questions you missed or skipped is the fastest way to close the remaining gaps.
+                        <h2 class="dlv-display h2 mb-2">Solid understanding so far.</h2>
+                        <p class="dlv-text-secondary mb-3">
+                            Walk through the incorrect or unanswered questions below to close the remaining gaps.
                         </p>
                     {% elif percentage >= 40 %}
-                        <h2 class="text-white fw-bold mb-2">Keep Practising</h2>
-                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
-                            You have a foundation to build on. Read each explanation carefully and revisit this topic when ready.
+                        <h2 class="dlv-display h2 mb-2">Good momentum to build on.</h2>
+                        <p class="dlv-text-secondary mb-3">
+                            Each explanation below highlights the reasoning behind the correct option.
                         </p>
                     {% else %}
-                        <h2 class="text-white fw-bold mb-2">Good Starting Point</h2>
-                        <p class="mb-3" style="color: var(--dlv-ink-inverse-muted);">
-                            Every attempt clarifies what to study next. Use the explanations below to review the core concepts.
+                        <h2 class="dlv-display h2 mb-2">A clear map of what to revisit.</h2>
+                        <p class="dlv-text-secondary mb-3">
+                            Every question is a chance to understand the material better. Read through the explanations when you are ready.
                         </p>
                     {% endif %}
 
                     <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3"
-                         style="background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);">
-                        <span class="small" style="color: var(--dlv-ink-inverse-muted);">Final score:</span>
-                        <strong class="text-white dlv-tabular">{{ attempt.score }} / {{ total }}</strong>
+                         style="background: rgba(255,255,255,0.06); border: 1px solid var(--dlv-border-strong);">
+                        <span class="dlv-mono small dlv-text-muted">FINAL SCORE</span>
+                        <strong class="dlv-tabular" style="color: var(--dlv-ink);">{{ attempt.score }} / {{ total }}</strong>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Actual Result Breakdown -->
-        <div class="row g-3 mb-5">
-            <div class="col-6 col-md-3">
-                <div class="dlv-card dlv-stat-card">
-                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-teal);">{{ attempt.score }}</div>
-                    <div class="dlv-stat-label">Correct</div>
-                </div>
+        <!-- Real Data Breakdown Strip -->
+        <div class="dlv-stat-strip mb-5">
+            <div class="dlv-stat-cell">
+                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-accent);">{{ attempt.score }}</div>
+                <div class="dlv-stat-label">Correct</div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="dlv-card dlv-stat-card">
-                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-danger);">{{ counts.incorrect }}</div>
-                    <div class="dlv-stat-label">Incorrect</div>
-                </div>
+            <div class="dlv-stat-cell">
+                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-danger);">{{ counts.incorrect }}</div>
+                <div class="dlv-stat-label">Incorrect</div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="dlv-card dlv-stat-card">
-                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-ink-muted);">{{ counts.unanswered }}</div>
-                    <div class="dlv-stat-label">Unanswered</div>
-                </div>
+            <div class="dlv-stat-cell">
+                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-ink-2);">{{ counts.unanswered }}</div>
+                <div class="dlv-stat-label">Unanswered</div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="dlv-card dlv-stat-card">
-                    <div class="dlv-stat-value dlv-tabular" style="color: var(--dlv-brand);">{{ total }}</div>
-                    <div class="dlv-stat-label">Total Questions</div>
-                </div>
+            <div class="dlv-stat-cell">
+                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-cobalt);">{{ total }}</div>
+                <div class="dlv-stat-label">Total</div>
             </div>
         </div>
 
-        <!-- Review Header + Filters -->
+        <!-- Filter Controls -->
         <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
             <div>
-                <h2 class="h4 fw-bold mb-1">Review Your Answers</h2>
-                <p class="text-muted small mb-0">
-                    Compare your selections with the correct options and read each explanation.
-                </p>
+                <h2 class="dlv-display h3 mb-1">Question Review</h2>
+                <p class="dlv-text-muted small mb-0">Filter by outcome to focus your reading.</p>
             </div>
 
             <div class="dlv-filter-bar" role="group" aria-label="Filter reviewed questions" id="dlv-result-filters">
@@ -144,7 +125,7 @@
             </div>
         </div>
 
-        <!-- Question-by-Question Review -->
+        <!-- Warm Archival Paper Review Sheets -->
         <div id="dlv-review-list">
             {% for question in review_questions %}
                 {% set question_number = loop.index %}
@@ -153,26 +134,26 @@
                 {% set is_unanswered = (selected_answer is none) %}
                 {% set status_key = "correct" if is_correct else ("unanswered" if is_unanswered else "incorrect") %}
 
-                <article class="dlv-card dlv-card-pad mb-3" data-review-item data-status="{{ status_key }}">
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                        <h3 class="h6 fw-bold mb-0 dlv-tabular">Question {{ question_number }}</h3>
+                <article class="dlv-paper-card" data-review-item data-status="{{ status_key }}">
+                    <div class="dlv-paper-meta">
+                        <h3 class="dlv-paper-legend dlv-tabular mb-0">Question {{ question_number }}</h3>
 
                         {% if is_correct %}
-                            <span class="dlv-badge dlv-badge--success">
+                            <span class="dlv-badge dlv-badge--paper-accent">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
                                 <span>Correct</span>
                             </span>
                         {% elif is_unanswered %}
-                            <span class="dlv-badge dlv-badge--neutral">
+                            <span class="dlv-badge dlv-badge--paper-neutral">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                                     <line x1="5" y1="12" x2="19" y2="12"/>
                                 </svg>
-                                <span>Not Answered</span>
+                                <span>Not answered</span>
                             </span>
                         {% else %}
-                            <span class="dlv-badge dlv-badge--danger">
+                            <span class="dlv-badge dlv-badge--paper-danger">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="18" y1="6" x2="6" y2="18"/>
                                     <line x1="6" y1="6" x2="18" y2="18"/>
@@ -182,33 +163,33 @@
                         {% endif %}
                     </div>
 
-                    <p class="dlv-question-text mb-3">{{ question["question"] }}</p>
+                    <p class="dlv-paper-question">{{ question["question"] }}</p>
 
                     <div class="d-grid gap-2">
                         {% for key, value in question["options"].items() %}
                             {% set is_option_correct = (key == question["correct_option"]) %}
                             {% set is_option_selected = (key == selected_answer) %}
                             <div class="dlv-review-option {% if is_option_correct %}dlv-review-option--correct{% elif is_option_selected %}dlv-review-option--wrong{% endif %}">
-                                <div class="d-flex align-items-start gap-2" style="flex: 1; min-width: 200px;">
-                                    <strong class="font-monospace">{{ key }}.</strong>
+                                <div class="d-flex align-items-start gap-2" style="flex: 1; min-width: 180px;">
+                                    <strong class="dlv-mono">{{ key }}.</strong>
                                     <span>{{ value }}</span>
                                 </div>
 
                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                     {% if is_option_correct %}
-                                        <span class="dlv-badge dlv-badge--success">
+                                        <span class="dlv-badge dlv-badge--paper-accent">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <polyline points="20 6 9 17 4 12"/>
                                             </svg>
-                                            <span>{% if is_option_selected %}Your Answer &middot; Correct{% else %}Correct Answer{% endif %}</span>
+                                            <span>{% if is_option_selected %}Your answer &middot; Correct{% else %}Correct answer{% endif %}</span>
                                         </span>
                                     {% elif is_option_selected %}
-                                        <span class="dlv-badge dlv-badge--danger">
+                                        <span class="dlv-badge dlv-badge--paper-danger">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <line x1="18" y1="6" x2="6" y2="18"/>
                                                 <line x1="6" y1="6" x2="18" y2="18"/>
                                             </svg>
-                                            <span>Your Answer</span>
+                                            <span>Your answer</span>
                                         </span>
                                     {% endif %}
                                 </div>
@@ -225,7 +206,7 @@
                             </svg>
                             <span>Explanation</span>
                         </div>
-                        <p class="mb-0 small" style="color: var(--dlv-ink-secondary); line-height: 1.6;">
+                        <p class="mb-0 small" style="color: var(--dlv-paper-ink-2); line-height: 1.62;">
                             {{ question["explanation"] }}
                         </p>
                     </div>
@@ -233,20 +214,20 @@
             {% endfor %}
         </div>
 
-        <div class="dlv-card dlv-card-pad text-center dlv-is-hidden" id="dlv-filter-empty">
-            <p class="text-muted mb-0">No questions match this filter.</p>
+        <div class="dlv-panel dlv-panel-pad text-center dlv-is-hidden" id="dlv-filter-empty">
+            <p class="dlv-text-muted mb-0">No questions match this filter.</p>
         </div>
 
-        <!-- Bottom Navigation -->
+        <!-- Bottom Actions -->
         <div class="d-flex justify-content-center flex-wrap gap-3 mt-5">
             <a href="{{ url_for('quizzes.history') }}" class="dlv-btn dlv-btn--secondary dlv-btn--lg">
-                View Quiz History
+                View history
             </a>
-            <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">
-                Start Built-in Quiz
+            <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--cobalt dlv-btn--lg">
+                Open quiz bank
             </a>
-            <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-btn dlv-btn--teal dlv-btn--lg">
-                Upload New Document
+            <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">
+                Upload another document
             </a>
         </div>
     </div>

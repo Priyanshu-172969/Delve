@@ -1,12 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Configure Built-in Quiz | DELVE{% endblock %}
+{% block title %}Quiz Bank | DELVE{% endblock %}
 
 {% block content %}
 <section class="dlv-section">
-    <div class="dlv-container" style="max-width: 1020px;">
-        <!-- Mode Switcher -->
-        <div class="dlv-mode-tabs" role="navigation" aria-label="Quiz creation modes">
+    <div class="dlv-container dlv-container--narrow">
+        <div class="dlv-mode-tabs" role="navigation" aria-label="Quiz modes">
             <a href="{{ url_for('quizzes.create') }}" class="dlv-mode-tab is-active" aria-current="page">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -24,12 +23,11 @@
             </a>
         </div>
 
-        <!-- Heading -->
         <div class="dlv-page-header">
-            <div class="dlv-eyebrow">Built-in Quiz Mode</div>
-            <h1 class="dlv-page-title">Configure your quiz</h1>
+            <div class="dlv-eyebrow dlv-eyebrow--cobalt">Mode 01 &middot; Built-in Bank</div>
+            <h1 class="dlv-page-title">Choose a subject and build your next session.</h1>
             <p class="dlv-page-subtitle">
-                Pick a bioscience category from DELVE&rsquo;s question bank and choose how many questions you would like to attempt.
+                Pick one bioscience category and your preferred length. Questions are selected randomly from the active question bank.
             </p>
         </div>
 
@@ -56,14 +54,11 @@
 
         <form method="POST" action="{{ url_for('quizzes.create') }}" id="dlv-create-form">
             <div class="row g-4 align-items-start">
-                <!-- Left: Selectors -->
+                <!-- Left: Dark Configuration Workspace -->
                 <div class="col-lg-8">
-                    <div class="dlv-card dlv-card-pad">
-                        <!-- Category Selector -->
-                        <fieldset class="mb-4 pb-2 border-0 p-0">
-                            <legend class="dlv-label fs-6 mb-3">
-                                1. Select category
-                            </legend>
+                    <div class="dlv-panel dlv-panel-pad">
+                        <fieldset class="dlv-fieldset mb-4 pb-2">
+                            <legend class="dlv-label fs-6 mb-3">01. Select category</legend>
                             <div class="dlv-choice-grid">
                                 {% for category in categories %}
                                     <div class="dlv-choice-option">
@@ -74,26 +69,68 @@
                                                value="{{ category }}"
                                                {% if selected_category == category %}checked{% endif %}
                                                required>
-                                        <label class="dlv-choice-label" for="category_{{ loop.index }}">
-                                            <span>{{ category }}</span>
-                                            <span class="dlv-choice-check" aria-hidden="true">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                                    <polyline points="20 6 9 17 4 12"/>
-                                                </svg>
+                                        <label class="dlv-cat-card" for="category_{{ loop.index }}">
+                                            <span class="dlv-cat-top">
+                                                <span class="dlv-cat-icon" aria-hidden="true">
+                                                    {% if category == 'Genetics' %}
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                                            <path d="M6 3c0 6 12 6 12 12s-12 6-12 6"/>
+                                                            <path d="M18 3c0 6-12 6-12 12s12 6 12 6"/>
+                                                            <line x1="8" y1="6" x2="16" y2="6"/>
+                                                            <line x1="8" y1="18" x2="16" y2="18"/>
+                                                        </svg>
+                                                    {% elif category == 'Molecular Biology' %}
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                                            <circle cx="12" cy="12" r="3"/>
+                                                            <circle cx="5" cy="6" r="2"/>
+                                                            <circle cx="19" cy="6" r="2"/>
+                                                            <circle cx="12" cy="20" r="2"/>
+                                                            <line x1="7" y1="7.5" x2="9.8" y2="10"/>
+                                                            <line x1="17" y1="7.5" x2="14.2" y2="10"/>
+                                                            <line x1="12" y1="15" x2="12" y2="18"/>
+                                                        </svg>
+                                                    {% elif category == 'Microbiology' %}
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                                            <circle cx="12" cy="12" r="6"/>
+                                                            <circle cx="10.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                                                            <circle cx="14" cy="13.5" r="1" fill="currentColor" stroke="none"/>
+                                                            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1"/>
+                                                        </svg>
+                                                    {% elif category == 'Biochemistry' %}
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                                                            <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"/>
+                                                            <circle cx="12" cy="12" r="3"/>
+                                                        </svg>
+                                                    {% elif category == 'Bioinformatics' %}
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                            <polyline points="8 8 4 12 8 16"/>
+                                                            <polyline points="16 8 20 12 16 16"/>
+                                                            <line x1="14" y1="5" x2="10" y2="19"/>
+                                                        </svg>
+                                                    {% else %}
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                                            <circle cx="12" cy="12" r="7"/>
+                                                            <circle cx="12" cy="12" r="2"/>
+                                                        </svg>
+                                                    {% endif %}
+                                                </span>
+                                                <span class="dlv-choice-ring" aria-hidden="true">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <polyline points="20 6 9 17 4 12"/>
+                                                    </svg>
+                                                </span>
                                             </span>
+                                            <span class="dlv-cat-name">{{ category }}</span>
                                         </label>
                                     </div>
                                 {% endfor %}
                             </div>
                         </fieldset>
 
-                        <hr class="my-4" style="border-color: var(--dlv-border);">
+                        <hr class="my-4" style="border-color: var(--dlv-border-strong);">
 
-                        <!-- Question Count Selector -->
-                        <fieldset class="border-0 p-0">
-                            <legend class="dlv-label fs-6 mb-3">
-                                2. Number of questions
-                            </legend>
+                        <fieldset class="dlv-fieldset">
+                            <legend class="dlv-label fs-6 mb-3">02. Number of questions</legend>
                             <div class="dlv-count-grid">
                                 {% for count in question_counts %}
                                     <div class="dlv-choice-option">
@@ -104,7 +141,7 @@
                                                value="{{ count }}"
                                                {% if selected_count == count %}checked{% endif %}
                                                required>
-                                        <label class="dlv-count-label" for="count_{{ count }}">
+                                        <label class="dlv-count-tile" for="count_{{ count }}">
                                             <span class="dlv-count-num dlv-tabular">{{ count }}</span>
                                             <span class="dlv-count-sub">Questions</span>
                                         </label>
@@ -115,63 +152,63 @@
                     </div>
                 </div>
 
-                <!-- Right: Live Summary -->
+                <!-- Right: Warm Archival Session Ticket -->
                 <div class="col-lg-4">
-                    <div class="dlv-summary-panel" aria-live="polite">
+                    <aside class="dlv-ticket" aria-live="polite">
                         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                            <h2 class="h6 fw-bold mb-0">Quiz Summary</h2>
-                            <span class="dlv-badge dlv-badge--brand">Built-in</span>
+                            <h2 class="h5 mb-0">Session Slip</h2>
+                            <span class="dlv-badge dlv-badge--paper-neutral dlv-badge--mono">Built-in</span>
                         </div>
 
-                        <div class="dlv-summary-item">
-                            <span class="text-muted">Subject</span>
-                            <strong id="dlv-summary-category" class="text-end">{{ selected_category if selected_category else "Not selected" }}</strong>
+                        <div class="dlv-ticket-row">
+                            <span class="dlv-ticket-row-label">Subject</span>
+                            <strong id="dlv-summary-category" class="text-end">{{ selected_category if selected_category else "Choose a subject" }}</strong>
                         </div>
-                        <div class="dlv-summary-item">
-                            <span class="text-muted">Length</span>
-                            <strong id="dlv-summary-count" class="dlv-tabular">{{ (selected_count ~ " Questions") if selected_count else "Not selected" }}</strong>
+                        <div class="dlv-ticket-row">
+                            <span class="dlv-ticket-row-label">Length</span>
+                            <strong id="dlv-summary-count" class="dlv-tabular">{{ (selected_count ~ " Questions") if selected_count else "Choose length" }}</strong>
                         </div>
-                        <div class="dlv-summary-item">
-                            <span class="text-muted">Source</span>
+                        <div class="dlv-ticket-row border-bottom-0">
+                            <span class="dlv-ticket-row-label">Source</span>
                             <strong>Question Bank</strong>
                         </div>
 
-                        <div class="dlv-summary-rules">
-                            <div class="dlv-summary-rule">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <div class="dlv-ticket-rules">
+                            <div class="dlv-ticket-rule">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
-                                <span>Four answer options per question (A&ndash;D).</span>
+                                <span>Four answer options (A&ndash;D) per question.</span>
                             </div>
-                            <div class="dlv-summary-rule">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <div class="dlv-ticket-rule">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
                                 <span>Exactly one correct answer per question.</span>
                             </div>
-                            <div class="dlv-summary-rule">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <div class="dlv-ticket-rule">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
-                                <span>Explanations appear after submission.</span>
+                                <span>Unpaced, with explanations after submit.</span>
                             </div>
                         </div>
 
-                        <button type="submit" class="dlv-btn dlv-btn--primary dlv-btn--lg w-100 mt-4">
-                            <span>Start Quiz</span>
+                        <button type="submit" class="dlv-btn dlv-btn--paper-dark dlv-btn--lg w-100 mt-4">
+                            <span>Start session</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 <polyline points="12 5 19 12 12 19"/>
                             </svg>
                         </button>
 
-                        <p class="text-muted small text-center mt-3 mb-0">
-                            Have your own notes?
-                            <a href="{{ url_for('quizzes.document_upload') }}" class="fw-semibold text-decoration-none" style="color: var(--dlv-teal);">
-                                Upload a document
+                        <p class="small text-center mt-3 mb-0" style="color: var(--dlv-paper-muted);">
+                            Studying another subject?
+                            <a href="{{ url_for('quizzes.document_upload') }}" class="fw-semibold" style="color: #0e6f63;">
+                                Upload a file
                             </a>
                         </p>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </form>

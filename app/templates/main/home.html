@@ -3,16 +3,17 @@
 {% block title %}DELVE — From Curiosity to Clarity.{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
+<!-- Hero Section: Nocturnal Observatory -->
 <section class="dlv-hero">
-    <div class="dlv-hero-bg" aria-hidden="true"></div>
-    <div class="dlv-hero-glow" aria-hidden="true"></div>
+    <div class="dlv-hero-atmos" aria-hidden="true"></div>
+    <div class="dlv-hero-grid" aria-hidden="true"></div>
+    <div class="dlv-hero-grain" aria-hidden="true"></div>
 
     <div class="dlv-container dlv-hero-inner">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
-                <div class="dlv-eyebrow-pill">
-                    <span class="dlv-eyebrow-dot" aria-hidden="true"></span>
+                <div class="dlv-pill-tag">
+                    <span class="dlv-pill-dot" aria-hidden="true"></span>
                     <span>From Curiosity to Clarity.</span>
                 </div>
 
@@ -21,19 +22,19 @@
                     <span class="dlv-split-word" style="--dlv-wi: 1;">study</span>
                     <span class="dlv-split-word" style="--dlv-wi: 2;">material</span>
                     <span class="dlv-split-word" style="--dlv-wi: 3;">into</span>
-                    <span class="dlv-split-word dlv-serif-accent" style="--dlv-wi: 4;">focused</span>
+                    <span class="dlv-split-word" style="--dlv-wi: 4;"><em>focused</em></span>
                     <span class="dlv-split-word" style="--dlv-wi: 5;">practice.</span>
                 </h1>
 
-                <p class="dlv-hero-desc dlv-blur-enter">
-                    DELVE is a calm, AI-powered quiz workspace for students, researchers, and curious learners.
-                    Practise from our built-in bioscience question bank or upload any PDF, DOCX, or TXT document
-                    to generate structured multiple-choice questions with explanations.
+                <p class="dlv-hero-lead dlv-blur-enter">
+                    A quiet, thoughtful quiz platform for students, researchers, and curious readers.
+                    Practise from our built-in bioscience bank, or bring a PDF, DOCX, or TXT file on any subject
+                    and work through grounded multiple-choice questions at your own pace.
                 </p>
 
-                <div class="dlv-hero-cta">
+                <div class="dlv-hero-actions">
                     {% if current_user.is_authenticated %}
-                        <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">
+                        <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
                             <span>Start Exploring</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
@@ -41,15 +42,10 @@
                             </svg>
                         </a>
                         <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-btn dlv-btn--secondary dlv-btn--lg">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                <polyline points="17 8 12 3 7 8"/>
-                                <line x1="12" y1="3" x2="12" y2="15"/>
-                            </svg>
-                            <span>Upload a Document</span>
+                            <span>Upload a document</span>
                         </a>
                     {% else %}
-                        <a href="{{ url_for('auth.register') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">
+                        <a href="{{ url_for('auth.register') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
                             <span>Start Exploring</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
@@ -57,90 +53,77 @@
                             </svg>
                         </a>
                         <a href="{{ url_for('auth.login') }}" class="dlv-btn dlv-btn--secondary dlv-btn--lg">
-                            <span>Log In</span>
+                            <span>Log in</span>
                         </a>
                     {% endif %}
                 </div>
 
-                <div class="dlv-hero-meta">
-                    <span class="dlv-hero-meta-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        <span>10, 20, or 30 questions</span>
-                    </span>
-                    <span class="dlv-hero-meta-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        <span>PDF, DOCX &amp; TXT support</span>
-                    </span>
-                    <span class="dlv-hero-meta-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        <span>Clear post-quiz explanations</span>
-                    </span>
+                <div class="dlv-hero-footnote">
+                    <span><i></i>10, 20, or 30 questions</span>
+                    <span><i></i>PDF &middot; DOCX &middot; TXT</span>
+                    <span><i></i>No timers, just clarity</span>
                 </div>
             </div>
 
+            <!-- Right: Custom Orbital Observatory + Archival Paper Slip -->
             <div class="col-lg-6">
-                <div class="dlv-hero-visual" data-dlv-reveal>
-                    <div class="dlv-hero-visual-inner">
-                        <!-- Original Knowledge-Network Motif -->
-                        <svg class="dlv-network-svg" viewBox="0 0 460 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="dlvLineGrad" x1="0" y1="0" x2="460" y2="150" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55"/>
-                                    <stop offset="55%" stop-color="#5eead4" stop-opacity="0.5"/>
-                                    <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.25"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M52 104L142 46L238 82L332 34L412 88" stroke="url(#dlvLineGrad)" stroke-width="1.6"/>
-                            <path d="M52 104L154 118L238 82L318 116L412 88" stroke="url(#dlvLineGrad)" stroke-width="1.2" stroke-dasharray="4 4"/>
-                            <path d="M142 46L154 118M238 82L230 28M332 34L318 116" stroke="rgba(148,163,184,0.28)" stroke-width="1.1"/>
-                            <circle cx="52" cy="104" r="10" fill="rgba(96,165,250,0.18)" stroke="#60a5fa" stroke-width="1.5"/>
-                            <circle cx="52" cy="104" r="3.5" fill="#93c5fd"/>
-                            <circle cx="142" cy="46" r="12" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="1.5"/>
-                            <circle cx="142" cy="46" r="4" fill="#5eead4"/>
-                            <circle cx="230" cy="28" r="6" fill="rgba(255,255,255,0.12)" stroke="rgba(226,232,240,0.55)" stroke-width="1.2"/>
-                            <circle cx="238" cy="82" r="15" fill="rgba(29,78,216,0.34)" stroke="#93c5fd" stroke-width="1.75"/>
-                            <circle cx="238" cy="82" r="5" fill="#ffffff"/>
-                            <circle cx="154" cy="118" r="7" fill="rgba(96,165,250,0.15)" stroke="#60a5fa" stroke-width="1.2"/>
-                            <circle cx="332" cy="34" r="11" fill="rgba(94,234,212,0.15)" stroke="#5eead4" stroke-width="1.4"/>
-                            <circle cx="332" cy="34" r="3.5" fill="#5eead4"/>
-                            <circle cx="318" cy="116" r="8" fill="rgba(255,255,255,0.08)" stroke="rgba(148,163,184,0.55)" stroke-width="1.2"/>
-                            <circle cx="412" cy="88" r="11" fill="rgba(96,165,250,0.2)" stroke="#93c5fd" stroke-width="1.5"/>
-                            <circle cx="412" cy="88" r="3.5" fill="#bfdbfe"/>
-                        </svg>
+                <div class="dlv-observatory dlv-spot" data-dlv-reveal>
+                    <div class="dlv-observatory-top">
+                        <span>Knowledge Map</span>
+                        <span style="color: var(--dlv-accent);">Two Modes</span>
+                    </div>
 
-                        <div class="dlv-visual-chip-row" aria-label="Supported quiz formats">
-                            <span class="dlv-visual-chip">Built-in Bank</span>
-                            <span class="dlv-visual-chip">PDF &middot; DOCX &middot; TXT</span>
-                            <span class="dlv-visual-chip">Any Subject</span>
+                    <!-- Bespoke Orbital Knowledge Diagram -->
+                    <svg class="dlv-orbital-svg" viewBox="0 0 460 154" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="dlvOrbitGrad" x1="20" y1="20" x2="440" y2="140" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#83a9ff" stop-opacity="0.65"/>
+                                <stop offset="50%" stop-color="#43d9c2" stop-opacity="0.7"/>
+                                <stop offset="100%" stop-color="#e6b77a" stop-opacity="0.6"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Orbital Ellipses -->
+                        <ellipse cx="230" cy="77" rx="188" ry="54" stroke="rgba(176,189,206,0.16)" stroke-width="1"/>
+                        <ellipse cx="230" cy="77" rx="134" ry="42" stroke="url(#dlvOrbitGrad)" stroke-width="1.2" stroke-dasharray="4 5" transform="rotate(-11 230 77)"/>
+                        <ellipse cx="230" cy="77" rx="82" ry="26" stroke="rgba(67,217,194,0.28)" stroke-width="1.1" transform="rotate(14 230 77)"/>
+                        <!-- Axis Hairlines -->
+                        <line x1="24" y1="77" x2="436" y2="77" stroke="rgba(176,189,206,0.08)" stroke-width="1"/>
+                        <line x1="230" y1="12" x2="230" y2="142" stroke="rgba(176,189,206,0.08)" stroke-width="1"/>
+                        <!-- Connecting Paths -->
+                        <path d="M84 95 L154 54 L230 77 L308 46 L378 88" stroke="rgba(244,243,237,0.25)" stroke-width="1.2"/>
+                        <!-- Core Node -->
+                        <circle cx="230" cy="77" r="16" fill="rgba(67,217,194,0.16)" stroke="#43d9c2" stroke-width="1.5"/>
+                        <circle cx="230" cy="77" r="5" fill="#f4f3ed"/>
+                        <!-- Satellite Nodes -->
+                        <circle cx="84" cy="95" r="9" fill="#0f1b2b" stroke="#83a9ff" stroke-width="1.5"/>
+                        <circle cx="84" cy="95" r="3" fill="#83a9ff"/>
+                        <circle cx="154" cy="54" r="7" fill="#0f1b2b" stroke="#43d9c2" stroke-width="1.4"/>
+                        <circle cx="308" cy="46" r="10" fill="#0f1b2b" stroke="#e6b77a" stroke-width="1.5"/>
+                        <circle cx="308" cy="46" r="3.5" fill="#e6b77a"/>
+                        <circle cx="378" cy="88" r="8" fill="#0f1b2b" stroke="#83a9ff" stroke-width="1.4"/>
+                        <!-- Subtle Monospace Node Labels -->
+                        <text x="58" y="122" fill="#8b9db4" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.08em">SOURCE</text>
+                        <text x="206" y="114" fill="#43d9c2" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.08em">REASON</text>
+                        <text x="358" y="115" fill="#e6b77a" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.08em">CLARITY</text>
+                    </svg>
+
+                    <!-- Warm Paper Question Preview (Honest Interface Sample) -->
+                    <div class="dlv-sample-slip">
+                        <div class="dlv-sample-slip-eyebrow">Format Preview &middot; Reading Sheet</div>
+                        <div class="dlv-sample-slip-q">
+                            What happens after you submit a DELVE quiz session?
                         </div>
-
-                        <div class="dlv-visual-card">
-                            <div class="dlv-visual-card-label">Sample Question Format</div>
-                            <div class="dlv-visual-card-title">
-                                How does every DELVE quiz help you check comprehension?
-                            </div>
-                            <div class="dlv-visual-option">
-                                <span class="dlv-visual-key">A</span>
-                                <span>Single-choice recall with no feedback</span>
-                            </div>
-                            <div class="dlv-visual-option is-selected">
-                                <span class="dlv-visual-key">B</span>
-                                <span>Four distinct options with post-quiz explanations</span>
-                            </div>
-                            <div class="dlv-visual-option">
-                                <span class="dlv-visual-key">C</span>
-                                <span>Unstructured notes without grading</span>
-                            </div>
-                            <div class="dlv-visual-option">
-                                <span class="dlv-visual-key">D</span>
-                                <span>Timed pressure with hidden answers</span>
-                            </div>
+                        <div class="dlv-sample-choice">
+                            <span class="dlv-sample-key">A</span>
+                            <span>Only a bare score without context</span>
+                        </div>
+                        <div class="dlv-sample-choice is-key">
+                            <span class="dlv-sample-key">B</span>
+                            <span>Graded options paired with clear explanations</span>
+                        </div>
+                        <div class="dlv-sample-choice">
+                            <span class="dlv-sample-key">C</span>
+                            <span>Answers hidden behind a timer lock</span>
                         </div>
                     </div>
                 </div>
@@ -149,37 +132,36 @@
     </div>
 </section>
 
-<!-- Two Quiz Modes Section -->
-<section class="dlv-landing-section" id="modes">
+<!-- Two Modes Band: Distinct Cobalt vs Teal Editorial Sheets -->
+<section class="dlv-band dlv-band--modes" id="modes">
     <div class="dlv-container">
-        <div class="dlv-page-header text-center mx-auto" style="max-width: 660px;" data-dlv-reveal>
-            <div class="dlv-eyebrow justify-content-center">Two Ways To Practise</div>
-            <h2 class="dlv-page-title">Structured practice, your way</h2>
-            <p class="dlv-page-subtitle mx-auto">
-                Start instantly with curated bioscience questions, or upload study notes from any discipline to generate a tailored quiz.
-            </p>
+        <div class="row align-items-end g-4 mb-5" data-dlv-reveal>
+            <div class="col-lg-7">
+                <div class="dlv-eyebrow">Two Ways to Practise</div>
+                <h2 class="dlv-page-title mb-0">Built for focused recall, whether you bring notes or start here.</h2>
+            </div>
+            <div class="col-lg-5">
+                <p class="dlv-text-secondary mb-0">
+                    The built-in question bank focuses on five core bioscience subjects. Document mode opens DELVE to anything you are studying—history, engineering, law, economics, or medicine.
+                </p>
+            </div>
         </div>
 
         <div class="row g-4">
-            <!-- Mode A: Built-in -->
-            <div class="col-md-6" data-dlv-reveal style="--dlv-delay: 60ms;">
-                <div class="dlv-card dlv-card--interactive dlv-spotlight dlv-mode-card">
-                    <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-                        <div class="dlv-icon-box dlv-icon-box--brand">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                            </svg>
-                        </div>
-                        <span class="dlv-badge dlv-badge--brand">Mode A</span>
+            <!-- Mode 01: Built-in Quiz Bank -->
+            <div class="col-lg-5" data-dlv-reveal style="--dlv-delay: 60ms;">
+                <article class="dlv-mode-sheet dlv-spot dlv-spot--cobalt dlv-spot--lift">
+                    <div class="d-flex align-items-start justify-content-between gap-3 mb-4">
+                        <span class="dlv-mode-index">01</span>
+                        <span class="dlv-badge dlv-badge--cobalt dlv-badge--mono">Bioscience Bank</span>
                     </div>
 
-                    <h3 class="h4 fw-bold mb-2">Built-in Quiz Bank</h3>
-                    <p class="text-muted mb-3">
-                        Choose a bioscience category, pick your quiz length, and start answering immediately with randomized selection from the question bank.
+                    <h3 class="dlv-display h3 mb-2">Built-in Quiz Bank</h3>
+                    <p class="dlv-text-secondary small mb-3">
+                        Pick a category from the curated question bank, choose your session length, and begin right away with randomized questions.
                     </p>
 
-                    <div class="dlv-pill-cluster mb-2">
+                    <div class="d-flex flex-wrap gap-2 mb-2">
                         <span class="dlv-badge dlv-badge--neutral">Genetics</span>
                         <span class="dlv-badge dlv-badge--neutral">Molecular Biology</span>
                         <span class="dlv-badge dlv-badge--neutral">Microbiology</span>
@@ -187,142 +169,141 @@
                         <span class="dlv-badge dlv-badge--neutral">Bioinformatics</span>
                     </div>
 
-                    <ul class="dlv-mode-list">
+                    <ul class="dlv-mode-points">
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            <span>Available lengths of 10, 20, or 30 questions</span>
+                            <span>10, 20, or 30 randomized questions</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            <span>Four answer options with one correct choice</span>
+                            <span>Four distinct options (A&ndash;D) per question</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            <span>Graded breakdown and explanations upon submission</span>
+                            <span>Instant scoring with explanations on submit</span>
                         </li>
                     </ul>
 
                     <div class="mt-auto">
                         <a href="{{ url_for('quizzes.create') if current_user.is_authenticated else url_for('auth.register') }}"
-                           class="dlv-btn dlv-btn--primary w-100">
-                            <span>Configure Built-in Quiz</span>
+                           class="dlv-btn dlv-btn--cobalt w-100">
+                            <span>Open Quiz Bank</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 <polyline points="12 5 19 12 12 19"/>
                             </svg>
                         </a>
                     </div>
-                </div>
+                </article>
             </div>
 
-            <!-- Mode B: Document -->
-            <div class="col-md-6" data-dlv-reveal style="--dlv-delay: 140ms;">
-                <div class="dlv-card dlv-card--interactive dlv-spotlight dlv-spotlight--teal dlv-mode-card">
-                    <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-                        <div class="dlv-icon-box dlv-icon-box--teal">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                                <line x1="16" y1="13" x2="8" y2="13"/>
-                                <line x1="16" y1="17" x2="8" y2="17"/>
-                            </svg>
-                        </div>
-                        <span class="dlv-badge dlv-badge--teal">Mode B</span>
+            <!-- Mode 02: Document-Based AI Quizzes (Asymmetric wider focal sheet) -->
+            <div class="col-lg-7" data-dlv-reveal style="--dlv-delay: 140ms;">
+                <article class="dlv-mode-sheet dlv-spot dlv-spot--lift" style="background: radial-gradient(480px circle at 100% 0%, rgba(67,217,194,0.12), transparent 60%), var(--dlv-surface-1);">
+                    <div class="d-flex align-items-start justify-content-between gap-3 mb-4">
+                        <span class="dlv-mode-index dlv-mode-index--teal">02</span>
+                        <span class="dlv-badge dlv-badge--accent dlv-badge--mono">Any Subject &middot; AI</span>
                     </div>
 
-                    <h3 class="h4 fw-bold mb-2">Document-Based AI Quizzes</h3>
-                    <p class="text-muted mb-3">
-                        Upload a single study document on <strong>any subject</strong>. DELVE extracts the text and uses Groq-powered AI to generate challenging multiple-choice questions strictly grounded in your material.
+                    <h3 class="dlv-display h3 mb-2">Document-Based Quizzes</h3>
+                    <p class="dlv-text-secondary mb-3" style="max-width: 54ch;">
+                        Upload one readable study document on <strong>any topic</strong>. DELVE extracts the text server-side and uses Groq-powered AI to write challenging, schema-validated multiple-choice questions anchored strictly to your file.
                     </p>
 
-                    <div class="dlv-pill-cluster mb-2">
+                    <div class="d-flex flex-wrap gap-2 mb-2">
                         <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">PDF</span>
                         <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">DOCX</span>
                         <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">TXT</span>
-                        <span class="dlv-badge dlv-badge--neutral">Any Subject</span>
+                        <span class="dlv-badge dlv-badge--amber">9 MB client limit</span>
                     </div>
 
-                    <ul class="dlv-mode-list dlv-mode-list--teal">
+                    <ul class="dlv-mode-points dlv-mode-points--teal">
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            <span>Generate 10, 20, or 30 questions per document</span>
+                            <span>Generate 10, 20, or 30 questions grounded exclusively in your document</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            <span>Application and reasoning-focused MCQs validated against schema</span>
+                            <span>Structured for reasoning and application rather than copy-paste recall</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
-                            <span>Concise source-grounded explanations after you submit</span>
+                            <span>Concise source-consistent explanations unlocked right after submission</span>
                         </li>
                     </ul>
 
                     <div class="mt-auto">
                         <a href="{{ url_for('quizzes.document_upload') if current_user.is_authenticated else url_for('auth.register') }}"
-                           class="dlv-btn dlv-btn--teal w-100">
-                            <span>Upload Study Document</span>
+                           class="dlv-btn dlv-btn--primary w-100">
+                            <span>Upload a Document</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 <polyline points="12 5 19 12 12 19"/>
                             </svg>
                         </a>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </div>
 </section>
 
-<!-- How It Works -->
-<section class="dlv-landing-section dlv-landing-section--alt" id="how-it-works">
+<!-- Warm Archival Editorial Band: Contrast Against Dark Canvas -->
+<section class="dlv-band dlv-band--paper" id="how-it-works">
     <div class="dlv-container">
-        <div class="dlv-page-header text-center mx-auto" style="max-width: 620px;" data-dlv-reveal>
-            <div class="dlv-eyebrow dlv-eyebrow--teal justify-content-center">Simple Workflow</div>
-            <h2 class="dlv-page-title">From source material to clarity in three steps</h2>
-            <p class="dlv-page-subtitle mx-auto">
-                No clutter, no timers, and no distractions—just deliberate practice built for reading comfort.
-            </p>
+        <div class="row align-items-end g-4 mb-5" data-dlv-reveal>
+            <div class="col-lg-6">
+                <div class="dlv-eyebrow dlv-eyebrow--paper">How a Session Works</div>
+                <h2 class="dlv-display mb-0" style="font-size: clamp(2rem, 3.8vw, 2.85rem); line-height: 1.08;">
+                    Designed for reading comfort, not noise.
+                </h2>
+            </div>
+            <div class="col-lg-6">
+                <p class="mb-0" style="max-width: 52ch;">
+                    When it is time to actually answer questions, DELVE switches to warm archival paper sheets so long 30-question sessions stay calm on your eyes.
+                </p>
+            </div>
         </div>
 
         <div class="row g-4">
-            <div class="col-md-4" data-dlv-reveal style="--dlv-delay: 40ms;">
-                <div class="dlv-card dlv-card-pad h-100">
-                    <span class="dlv-step-num">01</span>
-                    <h3 class="h5 fw-bold mb-2">Choose your source</h3>
-                    <p class="text-muted mb-0">
-                        Pick a built-in bioscience category or upload a readable PDF, DOCX, or TXT file on any topic, then choose 10, 20, or 30 questions.
+            <div class="col-md-4" data-dlv-reveal style="--dlv-delay: 50ms;">
+                <div class="dlv-ritual-item">
+                    <span class="dlv-ritual-num">STEP 01</span>
+                    <h3 class="dlv-display h4 mb-2">Choose your material</h3>
+                    <p class="small mb-0">
+                        Select a bioscience category from the built-in bank or drop in a single readable PDF, DOCX, or TXT file. Pick 10, 20, or 30 questions.
                     </p>
                 </div>
             </div>
 
-            <div class="col-md-4" data-dlv-reveal style="--dlv-delay: 110ms;">
-                <div class="dlv-card dlv-card-pad h-100">
-                    <span class="dlv-step-num">02</span>
-                    <h3 class="h5 fw-bold mb-2">Work at your own pace</h3>
-                    <p class="text-muted mb-0">
-                        Move comfortably through your question paper with live progress tracking and quick question navigation—answers remain hidden until submission.
+            <div class="col-md-4" data-dlv-reveal style="--dlv-delay: 120ms;">
+                <div class="dlv-ritual-item">
+                    <span class="dlv-ritual-num">STEP 02</span>
+                    <h3 class="dlv-display h4 mb-2">Think without a clock</h3>
+                    <p class="small mb-0">
+                        Jump freely between questions, track what you have answered, and leave items blank if you choose. Correct options stay hidden until you submit.
                     </p>
                 </div>
             </div>
 
-            <div class="col-md-4" data-dlv-reveal style="--dlv-delay: 180ms;">
-                <div class="dlv-card dlv-card-pad h-100">
-                    <span class="dlv-step-num">03</span>
-                    <h3 class="h5 fw-bold mb-2">Review &amp; record progress</h3>
-                    <p class="text-muted mb-0">
-                        Inspect your graded score, compare selected choices with the correct options, read explanations, and keep a log of completed attempts in History.
+            <div class="col-md-4" data-dlv-reveal style="--dlv-delay: 190ms;">
+                <div class="dlv-ritual-item">
+                    <span class="dlv-ritual-num">STEP 03</span>
+                    <h3 class="dlv-display h4 mb-2">Review every explanation</h3>
+                    <p class="small mb-0">
+                        Filter your graded breakdown by correct, incorrect, or unanswered items, read each explanation, and revisit past scores anytime in History.
                     </p>
                 </div>
             </div>
@@ -330,31 +311,32 @@
     </div>
 </section>
 
-<!-- Closing CTA -->
-<section class="dlv-landing-section">
+<!-- Closing CTA Band -->
+<section class="dlv-band">
     <div class="dlv-container">
-        <div class="dlv-cta-band" data-dlv-reveal>
-            <div class="dlv-cta-band-inner row align-items-center g-4">
+        <div class="dlv-cta-frame dlv-spot dlv-spot--amber" data-dlv-reveal>
+            <div class="row align-items-center g-4">
                 <div class="col-lg-8">
-                    <h2 class="text-white fw-bold mb-2" style="font-size: clamp(1.65rem, 3vw, 2.25rem);">
-                        Ready to turn curiosity into clarity?
+                    <div class="dlv-eyebrow dlv-eyebrow--amber">From Curiosity to Clarity.</div>
+                    <h2 class="dlv-display mb-2" style="font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.08;">
+                        Every question is a chance to understand the material better.
                     </h2>
-                    <p class="mb-0" style="color: var(--dlv-ink-inverse-muted); max-width: 560px;">
-                        Create an account or head straight into your dashboard to generate a built-in or document-based quiz.
+                    <p class="dlv-text-secondary mb-0" style="max-width: 54ch;">
+                        Open your workspace to build a built-in quiz or turn your own study notes into a focused practice session.
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     {% if current_user.is_authenticated %}
-                        <a href="{{ url_for('main.dashboard') }}" class="dlv-btn dlv-btn--inverse dlv-btn--lg">
-                            <span>Go to Dashboard</span>
+                        <a href="{{ url_for('main.dashboard') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
+                            <span>Open Dashboard</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 <polyline points="12 5 19 12 12 19"/>
                             </svg>
                         </a>
                     {% else %}
-                        <a href="{{ url_for('auth.register') }}" class="dlv-btn dlv-btn--inverse dlv-btn--lg">
-                            <span>Create Free Account</span>
+                        <a href="{{ url_for('auth.register') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
+                            <span>Create an account</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 <polyline points="12 5 19 12 12 19"/>

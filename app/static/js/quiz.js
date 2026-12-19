@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DELVE Frontend Interactions (Vanilla JS, Zero Dependencies)
-   Progressive enhancement: every form and workflow stays usable without JS.
+   DELVE V2 Frontend Interactions (Vanilla JS, Zero Dependencies)
+   Progressive enhancement: every form and route stays usable without JS.
    Respects prefers-reduced-motion: reduce.
    ========================================================================== */
 
@@ -11,8 +11,12 @@
         window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const hasFinePointer =
+        window.matchMedia &&
+        window.matchMedia("(pointer: fine)").matches;
+
     /* ----------------------------------------------------------------------
-       1. Scroll-triggered Reveals (React Bits FadeContent-JS-CSS adapted)
+       1. Scroll-Triggered Reveals (React Bits AnimatedContent / FadeContent)
        ---------------------------------------------------------------------- */
     function initScrollReveals() {
         const targets = document.querySelectorAll("[data-dlv-reveal]");
@@ -36,7 +40,7 @@
                     }
                 });
             },
-            { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+            { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
         );
 
         targets.forEach((el) => observer.observe(el));
@@ -44,16 +48,11 @@
 
     /* ----------------------------------------------------------------------
        2. Spotlight Cards (React Bits SpotlightCard-JS-CSS adapted)
+          Updates radial fill & masked 1px border glow on pointer + focus.
        ---------------------------------------------------------------------- */
     function initSpotlightCards() {
-        const cards = document.querySelectorAll(".dlv-spotlight");
-        if (!cards.length || prefersReducedMotion) {
-            return;
-        }
-
-        const hasFinePointer =
-            window.matchMedia && window.matchMedia("(pointer: fine)").matches;
-        if (!hasFinePointer) {
+        const cards = document.querySelectorAll(".dlv-spot");
+        if (!cards.length || prefersReducedMotion || !hasFinePointer) {
             return;
         }
 
@@ -62,14 +61,50 @@
                 const rect = card.getBoundingClientRect();
                 const x = event.clientX - rect.left;
                 const y = event.clientY - rect.top;
-                card.style.setProperty("--dlv-mx", x + "px");
-                card.style.setProperty("--dlv-my", y + "px");
+                card.style.setProperty("--dlv-mx", x.toFixed(1) + "px");
+                card.style.setProperty("--dlv-my", y.toFixed(1) + "px");
+            });
+
+            card.addEventListener("focusin", (event) => {
+                const rect = card.getBoundingClientRect();
+                const box = event.target.getBoundingClientRect();
+                const x = box.left + box.width / 2 - rect.left;
+                const y = box.top + box.height / 2 - rect.top;
+                card.style.setProperty("--dlv-mx", x.toFixed(1) + "px");
+                card.style.setProperty("--dlv-my", y.toFixed(1) + "px");
             });
         });
     }
 
     /* ----------------------------------------------------------------------
-       3. Password Visibility Toggles (Login & Register)
+       3. Subtle Magnetic CTA Pull (React Bits Magnet-JS-CSS adapted)
+       ---------------------------------------------------------------------- */
+    function initMagneticElements() {
+        const items = document.querySelectorAll("[data-dlv-magnet]");
+        if (!items.length || prefersReducedMotion || !hasFinePointer) {
+            return;
+        }
+
+        const maxShift = 5;
+
+        items.forEach((el) => {
+            el.addEventListener("pointermove", (event) => {
+                const rect = el.getBoundingClientRect();
+                const dx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+                const dy = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+                const x = Math.max(-1, Math.min(1, dx)) * maxShift;
+                const y = Math.max(-1, Math.min(1, dy)) * maxShift;
+                el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+            });
+
+            el.addEventListener("pointerleave", () => {
+                el.style.transform = "";
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       4. Password Visibility Toggles (Login & Register)
        ---------------------------------------------------------------------- */
     function initPasswordToggles() {
         const buttons = document.querySelectorAll("[data-dlv-toggle-password]");
@@ -85,26 +120,23 @@
                     return;
                 }
 
-                const isHidden = input.type === "password";
-                input.type = isHidden ? "text" : "password";
-                btn.setAttribute("aria-pressed", String(isHidden));
-                btn.setAttribute(
-                    "aria-label",
-                    isHidden ? "Hide password" : "Show password"
-                );
+                const reveal = input.type === "password";
+                input.type = reveal ? "text" : "password";
+                btn.setAttribute("aria-pressed", String(reveal));
+                btn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
 
                 const eyeIcon = btn.querySelector(".dlv-icon-eye");
                 const eyeOffIcon = btn.querySelector(".dlv-icon-eye-off");
                 if (eyeIcon && eyeOffIcon) {
-                    eyeIcon.classList.toggle("dlv-is-hidden", isHidden);
-                    eyeOffIcon.classList.toggle("dlv-is-hidden", !isHidden);
+                    eyeIcon.classList.toggle("dlv-is-hidden", reveal);
+                    eyeOffIcon.classList.toggle("dlv-is-hidden", !reveal);
                 }
             });
         });
     }
 
     /* ----------------------------------------------------------------------
-       4. Built-in Quiz Configuration Summary (create.html)
+       5. Built-in Quiz Configuration Summary (create.html)
        ---------------------------------------------------------------------- */
     function initCreateQuizSummary() {
         const form = document.getElementById("dlv-create-form");
@@ -116,23 +148,19 @@
         const countSummary = document.getElementById("dlv-summary-count");
 
         function updateSummary() {
-            const selectedCategory = form.querySelector(
-                'input[name="category"]:checked'
-            );
-            const selectedCount = form.querySelector(
-                'input[name="question_count"]:checked'
-            );
+            const selectedCategory = form.querySelector('input[name="category"]:checked');
+            const selectedCount = form.querySelector('input[name="question_count"]:checked');
 
             if (categorySummary) {
                 categorySummary.textContent = selectedCategory
                     ? selectedCategory.value
-                    : "Not selected";
+                    : "Choose a subject";
             }
 
             if (countSummary) {
                 countSummary.textContent = selectedCount
                     ? selectedCount.value + " Questions"
-                    : "Not selected";
+                    : "Choose length";
             }
         }
 
@@ -141,7 +169,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       5. Document Upload Drag-and-Drop & Validation (document_upload.html)
+       6. Document Upload Drag-and-Drop & Validation (document_upload.html)
        ---------------------------------------------------------------------- */
     function initDocumentUpload() {
         const form = document.getElementById("upload-form");
@@ -182,9 +210,7 @@
         }
 
         function updateDocSummary() {
-            const selectedCount = form.querySelector(
-                'input[name="question_count"]:checked'
-            );
+            const selectedCount = form.querySelector('input[name="question_count"]:checked');
             if (docSummaryCount && selectedCount) {
                 docSummaryCount.textContent = selectedCount.value + " Questions";
             }
@@ -213,19 +239,19 @@
 
             if (!allowedExtensions.includes(extension)) {
                 resetFileSelection();
-                showError("Unsupported format. Please select a PDF, DOCX, or TXT file.");
+                showError("That format isn't supported. Choose a PDF, DOCX, or TXT file.");
                 return;
             }
 
             if (file.size === 0) {
                 resetFileSelection();
-                showError("The selected document appears to be empty.");
+                showError("The selected document looks empty. Try another file.");
                 return;
             }
 
             if (file.size > maxFileSize) {
                 resetFileSelection();
-                showError("File exceeds the 9 MB client-side upload limit.");
+                showError("This file exceeds the 9 MB client-side upload limit.");
                 return;
             }
 
@@ -233,8 +259,7 @@
                 fileName.textContent = file.name;
             }
             if (fileSize) {
-                fileSize.textContent =
-                    extension.toUpperCase() + " \u00B7 " + formatFileSize(file.size);
+                fileSize.textContent = extension.toUpperCase() + " \u00B7 " + formatFileSize(file.size);
             }
             if (fileExtension) {
                 fileExtension.textContent = extension.toUpperCase();
@@ -343,7 +368,6 @@
                 if (spinner) {
                     spinner.classList.remove("dlv-is-hidden");
                 }
-                // Delay pointer lock slightly so native POST is never interrupted
                 window.setTimeout(() => {
                     generateButton.disabled = true;
                 }, 0);
@@ -352,7 +376,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       6. Quiz Attempt Progress, Navigation & Submit Modal (attempt.html)
+       7. Quiz Attempt Progress, Navigation & Submit Modal (attempt.html)
        ---------------------------------------------------------------------- */
     function initQuizAttempt() {
         const form = document.getElementById("dlv-attempt-form");
@@ -375,8 +399,7 @@
 
         function getAnsweredIndices() {
             const answered = new Set();
-            const checked = form.querySelectorAll('input[type="radio"]:checked');
-            checked.forEach((input) => {
+            form.querySelectorAll('input[type="radio"]:checked').forEach((input) => {
                 const idx = input.getAttribute("data-question-index");
                 if (idx) {
                     answered.add(idx);
@@ -394,8 +417,7 @@
                 counterEl.textContent = count + " / " + totalQuestions + " answered";
             }
             if (footerSummary) {
-                footerSummary.textContent =
-                    count + " of " + totalQuestions + " questions answered";
+                footerSummary.textContent = count + " of " + totalQuestions + " answered";
             }
             if (progressFill) {
                 progressFill.style.width = pct + "%";
@@ -408,27 +430,21 @@
                 const key = String(i);
                 const isDone = answeredSet.has(key);
 
-                const card = document.querySelector(
-                    '[data-question-card="' + key + '"]'
-                );
+                const card = document.querySelector('[data-question-card="' + key + '"]');
                 if (card) {
                     card.classList.toggle("is-answered", isDone);
                 }
 
-                const navBtn = document.querySelector(
-                    '[data-qnav-index="' + key + '"]'
-                );
+                const navBtn = document.querySelector('[data-qnav-index="' + key + '"]');
                 if (navBtn) {
                     navBtn.classList.toggle("is-answered", isDone);
                 }
 
-                const badge = document.querySelector(
-                    '[data-question-status="' + key + '"]'
-                );
+                const badge = document.querySelector('[data-question-status="' + key + '"]');
                 if (badge) {
                     badge.textContent = isDone ? "Answered" : "Unanswered";
-                    badge.classList.toggle("dlv-badge--brand", isDone);
-                    badge.classList.toggle("dlv-badge--neutral", !isDone);
+                    badge.classList.toggle("dlv-badge--paper-accent", isDone);
+                    badge.classList.toggle("dlv-badge--paper-neutral", !isDone);
                 }
             }
         }
@@ -440,9 +456,8 @@
             }
         });
 
-        // Confirmation modal (only when Bootstrap modal API is present)
         if (modalEl && typeof window.bootstrap !== "undefined" && window.bootstrap.Modal) {
-            const modalInstance = new window.bootstrap.Modal(modalEl);
+            const modalInstance = window.bootstrap.Modal.getOrCreateInstance(modalEl);
 
             form.addEventListener("submit", (event) => {
                 if (bypassModal) {
@@ -462,12 +477,12 @@
                 if (modalBodyText) {
                     modalBodyText.textContent =
                         unansweredCount > 0
-                            ? "You have " +
+                            ? "You left " +
                               unansweredCount +
-                              " unanswered " +
+                              " " +
                               (unansweredCount === 1 ? "question" : "questions") +
-                              ". Unanswered questions are permitted and will be marked as not answered."
-                            : "All questions are answered. Once submitted, your quiz will be graded and explanations will appear.";
+                              " unanswered. That's allowed—submit whenever you're ready to review the explanations."
+                            : "Every question has an answer selected. Ready to grade your session and view the explanations?";
                 }
 
                 modalInstance.show();
@@ -475,6 +490,9 @@
 
             if (confirmBtn) {
                 confirmBtn.addEventListener("click", () => {
+                    if (bypassModal) {
+                        return;
+                    }
                     bypassModal = true;
                     confirmBtn.disabled = true;
                     confirmBtn.textContent = "Submitting\u2026";
@@ -485,7 +503,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       7. Result Review Filters (result.html)
+       8. Result Review Filters (result.html)
        ---------------------------------------------------------------------- */
     function initResultFilters() {
         const filterBar = document.getElementById("dlv-result-filters");
@@ -526,7 +544,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       8. Logout Confirmation Modal (base.html)
+       9. Logout Confirmation Modal (base.html)
        ---------------------------------------------------------------------- */
     function initLogoutModal() {
         const form = document.getElementById("dlv-logout-form");
@@ -555,7 +573,6 @@
         });
 
         modalEl.addEventListener("shown.bs.modal", () => {
-            // Focus the safe default action when opened
             if (cancelBtn) {
                 cancelBtn.focus();
             }
@@ -581,12 +598,10 @@
         });
     }
 
-    /* ----------------------------------------------------------------------
-       Initialize All Modules on DOM Ready
-       ---------------------------------------------------------------------- */
     document.addEventListener("DOMContentLoaded", () => {
         initScrollReveals();
         initSpotlightCards();
+        initMagneticElements();
         initPasswordToggles();
         initCreateQuizSummary();
         initDocumentUpload();

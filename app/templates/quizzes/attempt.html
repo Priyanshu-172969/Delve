@@ -6,13 +6,13 @@
 {% set total_questions = questions|length %}
 
 <form method="POST" id="dlv-attempt-form" data-total-questions="{{ total_questions }}">
-    <!-- Sticky Progress Bar -->
+    <!-- Sticky Dark Glass Progress Bar -->
     <div class="dlv-attempt-bar">
         <div class="dlv-container dlv-container--quiz">
             <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-2">
                 <div class="d-flex align-items-center gap-2">
-                    <span class="dlv-badge dlv-badge--brand">In Progress</span>
-                    <span class="small fw-semibold dlv-tabular" id="dlv-answered-counter" style="color: var(--dlv-ink-secondary);">
+                    <span class="dlv-badge dlv-badge--accent dlv-badge--mono">In Progress</span>
+                    <span class="small dlv-mono dlv-tabular dlv-text-secondary" id="dlv-answered-counter">
                         0 / {{ total_questions }} answered
                     </span>
                 </div>
@@ -32,10 +32,8 @@
                         </svg>
                         <span>Questions</span>
                     </button>
-                    <button type="submit"
-                            class="dlv-btn dlv-btn--primary dlv-btn--sm"
-                            data-dlv-submit-trigger>
-                        Submit Quiz
+                    <button type="submit" class="dlv-btn dlv-btn--primary dlv-btn--sm">
+                        Submit quiz
                     </button>
                 </div>
             </div>
@@ -44,10 +42,9 @@
                 <div class="dlv-progress-fill" id="dlv-progress-fill"></div>
             </div>
 
-            <!-- Collapsible Question Jump Grid -->
             <div class="collapse mt-3" id="dlvQuestionNavigator">
-                <div class="dlv-card p-3">
-                    <div class="small text-muted fw-semibold mb-2">Jump to question</div>
+                <div class="dlv-panel p-3">
+                    <div class="dlv-meta-label mb-2">Jump to question</div>
                     <div class="dlv-qnav-grid">
                         {% for question in questions %}
                             <a href="#question-card-{{ loop.index }}"
@@ -65,29 +62,28 @@
 
     <section class="pb-5">
         <div class="dlv-container dlv-container--quiz">
-            <!-- Page Intro -->
             <div class="mb-4">
-                <h1 class="dlv-page-title mb-2" style="font-size: clamp(1.55rem, 2.6vw, 2rem);">Quiz Attempt</h1>
-                <p class="text-muted mb-0">
-                    Select one option per question. You may leave questions unanswered and submit whenever you are ready—explanations appear on the results page.
+                <div class="dlv-eyebrow">Active Session</div>
+                <h1 class="dlv-page-title mb-2" style="font-size: clamp(1.85rem, 3vw, 2.45rem);">Take your time with each question.</h1>
+                <p class="dlv-text-secondary mb-0">
+                    Choose one option per question. You may skip any item and submit whenever you are ready&mdash;explanations appear after grading.
                 </p>
             </div>
 
-            <!-- Question Cards -->
+            <!-- Warm Archival Paper Question Sheets -->
             {% for question in questions %}
                 {% set question_number = loop.index %}
-                <fieldset class="dlv-card dlv-question-card border" id="question-card-{{ question_number }}" data-question-card="{{ question_number }}">
-                    <div class="dlv-question-meta">
-                        <legend class="mb-0 d-flex align-items-center gap-2 fs-6 fw-bold" style="width: auto; float: none;">
-                            <span class="dlv-tabular">Question {{ question_number }}</span>
-                            <span class="text-muted fw-normal small dlv-tabular">of {{ total_questions }}</span>
+                <fieldset class="dlv-paper-card" id="question-card-{{ question_number }}" data-question-card="{{ question_number }}">
+                    <div class="dlv-paper-meta">
+                        <legend class="dlv-paper-legend dlv-tabular">
+                            Question {{ question_number }} / {{ total_questions }}
                         </legend>
-                        <span class="dlv-badge dlv-badge--neutral" data-question-status="{{ question_number }}">
+                        <span class="dlv-badge dlv-badge--paper-neutral" data-question-status="{{ question_number }}">
                             Unanswered
                         </span>
                     </div>
 
-                    <p class="dlv-question-text">{{ question.question }}</p>
+                    <p class="dlv-paper-question">{{ question.question }}</p>
 
                     <div class="dlv-option-list">
                         {% for key, value in question.options.items() %}
@@ -98,8 +94,8 @@
                                        id="question_{{ question_number }}_{{ key }}"
                                        value="{{ key }}"
                                        data-question-index="{{ question_number }}">
-                                <label class="dlv-option-label" for="question_{{ question_number }}_{{ key }}">
-                                    <span class="dlv-option-key" aria-hidden="true">{{ key }}</span>
+                                <label class="dlv-paper-option" for="question_{{ question_number }}_{{ key }}">
+                                    <span class="dlv-paper-key" aria-hidden="true">{{ key }}</span>
                                     <span>{{ value }}</span>
                                 </label>
                             </div>
@@ -108,16 +104,13 @@
                 </fieldset>
             {% endfor %}
 
-            <!-- Submit Bar -->
             <div class="dlv-attempt-footer">
                 <div>
-                    <div class="fw-bold dlv-tabular" id="dlv-footer-summary">0 of {{ total_questions }} questions answered</div>
-                    <div class="small text-muted">Double-check your selections before submitting. Unanswered questions are permitted.</div>
+                    <div class="fw-bold dlv-tabular" id="dlv-footer-summary">0 of {{ total_questions }} answered</div>
+                    <div class="small dlv-text-muted">Unanswered questions are allowed. Submit to grade and view explanations.</div>
                 </div>
-                <button type="submit"
-                        class="dlv-btn dlv-btn--primary dlv-btn--lg px-4"
-                        data-dlv-submit-trigger>
-                    <span>Submit Quiz</span>
+                <button type="submit" class="dlv-btn dlv-btn--primary dlv-btn--lg px-4">
+                    <span>Submit quiz</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="20 6 9 17 4 12"/>
                     </svg>
@@ -126,32 +119,38 @@
         </div>
     </section>
 
-    <!-- Accessible Confirmation Modal (Progressive Enhancement via quiz.js) -->
-    <div class="modal fade" id="dlvSubmitModal" tabindex="-1" aria-labelledby="dlvSubmitModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="border-radius: var(--dlv-radius-lg); border: 1px solid var(--dlv-border); box-shadow: var(--dlv-shadow-lg);">
-                <div class="modal-header border-bottom-0 pb-2 px-4 pt-4">
-                    <h2 class="modal-title h5 fw-bold" id="dlvSubmitModalTitle">Submit your quiz?</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <!-- Accessible Submission Confirmation Modal -->
+    <div class="modal fade"
+         id="dlvSubmitModal"
+         tabindex="-1"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dlvSubmitModalTitle"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered dlv-modal-dialog">
+            <div class="modal-content dlv-modal-content">
+                <div class="modal-header dlv-modal-header">
+                    <div>
+                        <h2 class="modal-title h5 fw-bold mb-1" id="dlvSubmitModalTitle">Submit your answers?</h2>
+                        <p class="dlv-text-secondary small mb-0" id="dlv-modal-body-text">
+                            Once submitted, your session will be graded and explanations will be revealed.
+                        </p>
+                    </div>
+                    <button type="button" class="btn-close flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body px-4 py-2">
-                    <p class="text-muted mb-3" id="dlv-modal-body-text">
-                        Once submitted, your answers will be graded and explanations will be displayed.
-                    </p>
-                    <div class="p-3 rounded-3" style="background: var(--dlv-surface-subtle); border: 1px solid var(--dlv-border);">
-                        <div class="d-flex justify-content-between small mb-1">
-                            <span class="text-muted">Answered</span>
-                            <strong id="dlv-modal-answered" class="dlv-tabular">0</strong>
-                        </div>
-                        <div class="d-flex justify-content-between small">
-                            <span class="text-muted">Unanswered</span>
-                            <strong id="dlv-modal-unanswered" class="dlv-tabular">{{ total_questions }}</strong>
-                        </div>
+                <div class="px-4 py-3" style="background: var(--dlv-surface-1);">
+                    <div class="d-flex justify-content-between small py-2 border-bottom" style="border-color: var(--dlv-border) !important;">
+                        <span class="dlv-text-muted">Answered</span>
+                        <strong id="dlv-modal-answered" class="dlv-tabular" style="color: var(--dlv-accent);">0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between small py-2">
+                        <span class="dlv-text-muted">Unanswered</span>
+                        <strong id="dlv-modal-unanswered" class="dlv-tabular">{{ total_questions }}</strong>
                     </div>
                 </div>
-                <div class="modal-footer border-top-0 px-4 pb-4 pt-3">
-                    <button type="button" class="dlv-btn dlv-btn--secondary" data-bs-dismiss="modal">Keep Reviewing</button>
-                    <button type="button" class="dlv-btn dlv-btn--primary" id="dlv-confirm-submit">Submit &amp; View Results</button>
+                <div class="modal-footer dlv-modal-footer">
+                    <button type="button" class="dlv-btn dlv-btn--secondary" data-bs-dismiss="modal">Keep reviewing</button>
+                    <button type="button" class="dlv-btn dlv-btn--primary" id="dlv-confirm-submit">Submit &amp; view results</button>
                 </div>
             </div>
         </div>
