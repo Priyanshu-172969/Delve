@@ -598,6 +598,48 @@
         });
     }
 
+    /* ----------------------------------------------------------------------
+       10. Particle System (Landing Page Hero Background)
+       ---------------------------------------------------------------------- */
+    function initParticleSystem() {
+        const container = document.getElementById("dlv-particles");
+        if (!container) {
+            return;
+        }
+
+        if (prefersReducedMotion) {
+            return;
+        }
+
+        const particleCount = 30;
+        const particles = [];
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement("div");
+            particle.className = "dlv-particle";
+            
+            const size = Math.random() * 3 + 1;
+            const startX = Math.random() * 100;
+            const startY = 100 + Math.random() * 20;
+            const duration = 15000 + Math.random() * 20000;
+            const delay = Math.random() * 5000;
+            const driftX = (Math.random() - 0.5) * 30;
+            
+            particle.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${startX}%;
+                bottom: ${startY}%;
+                background: radial-gradient(circle at 30% 30%, rgba(45, 212, 191, 0.6), rgba(52, 211, 153, 0.2) 70%, transparent);
+                animation: dlv-particle-rise ${duration}ms ease-in ${delay}ms infinite;
+                transform: translateX(${driftX}vw);
+            `;
+            
+            container.appendChild(particle);
+            particles.push(particle);
+        }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         initScrollReveals();
         initSpotlightCards();
@@ -608,5 +650,6 @@
         initQuizAttempt();
         initResultFilters();
         initLogoutModal();
+        initParticleSystem();
     });
 })();

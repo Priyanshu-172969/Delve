@@ -8,13 +8,23 @@
 
 <section class="dlv-hero" aria-labelledby="dlv-hero-title">
 
-    <!-- Atmosphere (decorative) -->
+    <!-- Enhanced Atmosphere with multiple motion layers -->
     <div class="dlv-hero-bg" aria-hidden="true">
+        <!-- Flowing contour lines -->
+        <div class="dlv-flow-lines"></div>
+        <!-- Delicate particle system -->
+        <div class="dlv-particles" id="dlv-particles"></div>
+        <!-- Subtle mesh grid -->
+        <div class="dlv-mesh-grid"></div>
+        <!-- Luminous orbital paths -->
+        <div class="dlv-orbital-paths">
+            <div class="dlv-orbital dlv-orbital--1"></div>
+            <div class="dlv-orbital dlv-orbital--2"></div>
+            <div class="dlv-orbital dlv-orbital--3"></div>
+        </div>
+        <!-- Original orbs and rings -->
         <span class="dlv-orb dlv-orb--a"></span>
         <span class="dlv-orb dlv-orb--b"></span>
-        <span class="dlv-ring dlv-ring--1"></span>
-        <span class="dlv-ring dlv-ring--2"></span>
-        <span class="dlv-ring dlv-ring--3"></span>
     </div>
 
     <div class="dlv-hero-inner">
@@ -43,7 +53,7 @@
         <!-- Primary call to action (enters last) -->
         <div class="dlv-hero-cta">
             {% if current_user.is_authenticated %}
-                <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">
+                <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
                     <span>Start Exploring</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"/>
@@ -51,7 +61,7 @@
                     </svg>
                 </a>
             {% else %}
-                <a href="{{ url_for('auth.register') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">
+                <a href="{{ url_for('auth.register') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
                     <span>Start Exploring</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"/>
@@ -68,6 +78,145 @@
             <span><i aria-hidden="true"></i>PDF, DOCX and TXT uploads</span>
         </p>
 
+    </div>
+</section>
+
+<!-- Below-the-fold content sections -->
+<section class="dlv-section" aria-labelledby="dlv-ways-title">
+    <div class="dlv-container dlv-container--narrow">
+        <header class="text-center mb-5" data-dlv-reveal>
+            <span class="dlv-eyebrow">How it works</span>
+            <h2 class="dlv-page-title" id="dlv-ways-title">Two ways to practise</h2>
+            <p class="dlv-page-subtitle">Choose the approach that fits your study style. Both modes share the same refined quiz experience.</p>
+        </header>
+
+        <div class="row g-4" data-dlv-reveal>
+            <div class="col-lg-6">
+                <a class="dlv-action dlv-glass dlv-spot" style="--i: 0;" href="{{ url_for('quizzes.create') }}">
+                    <span class="dlv-action-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </span>
+                    <h2 class="dlv-action-title">Built-in Quiz Bank</h2>
+                    <p class="dlv-action-desc">Practise Genetics, Molecular Biology, Microbiology, Biochemistry or Bioinformatics with 10, 20 or 30 questions selected from our curated question bank.</p>
+                    <span class="dlv-action-go">
+                        Try it
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <a class="dlv-action dlv-glass dlv-spot" style="--i: 1;" href="{{ url_for('quizzes.document_upload') }}">
+                    <span class="dlv-action-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 3 14 8 19 8"/>
+                            <line x1="9" y1="13" x2="15" y2="13"/>
+                            <line x1="9" y1="17" x2="13" y2="17"/>
+                        </svg>
+                    </span>
+                    <h2 class="dlv-action-title">Document Quiz (AI)</h2>
+                    <p class="dlv-action-desc">Upload a PDF, DOCX or TXT file from any subject and generate 10, 20 or 30 multiple-choice questions sourced entirely from your document.</p>
+                    <span class="dlv-action-go">
+                        Try it
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dlv-section" style="background: linear-gradient(180deg, transparent 0%, rgba(45, 212, 191, 0.02) 50%, transparent 100%);" aria-labelledby="dlv-steps-title">
+    <div class="dlv-container dlv-container--narrow">
+        <header class="text-center mb-5" data-dlv-reveal>
+            <span class="dlv-eyebrow">The process</span>
+            <h2 class="dlv-page-title" id="dlv-steps-title">How DELVE works</h2>
+            <p class="dlv-page-subtitle">Three simple steps from curiosity to clarity.</p>
+        </header>
+
+        <div class="row g-4" data-dlv-reveal>
+            <div class="col-md-4">
+                <div class="dlv-glass p-4 text-center h-100" style="border-radius: var(--dlv-radius-lg);">
+                    <div class="dlv-action-icon mx-auto mb-3" style="width: 3rem; height: 3rem;" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 1.5rem; height: 1.5rem;">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3 class="dlv-display h5 mb-2">Choose or Upload</h3>
+                    <p class="dlv-text-secondary small mb-0">Pick a bioscience subject or upload your own study document (PDF, DOCX, TXT).</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dlv-glass p-4 text-center h-100" style="border-radius: var(--dlv-radius-lg);">
+                    <div class="dlv-action-icon mx-auto mb-3" style="width: 3rem; height: 3rem;" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 1.5rem; height: 1.5rem;">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="4" x2="16" y2="22"/>
+                            <line x1="8" y1="4" x2="8" y2="22"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3 class="dlv-display h5 mb-2">Complete Your Quiz</h3>
+                    <p class="dlv-text-secondary small mb-0">Answer at your own pace. Skip questions and return to them. No timer, no pressure.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dlv-glass p-4 text-center h-100" style="border-radius: var(--dlv-radius-lg);">
+                    <div class="dlv-action-icon mx-auto mb-3" style="width: 3rem; height: 3rem;" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 1.5rem; height: 1.5rem;">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="dlv-display h5 mb-2">Review & Learn</h3>
+                    <p class="dlv-text-secondary small mb-0">Get your score instantly. Read explanations for every question. Track progress over time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dlv-section" aria-labelledby="dlv-cta-title">
+    <div class="dlv-container dlv-container--narrow text-center" data-dlv-reveal>
+        <h2 class="dlv-page-title" id="dlv-cta-title">Ready to start?</h2>
+        <p class="dlv-page-subtitle">Create your first quiz session in seconds.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
+                    <span>Open Quiz Bank</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+                <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-btn dlv-btn--cobalt dlv-btn--lg" data-dlv-magnet>
+                    <span>Upload a Document</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            {% else %}
+                <a href="{{ url_for('auth.register') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
+                    <span>Create Free Account</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+                <a href="{{ url_for('auth.login') }}" class="dlv-btn dlv-btn--ghost dlv-btn--lg" data-dlv-magnet>
+                    <span>Log In</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            {% endif %}
+        </div>
     </div>
 </section>
 
