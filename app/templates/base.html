@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#040a12">
+    <meta name="theme-color" content="#0b0b0c">
 
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c' stroke='%23ffc93c' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='4.2' fill='none' stroke='%23ffc93c' stroke-width='2' transform='rotate(-35 16 16)'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23ffc93c'/%3E%3C/svg%3E">
     <title>{% block title %}DELVE | From Curiosity to Clarity.{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}DELVE is a study platform. Practise with built-in biotechnology quizzes or upload your own documents to generate personalized multiple-choice questions.{% endblock %}">
     <meta property="og:title" content="{% block og_title %}DELVE | From Curiosity to Clarity.{% endblock %}">
@@ -91,7 +92,11 @@
                             <span class="dlv-nav-avatar" aria-hidden="true">{{ current_user.username[:1] | upper }}</span>
                             <span class="dlv-nav-username">{{ current_user.username }}</span>
                         </span>
-                        <form method="POST" action="{{ url_for('auth.logout') }}" class="m-0" id="dlv-logout-form">
+                        <form method="POST"
+                              action="{{ url_for('auth.logout') }}"
+                              class="m-0"
+                              id="dlv-logout-form"
+                              data-logout-redirect="{{ url_for('main.home') }}">
                             <button type="submit" class="dlv-btn dlv-btn--ghost dlv-btn--sm" id="dlv-logout-trigger">Logout</button>
                         </form>
                     </div>
@@ -157,6 +162,14 @@
                 </div>
                 <div class="modal-body dlv-modal-body">
                     <p class="mb-0 dlv-text-secondary">Are you sure you want to sign out of your DELVE account?</p>
+                    <div class="dlv-alert dlv-alert--danger mt-3 dlv-is-hidden" id="dlv-logout-error" role="alert">
+                        <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <div class="dlv-alert-body" id="dlv-logout-error-text">Unable to sign out right now. Please try again.</div>
+                    </div>
                 </div>
                 <div class="modal-footer dlv-modal-footer">
                     <button type="button" class="dlv-btn dlv-btn--secondary" id="dlv-logout-cancel" data-bs-dismiss="modal">Cancel</button>

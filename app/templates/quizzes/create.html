@@ -3,7 +3,7 @@
 {% block title %}Quiz Bank | DELVE{% endblock %}
 
 {% block content %}
-<section class="dlv-section">
+<section class="dlv-section dlv-section--compact">
     <div class="dlv-container dlv-container--narrow">
         <div class="dlv-mode-tabs" role="navigation" aria-label="Quiz modes">
             <a href="{{ url_for('quizzes.create') }}" class="dlv-mode-tab is-active" aria-current="page">
@@ -19,15 +19,15 @@
                     <polyline points="17 8 12 3 7 8"/>
                     <line x1="12" y1="3" x2="12" y2="15"/>
                 </svg>
-                <span>Document Quiz (AI)</span>
+                <span>Document Quiz</span>
             </a>
         </div>
 
         <div class="dlv-page-header">
-            <div class="dlv-eyebrow dlv-eyebrow--cobalt">Mode 01 &middot; Built-in Bank</div>
+            <div class="dlv-eyebrow dlv-eyebrow--accent">Built-in Quiz Bank</div>
             <h1 class="dlv-page-title">Choose a subject and build your next session.</h1>
             <p class="dlv-page-subtitle">
-                Pick one bioscience category and your preferred length. Questions are selected randomly from the active question bank.
+                Select one biotechnology category and your preferred length. Questions are drawn randomly from our curated bank.
             </p>
         </div>
 
@@ -54,9 +54,9 @@
 
         <form method="POST" action="{{ url_for('quizzes.create') }}" id="dlv-create-form">
             <div class="row g-4 align-items-start">
-                <!-- Left: Dark Configuration Workspace -->
+                <!-- Left: Subject & Length Configuration -->
                 <div class="col-lg-8">
-                    <div class="dlv-panel dlv-panel-pad">
+                    <div class="dlv-panel">
                         <fieldset class="dlv-fieldset mb-4 pb-2">
                             <legend class="dlv-label fs-6 mb-3">01. Select category</legend>
                             <div class="dlv-choice-grid">
@@ -127,7 +127,7 @@
                             </div>
                         </fieldset>
 
-                        <hr class="my-4" style="border-color: var(--dlv-border-strong);">
+                        <hr class="dlv-divider my-4">
 
                         <fieldset class="dlv-fieldset">
                             <legend class="dlv-label fs-6 mb-3">02. Number of questions</legend>
@@ -152,21 +152,21 @@
                     </div>
                 </div>
 
-                <!-- Right: Warm Archival Session Ticket -->
+                <!-- Right: Sticky Quiz Summary -->
                 <div class="col-lg-4">
                     <aside class="dlv-ticket" aria-live="polite">
                         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                            <h2 class="h5 mb-0">Session Slip</h2>
-                            <span class="dlv-badge dlv-badge--paper-neutral dlv-badge--mono">Built-in</span>
+                            <h2 class="dlv-ticket-title">Quiz Summary</h2>
+                            <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">Built-in</span>
                         </div>
 
                         <div class="dlv-ticket-row">
                             <span class="dlv-ticket-row-label">Subject</span>
-                            <strong id="dlv-summary-category" class="text-end">{{ selected_category if selected_category else "Choose a subject" }}</strong>
+                            <strong id="dlv-summary-category" class="text-end">{{ selected_category if selected_category else "Not selected" }}</strong>
                         </div>
                         <div class="dlv-ticket-row">
                             <span class="dlv-ticket-row-label">Length</span>
-                            <strong id="dlv-summary-count" class="dlv-tabular">{{ (selected_count ~ " Questions") if selected_count else "Choose length" }}</strong>
+                            <strong id="dlv-summary-count" class="dlv-tabular">{{ (selected_count ~ " Questions") if selected_count else "Not selected" }}</strong>
                         </div>
                         <div class="dlv-ticket-row border-bottom-0">
                             <span class="dlv-ticket-row-label">Source</span>
@@ -184,32 +184,35 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
-                                <span>Exactly one correct answer per question.</span>
+                                <span>One correct answer per question.</span>
                             </div>
                             <div class="dlv-ticket-rule">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
-                                <span>Unpaced, with explanations after submit.</span>
+                                <span>Unpaced, with explanations after you submit.</span>
                             </div>
                         </div>
 
-        <button type="submit" 
-                class="dlv-btn dlv-btn--paper-dark dlv-btn--lg w-100 mt-4" 
-                id="dlv-create-submit"
-                disabled>
-            <span>Start session</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-            </svg>
-        </button>
+                        <button type="submit"
+                                class="dlv-btn dlv-btn--inactive dlv-btn--lg w-100 mt-4"
+                                id="dlv-create-submit"
+                                aria-describedby="dlv-create-hint"
+                                disabled>
+                            <span>Start session</span>
+                            <svg class="dlv-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
 
-                        <p class="small text-center mt-3 mb-0" style="color: var(--dlv-paper-muted);">
-                            Studying another subject?
-                            <a href="{{ url_for('quizzes.document_upload') }}" class="fw-semibold" style="color: #0e6f63;">
-                                Upload a file
-                            </a>
+                        <p class="dlv-disabled-hint" id="dlv-create-hint" aria-live="polite">
+                            Select a subject and question count to start.
+                        </p>
+
+                        <p class="dlv-ticket-foot">
+                            Studying another topic?
+                            <a href="{{ url_for('quizzes.document_upload') }}">Upload a file</a>
                         </p>
                     </aside>
                 </div>
@@ -217,4 +220,58 @@
         </form>
     </div>
 </section>
+
+<!-- Built-in Quiz Confirmation Modal -->
+<div class="modal fade"
+     id="dlvCreateConfirmModal"
+     tabindex="-1"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="dlvCreateConfirmTitle"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered dlv-modal-dialog">
+        <div class="modal-content dlv-modal-content">
+            <div class="modal-header dlv-modal-header">
+                <h2 class="modal-title h5 fw-semibold mb-0" id="dlvCreateConfirmTitle" style="color: var(--dlv-text-strong);">Ready to begin your quiz?</h2>
+                <button type="button" class="btn-close flex-shrink-0" id="dlv-create-modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body dlv-modal-body">
+                <!-- Confirmation State -->
+                <div id="dlv-create-confirm-view">
+                    <p class="mb-0 dlv-text-secondary">
+                        You're about to start a <strong id="dlv-create-modal-category-inline" style="color: var(--dlv-text-strong);">—</strong> quiz with <strong id="dlv-create-modal-count-inline" class="dlv-tabular" style="color: var(--dlv-text-strong);">—</strong> questions from our curated question bank. You can answer at your own pace and submit when you're ready.
+                    </p>
+                    <div class="dlv-modal-summary">
+                        <div class="dlv-modal-summary-row">
+                            <span class="dlv-modal-summary-label">Subject</span>
+                            <span class="dlv-modal-summary-value" id="dlv-create-modal-category">—</span>
+                        </div>
+                        <div class="dlv-modal-summary-row">
+                            <span class="dlv-modal-summary-label">Questions</span>
+                            <span class="dlv-modal-summary-value dlv-tabular" id="dlv-create-modal-count">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brief Pending State -->
+                <div id="dlv-create-pending-view" class="dlv-modal-pending dlv-is-hidden" role="status" aria-live="polite">
+                    <div class="dlv-modal-pending-head">
+                        <span class="dlv-upload-loading-ring" aria-hidden="true"></span>
+                        <div>
+                            <div class="fw-semibold" style="color: var(--dlv-text-strong);">Starting your quiz&hellip;</div>
+                            <div class="small dlv-text-muted">Loading your selected questions from the question bank.</div>
+                        </div>
+                    </div>
+                    <div class="dlv-upload-loading-bar" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer dlv-modal-footer" id="dlv-create-modal-footer">
+                <button type="button" class="dlv-btn dlv-btn--secondary" id="dlv-create-modal-cancel" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="dlv-btn dlv-btn--primary" id="dlv-create-modal-confirm">Start Quiz</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

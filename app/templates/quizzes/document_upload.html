@@ -3,7 +3,7 @@
 {% block title %}Document Quiz | DELVE{% endblock %}
 
 {% block content %}
-<section class="dlv-section">
+<section class="dlv-section dlv-section--compact">
     <div class="dlv-container dlv-container--narrow">
         <div class="dlv-mode-tabs" role="navigation" aria-label="Quiz modes">
             <a href="{{ url_for('quizzes.create') }}" class="dlv-mode-tab">
@@ -24,10 +24,10 @@
         </div>
 
         <div class="dlv-page-header">
-            <div class="dlv-eyebrow">Mode 02 &middot; Document Quiz</div>
+            <div class="dlv-eyebrow dlv-eyebrow--accent">Document Quiz</div>
             <h1 class="dlv-page-title">Turn your study file into a quiz.</h1>
             <p class="dlv-page-subtitle">
-                Drop in one readable PDF, DOCX, or TXT document from any subject. Questions are generated strictly from what is inside your file.
+                Upload one readable PDF, DOCX or TXT document from any subject. Questions are built directly from what is inside your file.
             </p>
         </div>
 
@@ -47,9 +47,9 @@
               enctype="multipart/form-data"
               id="upload-form">
             <div class="row g-4 align-items-start">
-                <!-- Left: Illuminated Drop Vault -->
+                <!-- Left: Document Upload Workspace -->
                 <div class="col-lg-8">
-                    <div class="dlv-panel dlv-panel-pad">
+                    <div class="dlv-panel">
                         <fieldset class="dlv-fieldset mb-4">
                             <legend class="dlv-label fs-6 mb-3">01. Number of questions</legend>
                             <div class="dlv-count-grid">
@@ -62,7 +62,7 @@
                                                value="{{ count }}"
                                                {% if count == "10" %}checked{% endif %}
                                                required>
-                                        <label class="dlv-count-tile dlv-count-tile--teal" for="doc_count_{{ count }}">
+                                        <label class="dlv-count-tile" for="doc_count_{{ count }}">
                                             <span class="dlv-count-num dlv-tabular">{{ count }}</span>
                                             <span class="dlv-count-sub">Questions</span>
                                         </label>
@@ -71,7 +71,7 @@
                             </div>
                         </fieldset>
 
-                        <hr class="my-4" style="border-color: var(--dlv-border-strong);">
+                        <hr class="dlv-divider my-4">
 
                         <div>
                             <label for="document" class="dlv-label fs-6 mb-3">02. Select one document</label>
@@ -83,11 +83,8 @@
                                    class="visually-hidden"
                                    required>
 
-                            <div class="dlv-dropzone"
-                                 id="upload-zone"
-                                 role="button"
-                                 tabindex="0"
-                                 aria-label="Choose or drop a PDF, DOCX, or TXT document">
+                            <!-- Non-interactive drop container with genuine accessible Browse button (no nested interactive elements) -->
+                            <div class="dlv-dropzone" id="upload-zone" aria-describedby="dlv-upload-rules">
                                 <div class="dlv-dropzone-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M12 16V4m0 0L7 9m5-5 5 5"/>
@@ -95,21 +92,28 @@
                                     </svg>
                                 </div>
                                 <h2 class="dlv-display h4 mb-2">Drop your document here</h2>
-                                <p class="dlv-text-secondary small mb-0">
-                                    or
-                                    <a href="#" class="dlv-browse-link" id="browse-button">browse from your device</a>
-                                </p>
+                                <p class="dlv-text-muted small mb-0">Drag a single file into this area, or choose one from your device.</p>
+
+                                <button type="button" class="dlv-browse-btn" id="browse-button">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    <span>Browse files</span>
+                                </button>
+
                                 <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
                                     <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">PDF</span>
                                     <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">DOCX</span>
                                     <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">TXT</span>
                                 </div>
-                                <p class="dlv-mono small dlv-text-muted mt-3 mb-0" style="font-size: 0.72rem;">
-                                    Single file only &middot; Maximum file size: 9 MB
+                                <p class="dlv-text-muted small mt-3 mb-0" id="dlv-upload-rules">
+                                    One file at a time &middot; Maximum file size: 9 MB
                                 </p>
                             </div>
 
-                            <!-- Selected File Preview -->
+                            <!-- Selected File Preview (clean — no redundant Ready badge) -->
                             <div class="dlv-is-hidden" id="file-preview">
                                 <div class="dlv-file-preview">
                                     <div class="dlv-file-tile" aria-hidden="true">
@@ -125,39 +129,36 @@
                                         <div class="dlv-file-name" id="file-name"></div>
                                         <div class="dlv-file-sub" id="file-size"></div>
                                     </div>
-                                    <span class="dlv-badge dlv-badge--accent">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <polyline points="20 6 9 17 4 12"/>
-                                        </svg>
-                                        <span>Ready</span>
-                                    </span>
                                 </div>
 
                                 <div class="dlv-file-actions">
-                                    <button type="button" class="dlv-btn dlv-btn--secondary dlv-btn--sm" id="change-file">
+                                    <button type="button" class="dlv-btn dlv-btn--accent-outline dlv-btn--sm" id="change-file">
                                         Change file
                                     </button>
-                                    <button type="button" class="dlv-btn dlv-btn--outline-danger dlv-btn--sm" id="remove-file">
+                                    <button type="button" class="dlv-btn dlv-btn--quiet dlv-btn--sm" id="remove-file">
                                         Remove
                                     </button>
                                 </div>
                             </div>
 
-                            <p class="small fw-medium mt-3 mb-0 dlv-is-hidden"
-                               style="color: var(--dlv-danger);"
-                               id="file-error"
-                               role="alert"
-                               aria-live="polite"></p>
+                            <!-- Client-Side Validation Alert -->
+                            <div class="dlv-alert dlv-alert--danger mt-3 dlv-is-hidden" id="file-error" role="alert" aria-live="polite">
+                                <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="12"/>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                </svg>
+                                <div class="dlv-alert-body" id="file-error-text"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Warm Archival Session Slip -->
+                <!-- Right: Sticky Quiz Summary -->
                 <div class="col-lg-4">
                     <aside class="dlv-ticket" aria-live="polite">
-                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                            <h2 class="h5 mb-0">Generation Slip</h2>
-                            <span class="dlv-badge dlv-badge--paper-accent dlv-badge--mono">AI Mode</span>
+                        <div class="mb-3">
+                            <h2 class="dlv-ticket-title">Quiz Summary</h2>
                         </div>
 
                         <div class="dlv-ticket-row">
@@ -169,8 +170,8 @@
                             <strong id="dlv-doc-summary-file" class="text-end text-truncate" style="max-width: 170px;">None selected</strong>
                         </div>
                         <div class="dlv-ticket-row border-bottom-0">
-                            <span class="dlv-ticket-row-label">Formats</span>
-                            <strong class="dlv-mono small">PDF/DOCX/TXT</strong>
+                            <span class="dlv-ticket-row-label">Format</span>
+                            <strong id="dlv-doc-summary-format" class="dlv-mono small">Not selected</strong>
                         </div>
 
                         <div class="dlv-ticket-rules">
@@ -178,25 +179,26 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
-                                <span>One readable file per quiz generation.</span>
+                                <span>One readable document per quiz session.</span>
                             </div>
                             <div class="dlv-ticket-rule">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
-                                <span>Server-side checks run alongside browser validation.</span>
+                                <span>Questions are created strictly from your file.</span>
                             </div>
                             <div class="dlv-ticket-rule">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
-                                <span>Opens your quiz attempt right after generation finishes.</span>
+                                <span>Your quiz opens automatically once ready.</span>
                             </div>
                         </div>
 
                         <button type="submit"
-                                class="dlv-btn dlv-btn--paper-dark dlv-btn--lg w-100 mt-4"
+                                class="dlv-btn dlv-btn--inactive dlv-btn--lg w-100 mt-4"
                                 id="generate-button"
+                                aria-describedby="dlv-doc-hint"
                                 disabled>
                             <span class="dlv-btn-label">Generate Quiz</span>
                             <svg class="dlv-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -206,8 +208,12 @@
                             <span class="dlv-spinner dlv-is-hidden" aria-hidden="true"></span>
                         </button>
 
-                        <p class="small text-center mt-3 mb-0" style="color: var(--dlv-paper-muted);">
-                            Larger question counts can take a few moments to prepare.
+                        <p class="dlv-disabled-hint" id="dlv-doc-hint" aria-live="polite">
+                            Select a PDF, DOCX or TXT document to continue.
+                        </p>
+
+                        <p class="small text-center mt-3 mb-0 dlv-text-muted">
+                            Larger files can take a few moments to prepare.
                         </p>
                     </aside>
                 </div>
@@ -215,4 +221,63 @@
         </form>
     </div>
 </section>
+
+<!-- Document Quiz Confirmation & In-Modal Pending State -->
+<div class="modal fade"
+     id="dlvUploadConfirmModal"
+     tabindex="-1"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="dlvUploadConfirmTitle"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered dlv-modal-dialog">
+        <div class="modal-content dlv-modal-content">
+            <div class="modal-header dlv-modal-header">
+                <h2 class="modal-title h5 fw-semibold mb-0" id="dlvUploadConfirmTitle" style="color: var(--dlv-text-strong);">Ready to create your quiz?</h2>
+                <button type="button" class="btn-close flex-shrink-0" id="dlv-upload-modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body dlv-modal-body">
+                <!-- Confirmation View -->
+                <div id="dlv-upload-confirm-view">
+                    <p class="mb-0 dlv-text-secondary">
+                        We'll use your selected document to prepare a multiple-choice practice session. Please confirm to begin.
+                    </p>
+                    <div class="dlv-modal-summary">
+                        <div class="dlv-modal-summary-row">
+                            <span class="dlv-modal-summary-label">File</span>
+                            <span class="dlv-modal-summary-value" id="dlv-upload-modal-file">—</span>
+                        </div>
+                        <div class="dlv-modal-summary-row">
+                            <span class="dlv-modal-summary-label">Format</span>
+                            <span class="dlv-modal-summary-value dlv-mono" id="dlv-upload-modal-format">—</span>
+                        </div>
+                        <div class="dlv-modal-summary-row">
+                            <span class="dlv-modal-summary-label">Questions</span>
+                            <span class="dlv-modal-summary-value dlv-tabular" id="dlv-upload-modal-count">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In-Modal Pending View -->
+                <div id="dlv-upload-pending-view" class="dlv-modal-pending dlv-is-hidden" role="status" aria-live="polite">
+                    <div class="dlv-modal-pending-head">
+                        <span class="dlv-upload-loading-ring" aria-hidden="true"></span>
+                        <div>
+                            <div class="fw-semibold" style="color: var(--dlv-text-strong);">Preparing your quiz&hellip;</div>
+                            <div class="small dlv-text-muted">Your questions are being prepared from the uploaded document. This may take a few moments.</div>
+                        </div>
+                    </div>
+                    <div class="dlv-upload-loading-bar" aria-hidden="true"></div>
+                    <p class="dlv-modal-pending-file" id="dlv-upload-pending-file"></p>
+                </div>
+            </div>
+
+            <div class="modal-footer dlv-modal-footer" id="dlv-upload-modal-footer">
+                <button type="button" class="dlv-btn dlv-btn--secondary" id="dlv-upload-modal-cancel" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="dlv-btn dlv-btn--primary" id="dlv-upload-modal-confirm">Generate Quiz</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,98 +1,91 @@
 /* ==========================================================================
    DELVE  |  auth.css  |  Authentication Pages (login.html, register.html)
+   Uses Graphite, Silver & Warm Yellow design tokens from style.css.
    ========================================================================== */
 
-/* --- Page shell --- */
 .dlv-page-auth .dlv-main {
-    padding-top: calc(var(--dlv-nav-h) + 2rem);
-    padding-bottom: 4rem;
+    padding-top: var(--dlv-nav-h);
+    display: flex;
+    flex-direction: column;
 }
 
-/* --- Auth container --- */
 .dlv-auth {
+    flex: 1 0 auto;
     display: grid;
     place-items: center;
     min-height: calc(100vh - var(--dlv-nav-h));
-    padding: 1.5rem 1.25rem;
+    min-height: calc(100svh - var(--dlv-nav-h));
+    padding: clamp(2rem, 5vw, 3.5rem) 1.25rem;
 }
 
 .dlv-auth-card {
     width: 100%;
-    max-width: 28rem;
-    padding: clamp(2rem, 4vw, 3rem);
+    max-width: 27.5rem;
+    padding: clamp(1.85rem, 4vw, 2.75rem);
     border-radius: var(--dlv-radius-lg);
 }
 
 .dlv-auth-card--wide {
-    max-width: 32rem;
+    max-width: 30.5rem;
 }
 
-/* --- Auth header --- */
 .dlv-auth-head {
     text-align: center;
     margin-bottom: 2rem;
 }
 
+.dlv-auth-head .dlv-eyebrow {
+    color: var(--dlv-accent);
+}
+
 .dlv-auth-title {
-    margin: 0.5rem 0 0.75rem;
+    margin: 0.35rem 0 0.65rem;
     font-family: var(--dlv-font-display);
-    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-size: clamp(2.1rem, 4vw, 2.8rem);
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.01em;
+    color: var(--dlv-text-strong);
 }
 
 .dlv-auth-sub {
     margin: 0;
     color: var(--dlv-muted);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 0.98rem;
+    line-height: 1.55;
 }
 
-/* --- Form --- */
 .dlv-auth-form {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 1.15rem;
 }
 
 .dlv-auth-form .dlv-field {
     margin-bottom: 0;
 }
 
-/* Focus states already handled globally in style.css */
-
-/* --- Primary button --- */
 .dlv-auth-form .dlv-btn--lg {
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
 }
 
-/* --- Footer link --- */
 .dlv-auth-foot {
-    margin: 1.5rem 0 0;
+    margin: 1.6rem 0 0;
     text-align: center;
     color: var(--dlv-muted);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
 }
 
 .dlv-auth-foot a {
-    color: var(--dlv-teal);
+    color: var(--dlv-accent);
     font-weight: 600;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--dlv-dur-fast) ease;
 }
 
-.dlv-auth-foot a:hover {
-    color: var(--dlv-emerald);
-    text-decoration: underline;
-}
-
-/* --- Reduced motion --- */
-@media (prefers-reduced-motion: reduce) {
-    .dlv-auth-card,
-    .dlv-auth-form .dlv-input,
-    .dlv-auth-form .dlv-btn {
-        transition-duration: 0.001ms !important;
-        animation-duration: 0.001ms !important;
+@media (hover: hover) and (pointer: fine) {
+    .dlv-auth-foot a:hover {
+        color: var(--dlv-accent-hover);
+        text-decoration: underline;
     }
 }

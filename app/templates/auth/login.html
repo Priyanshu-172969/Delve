@@ -3,6 +3,7 @@
 {% block title %}Login | DELVE{% endblock %}
 
 {% block body_class %}dlv-page-auth{% endblock %}
+
 {% block head_extra %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}">
 {% endblock %}
@@ -14,7 +15,7 @@
         <div class="dlv-auth-head">
             <span class="dlv-eyebrow">Welcome back</span>
             <h1 class="dlv-auth-title">Log in</h1>
-            <p class="dlv-auth-sub">To continue learning with DELVE.</p>
+            <p class="dlv-auth-sub">Continue learning with DELVE.</p>
         </div>
 
         {% if error %}
@@ -37,24 +38,23 @@
 
             <div class="dlv-field">
                 <label for="password" class="dlv-label">Password</label>
-                <div style="position: relative;">
+                <div class="dlv-password-wrap">
                     <input type="password"
-                           class="dlv-input"
+                           class="dlv-input dlv-input--password"
                            name="password"
                            id="password"
                            autocomplete="current-password"
                            required>
                     <button type="button"
-                            class="dlv-btn dlv-btn--ghost dlv-btn--sm"
-                            style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); min-height: 2rem; padding: 0 0.5rem;"
+                            class="dlv-password-toggle"
                             data-dlv-toggle-password="password"
                             aria-label="Show password"
                             aria-pressed="false">
-                        <svg class="dlv-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1.1em; height: 1.1em;">
+                        <svg class="dlv-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
-                        <svg class="dlv-icon-eye-off dlv-is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1.1em; height: 1.1em;">
+                        <svg class="dlv-icon-eye-off dlv-is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
                             <line x1="1" y1="1" x2="23" y2="23"/>
                         </svg>

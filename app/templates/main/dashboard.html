@@ -3,6 +3,7 @@
 {% block title %}Dashboard | DELVE{% endblock %}
 
 {% block body_class %}dlv-page-dash{% endblock %}
+
 {% block head_extra %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dashboard.css') }}">
 {% endblock %}
@@ -19,7 +20,7 @@
 
         <div class="dlv-dash-grid">
 
-            <a class="dlv-action dlv-glass dlv-spot" style="--i: 0;" href="{{ url_for('quizzes.create') }}" data-dlv-magnet>
+            <a class="dlv-action dlv-glass dlv-spot" data-dlv-tilt style="--i: 0;" href="{{ url_for('quizzes.create') }}">
                 <span class="dlv-action-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9 3h6"/>
@@ -28,14 +29,14 @@
                     </svg>
                 </span>
                 <h2 class="dlv-action-title">Subject Quiz</h2>
-                <p class="dlv-action-desc">Practise Genetics, Molecular Biology, Microbiology, Biochemistry or Bioinformatics with questions from our curated bank.</p>
+                <p class="dlv-action-desc">Practise five core biotechnology subjects using our curated question bank.</p>
                 <span class="dlv-action-go">
                     Choose a subject
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </span>
             </a>
 
-            <a class="dlv-action dlv-glass dlv-spot" style="--i: 1;" href="{{ url_for('quizzes.document_upload') }}" data-dlv-magnet>
+            <a class="dlv-action dlv-glass dlv-spot" data-dlv-tilt style="--i: 1;" href="{{ url_for('quizzes.document_upload') }}">
                 <span class="dlv-action-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
@@ -45,14 +46,14 @@
                     </svg>
                 </span>
                 <h2 class="dlv-action-title">Document Quiz</h2>
-                <p class="dlv-action-desc">Upload a PDF, DOCX or TXT file and get multiple-choice questions from it.</p>
+                <p class="dlv-action-desc">Upload a PDF, DOCX or TXT file from any subject and build a focused practice session from its contents.</p>
                 <span class="dlv-action-go">
                     Upload a document
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </span>
             </a>
 
-            <a class="dlv-action dlv-glass dlv-spot" style="--i: 2;" href="{{ url_for('quizzes.history') }}" data-dlv-magnet>
+            <a class="dlv-action dlv-glass dlv-spot" data-dlv-tilt style="--i: 2;" href="{{ url_for('quizzes.history') }}">
                 <span class="dlv-action-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9"/>
@@ -60,7 +61,7 @@
                     </svg>
                 </span>
                 <h2 class="dlv-action-title">Quiz History</h2>
-                <p class="dlv-action-desc">Look back at your earlier attempts and review your answers.</p>
+                <p class="dlv-action-desc">Look back at your completed sessions, scores and progress over time.</p>
                 <span class="dlv-action-go">
                     View history
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

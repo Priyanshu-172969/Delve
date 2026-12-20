@@ -23,17 +23,17 @@
 {% set ring_offset = (ring_circumference * (1 - (percentage / 100))) | round(2) %}
 {% set ring_class = "" if percentage >= 80 else ("dlv-score-ring-value--mid" if percentage >= 60 else "dlv-score-ring-value--low") %}
 
-<section class="dlv-section">
+<section class="dlv-section dlv-section--compact">
     <div class="dlv-container dlv-container--quiz">
         <div class="text-center mb-4">
             <span class="dlv-badge dlv-badge--accent dlv-badge--mono mb-3">Session Graded</span>
             <h1 class="dlv-page-title">Your answers are ready for review.</h1>
         </div>
 
-        <!-- Observatory Scorecard -->
+        <!-- Unified Graphite Scorecard -->
         <div class="dlv-scorecard">
             <div class="row align-items-center g-4 text-center text-md-start">
-                <div class="col-md-5">
+                <div class="col-md-5 d-flex justify-content-center">
                     <div class="dlv-score-ring-wrap" role="img" aria-label="Score {{ percentage }} percent">
                         <svg class="dlv-score-ring" viewBox="0 0 160 160" aria-hidden="true">
                             <circle class="dlv-score-ring-track" cx="80" cy="80" r="68"/>
@@ -41,11 +41,12 @@
                                     cx="80"
                                     cy="80"
                                     r="68"
+                                    data-dlv-ring-offset="{{ ring_offset }}"
                                     style="--dlv-ring-offset: {{ ring_offset }};"/>
                         </svg>
                         <div class="dlv-score-ring-text">
                             <span class="dlv-score-pct dlv-tabular">{{ percentage }}%</span>
-                            <span class="dlv-mono mt-1" style="font-size: 0.68rem; color: var(--dlv-ink-muted); letter-spacing: 0.08em;">SCORE</span>
+                            <span class="dlv-score-label">SCORE</span>
                         </div>
                     </div>
                 </div>
@@ -53,51 +54,50 @@
                 <div class="col-md-7">
                     {% if percentage >= 80 %}
                         <h2 class="dlv-display h2 mb-2">Strong grasp of the material.</h2>
-                        <p class="dlv-text-secondary mb-3">
-                            Skim any explanations you missed below to keep the subtler details sharp.
+                        <p class="dlv-text-muted mb-3">
+                            Review any explanations you missed below to keep the finer details sharp.
                         </p>
                     {% elif percentage >= 60 %}
                         <h2 class="dlv-display h2 mb-2">Solid understanding so far.</h2>
-                        <p class="dlv-text-secondary mb-3">
+                        <p class="dlv-text-muted mb-3">
                             Walk through the incorrect or unanswered questions below to close the remaining gaps.
                         </p>
                     {% elif percentage >= 40 %}
                         <h2 class="dlv-display h2 mb-2">Good momentum to build on.</h2>
-                        <p class="dlv-text-secondary mb-3">
-                            Each explanation below highlights the reasoning behind the correct option.
+                        <p class="dlv-text-muted mb-3">
+                            Each explanation below outlines the reasoning behind the correct option.
                         </p>
                     {% else %}
                         <h2 class="dlv-display h2 mb-2">A clear map of what to revisit.</h2>
-                        <p class="dlv-text-secondary mb-3">
-                            Every question is a chance to understand the material better. Read through the explanations when you are ready.
+                        <p class="dlv-text-muted mb-3">
+                            Read through each explanation when you are ready and try another session.
                         </p>
                     {% endif %}
 
-                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3"
-                         style="background: rgba(255,255,255,0.06); border: 1px solid var(--dlv-border-strong);">
+                    <div class="dlv-score-pill">
                         <span class="dlv-mono small dlv-text-muted">FINAL SCORE</span>
-                        <strong class="dlv-tabular" style="color: var(--dlv-ink);">{{ attempt.score }} / {{ total }}</strong>
+                        <strong class="dlv-tabular">{{ attempt.score }} / {{ total }}</strong>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Real Data Breakdown Strip -->
+        <!-- Score Breakdown Strip -->
         <div class="dlv-stat-strip mb-5">
             <div class="dlv-stat-cell">
-                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-accent);">{{ attempt.score }}</div>
+                <div class="dlv-stat-num dlv-stat-num--correct dlv-tabular">{{ attempt.score }}</div>
                 <div class="dlv-stat-label">Correct</div>
             </div>
             <div class="dlv-stat-cell">
-                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-danger);">{{ counts.incorrect }}</div>
+                <div class="dlv-stat-num dlv-stat-num--incorrect dlv-tabular">{{ counts.incorrect }}</div>
                 <div class="dlv-stat-label">Incorrect</div>
             </div>
             <div class="dlv-stat-cell">
-                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-ink-2);">{{ counts.unanswered }}</div>
+                <div class="dlv-stat-num dlv-stat-num--unanswered dlv-tabular">{{ counts.unanswered }}</div>
                 <div class="dlv-stat-label">Unanswered</div>
             </div>
             <div class="dlv-stat-cell">
-                <div class="dlv-stat-num dlv-tabular" style="color: var(--dlv-cobalt);">{{ total }}</div>
+                <div class="dlv-stat-num dlv-stat-num--total dlv-tabular">{{ total }}</div>
                 <div class="dlv-stat-label">Total</div>
             </div>
         </div>
@@ -125,7 +125,7 @@
             </div>
         </div>
 
-        <!-- Warm Archival Paper Review Sheets -->
+        <!-- Graphite Question Review Cards -->
         <div id="dlv-review-list">
             {% for question in review_questions %}
                 {% set question_number = loop.index %}
@@ -139,7 +139,7 @@
                         <h3 class="dlv-paper-legend dlv-tabular mb-0">Question {{ question_number }}</h3>
 
                         {% if is_correct %}
-                            <span class="dlv-badge dlv-badge--paper-accent">
+                            <span class="dlv-badge dlv-badge--paper-success">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"/>
                                 </svg>
@@ -177,7 +177,7 @@
 
                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                     {% if is_option_correct %}
-                                        <span class="dlv-badge dlv-badge--paper-accent">
+                                        <span class="dlv-badge dlv-badge--paper-success">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <polyline points="20 6 9 17 4 12"/>
                                             </svg>
@@ -206,24 +206,22 @@
                             </svg>
                             <span>Explanation</span>
                         </div>
-                        <p class="mb-0 small" style="color: var(--dlv-paper-ink-2); line-height: 1.62;">
-                            {{ question["explanation"] }}
-                        </p>
+                        <p class="dlv-explanation-text">{{ question["explanation"] }}</p>
                     </div>
                 </article>
             {% endfor %}
         </div>
 
-        <div class="dlv-panel dlv-panel-pad text-center dlv-is-hidden" id="dlv-filter-empty">
+        <div class="dlv-panel text-center dlv-is-hidden" id="dlv-filter-empty">
             <p class="dlv-text-muted mb-0">No questions match this filter.</p>
         </div>
 
         <!-- Bottom Actions -->
         <div class="d-flex justify-content-center flex-wrap gap-3 mt-5">
-            <a href="{{ url_for('quizzes.history') }}" class="dlv-btn dlv-btn--secondary dlv-btn--lg">
+            <a href="{{ url_for('quizzes.history') }}" class="dlv-btn dlv-btn--ghost dlv-btn--lg">
                 View history
             </a>
-            <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--cobalt dlv-btn--lg">
+            <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--secondary dlv-btn--lg">
                 Open quiz bank
             </a>
             <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg">

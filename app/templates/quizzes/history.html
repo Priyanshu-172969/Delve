@@ -3,12 +3,12 @@
 {% block title %}Quiz History | DELVE{% endblock %}
 
 {% block content %}
-<section class="dlv-section">
+<section class="dlv-section dlv-section--compact">
     <div class="dlv-container dlv-container--narrow">
         <!-- Editorial Ledger Header -->
         <div class="dlv-ledger-hero">
             <div>
-                <div class="dlv-eyebrow dlv-eyebrow--amber">Learning Ledger</div>
+                <div class="dlv-eyebrow dlv-eyebrow--accent">Learning Ledger</div>
                 <h1 class="dlv-page-title mb-2">Quiz History</h1>
                 <p class="dlv-page-subtitle">
                     Completed built-in and document-based quizzes, listed with your most recent attempt first.
@@ -45,19 +45,19 @@
 
                     {% if percentage >= 80 %}
                         {% set progress_mod = "dlv-ledger-progress--high" %}
-                        {% set score_color = "var(--dlv-accent)" %}
+                        {% set score_mod = "dlv-ledger-score--high" %}
                         {% set performance_label = "Strong" %}
-                        {% set badge_mod = "dlv-badge--accent" %}
+                        {% set badge_mod = "dlv-badge--success" %}
                     {% elif percentage >= 60 %}
                         {% set progress_mod = "dlv-ledger-progress--mid" %}
-                        {% set score_color = "var(--dlv-cobalt)" %}
+                        {% set score_mod = "dlv-ledger-score--mid" %}
                         {% set performance_label = "Solid" %}
-                        {% set badge_mod = "dlv-badge--cobalt" %}
+                        {% set badge_mod = "dlv-badge--accent" %}
                     {% else %}
                         {% set progress_mod = "dlv-ledger-progress--low" %}
-                        {% set score_color = "var(--dlv-amber)" %}
+                        {% set score_mod = "dlv-ledger-score--low" %}
                         {% set performance_label = "Revisit" %}
-                        {% set badge_mod = "dlv-badge--amber" %}
+                        {% set badge_mod = "dlv-badge--danger" %}
                     {% endif %}
 
                     <article class="dlv-ledger-row">
@@ -66,7 +66,7 @@
                             <div class="col-lg-5 col-md-6">
                                 <div class="d-flex align-items-center gap-3">
                                     {% if is_built_in %}
-                                        <div class="dlv-icon-box dlv-icon-box--cobalt" aria-hidden="true">
+                                        <div class="dlv-icon-box" aria-hidden="true">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                                                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -85,6 +85,7 @@
 
                                     <div style="min-width: 0;">
                                         <h2 class="h6 fw-semibold mb-1 text-truncate"
+                                            style="color: var(--dlv-text-strong);"
                                             title="{% if is_built_in %}Built-in quiz{% elif quiz_session and quiz_session.source_filename %}{{ quiz_session.source_filename }}{% else %}Quiz session{% endif %}">
                                             {% if is_built_in %}
                                                 Built-in quiz
@@ -96,7 +97,7 @@
                                         </h2>
                                         <div class="d-flex align-items-center gap-2 flex-wrap">
                                             {% if is_built_in %}
-                                                <span class="dlv-badge dlv-badge--cobalt dlv-badge--mono">Built-in</span>
+                                                <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">Built-in</span>
                                             {% elif quiz_session and quiz_session.source_type %}
                                                 <span class="dlv-badge dlv-badge--accent dlv-badge--mono">{{ quiz_session.source_type }}</span>
                                                 <span class="dlv-text-muted small">Document quiz</span>
@@ -122,7 +123,7 @@
                             <!-- Score -->
                             <div class="col-6 col-lg-2 col-md-3 text-lg-center">
                                 <span class="dlv-meta-label">Score</span>
-                                <div class="dlv-display dlv-tabular" style="font-size: 1.55rem; line-height: 1.1; color: {{ score_color }};">
+                                <div class="dlv-ledger-score {{ score_mod }} dlv-tabular">
                                     {{ record.score }}/{{ record.total_questions }}
                                 </div>
                             </div>
@@ -131,7 +132,7 @@
                             <div class="col-lg-3 col-md-12">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <span class="dlv-badge {{ badge_mod }}">{{ performance_label }}</span>
-                                    <strong class="dlv-mono small dlv-tabular" style="color: {{ score_color }};">{{ percentage }}%</strong>
+                                    <strong class="dlv-mono small dlv-tabular" style="color: var(--dlv-text-strong);">{{ percentage }}%</strong>
                                 </div>
                                 <progress class="dlv-ledger-progress {{ progress_mod }}"
                                           value="{{ percentage }}"
@@ -144,18 +145,18 @@
             </div>
         {% else %}
             <div class="dlv-empty-state">
-                <div class="dlv-icon-box dlv-icon-box--amber mx-auto mb-3" style="width: 58px; height: 58px; border-radius: 16px;" aria-hidden="true">
+                <div class="dlv-icon-box dlv-icon-box--accent mx-auto mb-3" style="width: 56px; height: 56px; border-radius: 14px;" aria-hidden="true">
                     <svg style="width: 26px; height: 26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
                         <polyline points="12 6 12 12 16 14"/>
                     </svg>
                 </div>
                 <h2 class="dlv-display h4 mb-2">Nothing recorded yet</h2>
-                <p class="dlv-text-secondary mx-auto mb-4" style="max-width: 44ch;">
+                <p class="dlv-text-muted mx-auto mb-4" style="max-width: 44ch;">
                     Finish a built-in quiz or upload a document to start building your study log here.
                 </p>
                 <div class="d-flex justify-content-center flex-wrap gap-2">
-                    <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--cobalt">Open quiz bank</a>
+                    <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--secondary">Open quiz bank</a>
                     <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-btn dlv-btn--primary">Upload a document</a>
                 </div>
             </div>
