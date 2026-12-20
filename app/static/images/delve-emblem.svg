@@ -1,32 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="100%" height="100%" fill="none">
-    <!-- Outer ambient glow ring -->
-    <circle cx="70" cy="70" r="62" fill="url(#dlvGlow)" opacity="0.35"/>
+    <!-- Outer ambient glow -->
+    <circle cx="70" cy="70" r="60" fill="url(#dlvGlow)" opacity="0.30"/>
 
     <!-- Stacked Layer 3 (Deep Base Diamond) -->
-    <path d="M70 114L24 73L70 32L116 73L70 114Z" fill="#131416" stroke="rgba(217, 218, 220, 0.32)" stroke-width="2.5" stroke-linejoin="round"/>
-    
+    <path d="M70 113L22 70L70 27L118 70L70 113Z" fill="#131416" stroke="rgba(217, 218, 220, 0.30)" stroke-width="2.0" stroke-linejoin="round"/>
+
     <!-- Stacked Layer 2 (Silver-Graphite Middle Diamond) -->
-    <path d="M70 101L35.5 70L70 39L104.5 70L70 101Z" fill="url(#dlvMidGrad)" stroke="rgba(217, 218, 220, 0.65)" stroke-width="2.5" stroke-linejoin="round"/>
-    
+    <path d="M70 100L35 70L70 39L105 70L70 100Z" fill="url(#dlvMidGrad)" stroke="rgba(217, 218, 220, 0.60)" stroke-width="2.0" stroke-linejoin="round"/>
+
     <!-- Stacked Layer 1 (Luminous Warm Gold Top Diamond) -->
-    <path d="M70 87L48.5 68L70 49L91.5 68L70 87Z" fill="url(#dlvGoldGrad)" stroke="#ffc93c" stroke-width="3" stroke-linejoin="round"/>
-    
-    <!-- Core Discovery Focus Point -->
-    <circle cx="70" cy="68" r="7.5" fill="#0b0b0c" stroke="#ffc93c" stroke-width="2.5"/>
-    <circle cx="70" cy="68" r="2.5" fill="#ffc93c"/>
+    <path d="M70 86L48 68L70 49L92 68L70 86Z" fill="url(#dlvGoldGrad)" stroke="#ffc93c" stroke-width="2.2" stroke-linejoin="round"/>
 
     <defs>
         <radialGradient id="dlvGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffc93c" stop-opacity="0.45"/>
-            <stop offset="60%" stop-color="#ffc93c" stop-opacity="0.1"/>
+            <stop offset="0%" stop-color="#ffc93c" stop-opacity="0.40"/>
+            <stop offset="60%" stop-color="#ffc93c" stop-opacity="0.10"/>
             <stop offset="100%" stop-color="#ffc93c" stop-opacity="0"/>
         </radialGradient>
-        <linearGradient id="dlvGoldGrad" x1="70" y1="49" x2="70" y2="87" gradientUnits="userSpaceOnUse">
+        <linearGradient id="dlvGoldGrad" x1="70" y1="49" x2="70" y2="86" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#fff5c0"/>
             <stop offset="45%" stop-color="#ffc93c"/>
             <stop offset="100%" stop-color="#d49b18"/>
         </linearGradient>
-        <linearGradient id="dlvMidGrad" x1="35.5" y1="39" x2="104.5" y2="101" gradientUnits="userSpaceOnUse">
+        <linearGradient id="dlvMidGrad" x1="35" y1="39" x2="105" y2="100" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#2b2d31"/>
             <stop offset="100%" stop-color="#18191c"/>
         </linearGradient>

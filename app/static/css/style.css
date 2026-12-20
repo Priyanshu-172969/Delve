@@ -2886,7 +2886,7 @@ body.dlv-body::before {
     display: inline-block;
     width: 1px;
     height: 1.6rem;
-    background: var(--dlv-line-strong);
+    background: var(--dlv-accent-border);
     margin-inline: 0.15rem;
 }
 .dlv-brand-text-group {
