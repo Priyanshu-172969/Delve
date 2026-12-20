@@ -19,7 +19,7 @@
                     <polyline points="17 8 12 3 7 8"/>
                     <line x1="12" y1="3" x2="12" y2="15"/>
                 </svg>
-                <span>Document Quiz (AI)</span>
+                <span>Document Quiz</span>
             </a>
         </div>
 
@@ -97,9 +97,7 @@
                                 <h2 class="dlv-display h4 mb-2">Drop your document here</h2>
                                 <p class="dlv-text-secondary small mb-0">
                                     or
-                                    <button type="button" class="dlv-browse-link" id="browse-button">
-                                        browse from your device
-                                    </button>
+                                    <a href="#" class="dlv-browse-link" id="browse-button">browse from your device</a>
                                 </p>
                                 <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
                                     <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">PDF</span>
@@ -107,7 +105,7 @@
                                     <span class="dlv-badge dlv-badge--neutral dlv-badge--mono">TXT</span>
                                 </div>
                                 <p class="dlv-mono small dlv-text-muted mt-3 mb-0" style="font-size: 0.72rem;">
-                                    Single file only &middot; 9 MB max client check
+                                    Single file only &middot; Maximum file size: 9 MB
                                 </p>
                             </div>
 
@@ -197,8 +195,9 @@
                         </div>
 
                         <button type="submit"
-                                class="dlv-btn dlv-btn--primary dlv-btn--lg w-100 mt-4"
-                                id="generate-button">
+                                class="dlv-btn dlv-btn--paper-dark dlv-btn--lg w-100 mt-4"
+                                id="generate-button"
+                                disabled>
                             <span class="dlv-btn-label">Generate Quiz</span>
                             <svg class="dlv-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"/>

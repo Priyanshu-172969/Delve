@@ -2,6 +2,7 @@
 
 {% block title %}Dashboard | DELVE{% endblock %}
 
+{% block body_class %}dlv-page-dash{% endblock %}
 {% block head_extra %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dashboard.css') }}">
 {% endblock %}
@@ -27,7 +28,7 @@
                     </svg>
                 </span>
                 <h2 class="dlv-action-title">Subject Quiz</h2>
-                <p class="dlv-action-desc">Practise Genetics, Molecular Biology, Microbiology, Biochemistry or Bioinformatics with 10, 20 or 30 questions.</p>
+                <p class="dlv-action-desc">Practise Genetics, Molecular Biology, Microbiology, Biochemistry or Bioinformatics with questions from our curated bank.</p>
                 <span class="dlv-action-go">
                     Choose a subject
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -44,7 +45,7 @@
                     </svg>
                 </span>
                 <h2 class="dlv-action-title">Document Quiz</h2>
-                <p class="dlv-action-desc">Upload a PDF, DOCX or TXT file and get 10, 20 or 30 multiple-choice questions from it.</p>
+                <p class="dlv-action-desc">Upload a PDF, DOCX or TXT file and get multiple-choice questions from it.</p>
                 <span class="dlv-action-go">
                     Upload a document
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

@@ -146,8 +146,9 @@
 
         const categorySummary = document.getElementById("dlv-summary-category");
         const countSummary = document.getElementById("dlv-summary-count");
+        const submitButton = document.getElementById("dlv-create-submit") || form.querySelector('button[type="submit"]');
 
-        function updateSummary() {
+        function updateSummaryAndReadiness() {
             const selectedCategory = form.querySelector('input[name="category"]:checked');
             const selectedCount = form.querySelector('input[name="question_count"]:checked');
 
@@ -162,10 +163,22 @@
                     ? selectedCount.value + " Questions"
                     : "Choose length";
             }
+
+            const isReady = Boolean(selectedCategory && selectedCount);
+            if (submitButton) {
+                submitButton.disabled = !isReady;
+                if (isReady) {
+                    submitButton.classList.remove("dlv-btn--paper-dark");
+                    submitButton.classList.add("dlv-btn--primary");
+                } else {
+                    submitButton.classList.remove("dlv-btn--primary");
+                    submitButton.classList.add("dlv-btn--paper-dark");
+                }
+            }
         }
 
-        updateSummary();
-        form.addEventListener("change", updateSummary);
+        updateSummaryAndReadiness();
+        form.addEventListener("change", updateSummaryAndReadiness);
     }
 
     /* ----------------------------------------------------------------------
@@ -216,6 +229,23 @@
             }
         }
 
+        function updateReadiness() {
+            const selectedCount = form.querySelector('input[name="question_count"]:checked');
+            const hasValidFile = Boolean(documentInput.files && documentInput.files.length > 0 && !fileError.textContent);
+            const isReady = Boolean(selectedCount && hasValidFile);
+
+            if (generateButton) {
+                generateButton.disabled = !isReady;
+                if (isReady) {
+                    generateButton.classList.remove("dlv-btn--paper-dark");
+                    generateButton.classList.add("dlv-btn--primary");
+                } else {
+                    generateButton.classList.remove("dlv-btn--primary");
+                    generateButton.classList.add("dlv-btn--paper-dark");
+                }
+            }
+        }
+
         function resetFileSelection() {
             documentInput.value = "";
             uploadZone.classList.remove("dlv-is-hidden");
@@ -225,6 +255,7 @@
                 docSummaryFile.title = "";
             }
             showError("");
+            updateReadiness();
         }
 
         function displaySelectedFile(file) {
@@ -240,18 +271,21 @@
             if (!allowedExtensions.includes(extension)) {
                 resetFileSelection();
                 showError("That format isn't supported. Choose a PDF, DOCX, or TXT file.");
+                updateReadiness();
                 return;
             }
 
             if (file.size === 0) {
                 resetFileSelection();
                 showError("The selected document looks empty. Try another file.");
+                updateReadiness();
                 return;
             }
 
             if (file.size > maxFileSize) {
                 resetFileSelection();
                 showError("This file exceeds the 9 MB client-side upload limit.");
+                updateReadiness();
                 return;
             }
 
@@ -271,13 +305,16 @@
 
             uploadZone.classList.add("dlv-is-hidden");
             filePreview.classList.remove("dlv-is-hidden");
+            updateReadiness();
         }
 
         updateDocSummary();
+        updateReadiness();
         form.addEventListener("change", (event) => {
             if (event.target.name === "question_count") {
                 updateDocSummary();
             }
+            updateReadiness();
         });
 
         documentInput.addEventListener("change", function () {
@@ -286,6 +323,7 @@
 
         if (browseButton) {
             browseButton.addEventListener("click", (event) => {
+                event.preventDefault();
                 event.stopPropagation();
                 documentInput.click();
             });

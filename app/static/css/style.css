@@ -729,6 +729,109 @@ select.dlv-input option {
 }
 
 
+/* --- Action cards (shared across landing and dashboard) --- */
+.dlv-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.dlv-action {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    padding: 1.75rem;
+    border-radius: var(--dlv-radius-lg);
+    transition:
+        transform 0.3s var(--dlv-ease),
+        box-shadow 0.3s ease,
+        border-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dlv-action:hover {
+        transform: translateY(-4px);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+}
+
+.dlv-action:focus-visible {
+    outline: 2px solid var(--dlv-emerald);
+    outline-offset: 3px;
+}
+
+.dlv-action-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1rem;
+    border-radius: var(--dlv-radius-md);
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.15), rgba(52, 211, 153, 0.08));
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    color: var(--dlv-teal);
+}
+
+.dlv-action-icon svg {
+    width: 1.65rem;
+    height: 1.65rem;
+}
+
+.dlv-action-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--dlv-font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--dlv-text);
+}
+
+.dlv-action-desc {
+    margin: 0 0 1.25rem;
+    flex: 1;
+    color: var(--dlv-muted);
+    font-size: 0.925rem;
+    line-height: 1.6;
+}
+
+.dlv-action-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--dlv-teal);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: gap 0.25s ease, color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dlv-action:hover .dlv-action-go {
+        gap: 0.75rem;
+        color: var(--dlv-emerald);
+    }
+}
+
+.dlv-action-go svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+}
+
+/* Staggered entrance animation */
+.dlv-action[style*="--i: 0"] { animation: dlv-card-in 0.6s var(--dlv-ease) 0.1s both; }
+.dlv-action[style*="--i: 1"] { animation: dlv-card-in 0.6s var(--dlv-ease) 0.2s both; }
+.dlv-action[style*="--i: 2"] { animation: dlv-card-in 0.6s var(--dlv-ease) 0.3s both; }
+
+@keyframes dlv-card-in {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+
 /* ==========================================================================
    7. ALERTS (flash messages)
    ========================================================================== */
@@ -1509,9 +1612,12 @@ select.dlv-input option {
     margin-bottom: 2rem;
     padding: clamp(1.75rem, 3.5vw, 2.5rem);
     border-radius: var(--dlv-radius-lg);
-    background: #fbfbfa;
-    color: #111827;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(180deg, #fffdf8 0%, #fbf7ee 100%);
+    color: #2d2d2d;
+    border: 1px solid #d8d2c2;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.6) inset,
+        0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
 .dlv-paper-meta {
@@ -1520,22 +1626,25 @@ select.dlv-input option {
     align-items: center;
     gap: 1rem;
     margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e4dccb;
 }
 
 .dlv-paper-legend {
     font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #4b5563;
+    color: #7a7669;
 }
 
 .dlv-paper-question {
-    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    font-size: clamp(1.15rem, 2vw, 1.3rem);
     font-weight: 600;
-    line-height: 1.5;
-    color: #0f172a;
-    margin-bottom: 1.5rem;
+    line-height: 1.55;
+    color: #1a1a1a;
+    margin-bottom: 1.75rem;
+    font-family: var(--dlv-font-display);
 }
 
 .dlv-option-list {
@@ -1561,9 +1670,9 @@ select.dlv-input option {
     gap: 1rem;
     padding: 1rem 1.25rem;
     border-radius: var(--dlv-radius-md);
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    color: #1f2937;
+    background: #faf9f5;
+    border: 1px solid #e2dcc9;
+    color: #333333;
     font-size: 1rem;
     line-height: 1.5;
     cursor: pointer;
@@ -1572,22 +1681,22 @@ select.dlv-input option {
 
 @media (hover: hover) and (pointer: fine) {
     .dlv-paper-option:hover {
-        background: #e9ecef;
-        border-color: #d1d5db;
+        background: #f2ede1;
+        border-color: #d4c8b0;
     }
 }
 
 .dlv-option-input:focus-visible + .dlv-paper-option {
-    outline: 2px solid #0d9488;
-    outline-offset: 3px;
+    outline: 2px solid var(--dlv-teal);
+    outline-offset: 2px;
 }
 
 .dlv-option-input:checked + .dlv-paper-option {
-    background: #e0f2fe;
-    border-color: #0284c7;
-    color: #0369a1;
+    background: #f5f2e8;
+    border-color: var(--dlv-teal);
+    color: #1a4a42;
     font-weight: 500;
-    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.12);
+    box-shadow: 0 4px 16px rgba(45, 212, 191, 0.1);
 }
 
 .dlv-paper-key {
@@ -1597,15 +1706,21 @@ select.dlv-input option {
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 50%;
-    background: #e5e7eb;
-    color: #374151;
+    background: #e8e2d3;
+    color: #5a5446;
     font-weight: 700;
     font-size: 0.85rem;
 }
 
 .dlv-option-input:checked + .dlv-paper-option .dlv-paper-key {
-    background: #0284c7;
+    background: var(--dlv-teal);
     color: #fff;
+}
+
+/* Answered state on paper cards */
+.dlv-paper-card.is-answered {
+    border-color: var(--dlv-teal);
+    background: #f7f4ed;
 }
 
 .dlv-attempt-footer {
@@ -1615,9 +1730,12 @@ select.dlv-input option {
     gap: 1.5rem;
     padding: 1.5rem 2rem;
     border-radius: var(--dlv-radius-lg);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--dlv-line);
+    background: linear-gradient(180deg, #fbf7ee 0%, #f4efe1 100%);
+    border: 1px solid #d8d2c2;
     margin-top: 2rem;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.5) inset,
+        0 12px 40px rgba(0, 0, 0, 0.25);
 }
 
 /* --- Results Page (result.html) --- */
@@ -1902,15 +2020,15 @@ select.dlv-input option {
 
 /* --- Badges for paper cards --- */
 .dlv-badge--paper-accent {
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
     color: #065f46;
 }
 
 .dlv-badge--paper-neutral {
     background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    color: #374151;
+    border: 1px solid #d4c9b2;
+    color: #5a5446;
 }
 
 .dlv-badge--paper-danger {
