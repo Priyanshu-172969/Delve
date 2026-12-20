@@ -1259,7 +1259,7 @@ body.dlv-body::before {
 
 /* ==========================================================================
    9. LANDING PAGE (main/home.html) — Antigravity-Inspired Cursor Mesh
-   Fast, confident entrance timeline (fully settled in ~1.0s)
+   Refined, premium entrance timeline (fully settled in ~1.3s)
    ========================================================================== */
 .dlv-page-home .dlv-main {
     padding-top: 0;
@@ -1377,22 +1377,23 @@ body.dlv-body::before {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    animation: dlv-char-in 0.7s var(--dlv-ease) both;
-    animation-delay: calc(0.08s + var(--i, 0) * 0.045s);
+    animation: dlv-char-in 0.85s var(--dlv-ease) both;
+    animation-delay: calc(0.12s + var(--i, 0) * 0.055s);
 }
 
 .dlv-hero-tagline {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.6rem;
     font-family: var(--dlv-font-display);
-    font-size: clamp(1.65rem, 4vw, 2.55rem);
-    line-height: 1.2;
+    font-size: clamp(1.8rem, 4.4vw, 2.9rem);
+    line-height: 1.22;
     color: var(--dlv-text);
+    text-wrap: balance;
 }
 
 .dlv-word {
     display: inline-block;
-    animation: dlv-blur-in 0.6s var(--dlv-ease) both;
-    animation-delay: calc(0.32s + var(--i, 0) * 0.06s);
+    animation: dlv-blur-in 0.7s var(--dlv-ease) both;
+    animation-delay: calc(0.52s + var(--i, 0) * 0.08s);
 }
 
 .dlv-word--accent {
@@ -1407,11 +1408,28 @@ body.dlv-body::before {
     font-size: clamp(1rem, 1.6vw, 1.12rem);
     line-height: 1.65;
     text-wrap: balance;
-    animation: dlv-blur-in 0.65s var(--dlv-ease) 0.52s both;
+    animation: dlv-blur-in 0.7s var(--dlv-ease) 0.82s both;
 }
 
 .dlv-hero-cta {
-    animation: dlv-cta-in 0.6s var(--dlv-ease) 0.68s both;
+    animation: dlv-cta-in 0.7s var(--dlv-ease) 1.04s both;
+}
+
+/* Premium hero eyebrow label above the tagline */
+.dlv-hero-eyebrow {
+    margin: 0 0 0.85rem;
+}
+
+.dlv-hero-eyebrow .dlv-eyebrow {
+    margin: 0;
+    padding: 0.42rem 1rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    background: rgba(255, 201, 60, 0.055);
+    border: 1px solid var(--dlv-line);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 /* Subtle section wash between below-the-fold sections */
@@ -2848,4 +2866,51 @@ body.dlv-body::before {
         opacity: 1 !important;
         transform: none !important;
     }
+}
+
+/* Enhanced Two-Line Brand Lockup */
+.dlv-brand-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-shrink: 0;
+}
+.dlv-brand-symbol svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 8px rgba(255, 201, 60, 0.2));
+}
+.dlv-brand-divider {
+    display: inline-block;
+    width: 1px;
+    height: 1.6rem;
+    background: var(--dlv-line-strong);
+    margin-inline: 0.15rem;
+}
+.dlv-brand-text-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+}
+.dlv-brand-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    color: var(--dlv-text-strong);
+    text-transform: uppercase;
+}
+.dlv-brand-tagline {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--dlv-muted);
+    text-transform: uppercase;
+    margin-top: 0.18rem;
+}
+.dlv-tag-dot {
+    color: var(--dlv-accent);
+    margin-inline: 0.15rem;
 }
