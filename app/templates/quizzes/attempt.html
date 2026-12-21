@@ -8,6 +8,7 @@
 {% set total_questions = questions|length %}
 
 <form method="POST" id="dlv-attempt-form" data-total-questions="{{ total_questions }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <!-- Sticky Graphite Progress & Question Navigator Bar -->
     <div class="dlv-attempt-bar">
         <div class="dlv-container dlv-container--quiz">
@@ -196,12 +197,21 @@
                     <p class="mb-0 dlv-text-secondary">
                         Your current answers will not be submitted, and this session will not be recorded as a completed quiz attempt. Are you sure you want to terminate this quiz?
                     </p>
+                    <div class="dlv-alert dlv-alert--danger mt-3 dlv-is-hidden" id="dlv-exit-error" role="alert">
+                        <svg class="dlv-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <div class="dlv-alert-body" id="dlv-exit-error-text">Unable to terminate the quiz right now. Please try again.</div>
+                    </div>
                 </div>
                 <div class="modal-footer dlv-modal-footer">
                     <button type="button" class="dlv-btn dlv-btn--secondary" id="dlv-exit-continue" data-bs-dismiss="modal">Continue Quiz</button>
                     <button type="button"
                             class="dlv-btn dlv-btn--outline-danger"
                             id="dlv-exit-confirm"
+                            data-terminate-url="{{ url_for('quizzes.terminate_quiz', quiz_id=quiz_id) }}"
                             data-dashboard-url="{{ url_for('main.dashboard') }}">Terminate Quiz</button>
                 </div>
             </div>

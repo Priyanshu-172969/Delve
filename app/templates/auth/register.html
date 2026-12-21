@@ -23,6 +23,7 @@
         {% endif %}
 
         <form method="POST" action="{{ url_for('auth.register') }}" class="dlv-auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
             <div class="dlv-field">
                 <label for="username" class="dlv-label">Username</label>

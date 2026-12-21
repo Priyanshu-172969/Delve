@@ -53,6 +53,7 @@
         {% endif %}
 
         <form method="POST" action="{{ url_for('quizzes.create') }}" id="dlv-create-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="row g-4 align-items-start">
                 <!-- Left: Subject & Length Configuration -->
                 <div class="col-lg-8">

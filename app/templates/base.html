@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0b0c">
+    {{ csrf_meta_tag() }}
 
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/delve-mark.svg') }}">
     <title>{% block title %}DELVE | From Curiosity to Clarity.{% endblock %}</title>
@@ -97,6 +98,7 @@
                               class="m-0"
                               id="dlv-logout-form"
                               data-logout-redirect="{{ url_for('main.home') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="dlv-btn dlv-btn--ghost dlv-btn--sm" id="dlv-logout-trigger">Logout</button>
                         </form>
                     </div>

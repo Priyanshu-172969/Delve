@@ -1043,15 +1043,38 @@
             }
         }
 
-        // Terminate Quiz Confirmation Modal (never submits grading form)
+        // Terminate Quiz Confirmation Modal (calls backend terminate endpoint; never submits grading form)
         const exitTrigger = document.getElementById("dlv-exit-trigger");
         const exitModalEl = document.getElementById("dlvExitModal");
         const exitContinue = document.getElementById("dlv-exit-continue");
         const exitConfirm = document.getElementById("dlv-exit-confirm");
+        const exitError = document.getElementById("dlv-exit-error");
+        const exitErrorText = document.getElementById("dlv-exit-error-text");
 
         if (exitTrigger && exitModalEl && typeof window.bootstrap !== "undefined" && window.bootstrap.Modal) {
             const exitModalInstance = window.bootstrap.Modal.getOrCreateInstance(exitModalEl);
             let isTerminating = false;
+
+            function setExitError(message) {
+                if (!exitError) {
+                    return;
+                }
+                if (exitErrorText) {
+                    exitErrorText.textContent = message;
+                }
+                exitError.classList.toggle("dlv-is-hidden", !message);
+            }
+
+            function resetExitControls() {
+                isTerminating = false;
+                if (exitConfirm) {
+                    exitConfirm.disabled = false;
+                    exitConfirm.textContent = "Terminate Quiz";
+                }
+                if (exitContinue) {
+                    exitContinue.disabled = false;
+                }
+            }
 
             bindModalFocusTrap(
                 exitModalEl,
@@ -1076,6 +1099,8 @@
                 if (isTerminating) {
                     return;
                 }
+                setExitError("");
+                resetExitControls();
                 exitModalInstance.show();
             });
 
@@ -1084,27 +1109,88 @@
                     if (isTerminating) {
                         return;
                     }
+
+                    const terminateUrl = exitConfirm.getAttribute("data-terminate-url");
+                    const dashboardUrl = exitConfirm.getAttribute("data-dashboard-url") || "/dashboard";
+                    const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+                    const csrfToken = csrfMeta ? csrfMeta.getAttribute("content") : "";
+
+                    if (!terminateUrl) {
+                        setExitError("Termination endpoint is unavailable. Please reload the page and try again.");
+                        return;
+                    }
+
+                    if (!csrfToken) {
+                        setExitError("Security token is missing. Please reload the page and try again.");
+                        return;
+                    }
+
+                    if (typeof window.fetch !== "function") {
+                        setExitError("Your browser does not support asynchronous quiz termination. Please use a modern browser.");
+                        return;
+                    }
+
                     isTerminating = true;
+                    setExitError("");
                     exitConfirm.disabled = true;
                     exitConfirm.textContent = "Terminating\u2026";
                     if (exitContinue) {
                         exitContinue.disabled = true;
                     }
-                    const dashboardUrl = exitConfirm.getAttribute("data-dashboard-url") || "/dashboard";
-                    window.location.assign(dashboardUrl);
+
+                    window
+                        .fetch(terminateUrl, {
+                            method: "POST",
+                            headers: {
+                                "X-CSRFToken": csrfToken,
+                                "Accept": "application/json",
+                            },
+                            credentials: "same-origin",
+                        })
+                        .then(async (response) => {
+                            const contentType = response.headers.get("content-type") || "";
+                            let data = null;
+                            if (contentType.includes("application/json")) {
+                                try {
+                                    data = await response.json();
+                                } catch (_) {
+                                    data = null;
+                                }
+                            }
+
+                            if (response.redirected) {
+                                throw new Error("Your session may have expired. Please refresh and sign in again.");
+                            }
+
+                            if (!response.ok) {
+                                const msg =
+                                    (data && (data.message || data.error)) ||
+                                    (response.status === 400
+                                        ? "Security validation failed. Please reload the page and try again."
+                                        : response.status === 404
+                                        ? "This quiz session was not found or is no longer active."
+                                        : "Unable to terminate the quiz (HTTP " + response.status + "). Please try again.");
+                                throw new Error(msg);
+                            }
+
+                            if (!data || data.success !== true) {
+                                const msg = (data && (data.message || data.error)) || "Unable to terminate the quiz right now. Please try again.";
+                                throw new Error(msg);
+                            }
+
+                            window.location.assign(dashboardUrl);
+                        })
+                        .catch((err) => {
+                            resetExitControls();
+                            setExitError(err && err.message ? err.message : "Network error while terminating the quiz. Please try again.");
+                        });
                 });
             }
 
             window.addEventListener("pageshow", (event) => {
                 if (event.persisted) {
-                    isTerminating = false;
-                    if (exitConfirm) {
-                        exitConfirm.disabled = false;
-                        exitConfirm.textContent = "Terminate Quiz";
-                    }
-                    if (exitContinue) {
-                        exitContinue.disabled = false;
-                    }
+                    setExitError("");
+                    resetExitControls();
                     exitModalInstance.hide();
                 }
             });
