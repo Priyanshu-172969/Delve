@@ -165,8 +165,6 @@ def terminate_quiz(quiz_id):
 
 
 
-
-
 # The workflow is:
 # 1. Document uploaded
    
