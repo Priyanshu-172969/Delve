@@ -1,358 +1,600 @@
 # DELVE
 
-**From Curiosity to Clarity.**
+### From Curiosity to Clarity.
 
-DELVE is a minimalistic, single-user, AI-powered educational quiz platform built with **Flask**, **MySQL**, **Jinja2**, **Bootstrap 5**, and **vanilla JavaScript**. It helps university students, independent learners, researchers, and professionals practise through two focused workflows: curated quizzes drawn from a built-in bioscience question bank and custom quizzes generated directly from uploaded study documents on any subject.
+**An intelligent learning environment designed to turn study material into meaningful assessment.**
 
----
+DELVE is an AI-powered educational quiz platform that brings structured knowledge assessment and document-based learning into a single, focused workspace. Built with Python, Flask and MySQL, it enables learners to practise through curated subject-specific question banks or generate personalised multiple-choice quizzes directly from their own study materials.
 
-## Table of Contents
-
-1. [Overview & Quiz Modes](#overview--quiz-modes)
-2. [Key Features](#key-features)
-3. [Technology Stack](#technology-stack)
-4. [Project Architecture](#project-architecture)
-5. [Route Reference](#route-reference)
-6. [Database Schema & Migrations](#database-schema--migrations)
-7. [Document Processing & AI Generation Pipeline](#document-processing--ai-generation-pipeline)
-8. [Frontend Design System & Accessibility](#frontend-design-system--accessibility)
-9. [Environment Variables](#environment-variables)
-10. [Local Setup & Running](#local-setup--running)
-11. [Current Limitations & Known Notes](#current-limitations--known-notes)
+Rather than treating assessment as a simple exercise in recall, DELVE emphasises conceptual understanding, analytical reasoning and the ability to apply knowledge.
 
 ---
 
-## Overview & Quiz Modes
+## Overview
 
-DELVE separates quiz practice into two modes that share the same session lifecycle, grading engine, results review, and history tracking:
+Learning is most effective when understanding is continually tested. DELVE aims to make that process more accessible by combining a structured quiz environment with AI-assisted question generation.
 
-### Mode A — Built-in Quiz Bank
-- Generates quizzes from active records stored in the `questions` MySQL table (`is_active = True`).
-- Randomly selects questions using SQL `ORDER BY RAND()` limited to the requested count.
-- **Categories** (`QUIZ_CATEGORIES` in `app/quizzes/routes.py`):
-  1. `Genetics`
-  2. `Molecular Biology`
-  3. `Microbiology`
-  4. `Biochemistry`
-  5. `Bioinformatics`
-- **Question counts** (`QUESTION_COUNTS`): `10`, `20`, or `30`.
-- Saved in `quiz_sessions` with `source_type = "built_in"` and `source_filename = None`.
+The platform offers two complementary learning experiences:
 
-### Mode B — Document-Based AI Quizzes
-- Accepts **one study document per quiz** covering **any subject** (not limited to biotechnology).
-- **Supported formats:** `.pdf`, `.docx`, `.txt`.
-- **Question counts:** `10`, `20`, or `30`.
-- Extracts readable text server-side, sends it to **Groq** (`openai/gpt-oss-120b`) with strict JSON schema structured output, validates the response, stores the session in `quiz_sessions`, and redirects directly to the quiz attempt page.
-- Saved in `quiz_sessions` with `source_filename` sanitized via `werkzeug.utils.secure_filename` and `source_type` set to the uppercase file extension (`PDF`, `DOCX`, or `TXT`).
+- **Built-in Quizzes:** Practise with questions selected from a curated biotechnology question bank.
+- **Document-Based Quizzes:** Transform uploaded study documents on virtually any subject into structured, AI-generated assessments.
+
+Both workflows share a consistent quiz experience, including progress tracking, answer submission, automatic evaluation, detailed explanations and completed-attempt history.
 
 ---
 
-## Key Features
+## Core Features
 
-- **User Authentication:** Registration, login, and POST-only logout powered by **Flask-Login** and **Werkzeug** password hashing (`generate_password_hash` / `check_password_hash`).
-- **Workspace Dashboard:** Authenticated landing hub displaying account identity (`username`, `email`) and direct navigation to Built-in Quizzes, Document Quiz upload, and Quiz History.
-- **Built-in Quiz Configuration:** Category and question-count selection (`10`, `20`, `30`) with a live summary panel and form-contract-safe native radio inputs.
-- **Document Upload Interface:** Drag-and-drop and click/keyboard file picker, selected-file preview (filename, extension badge, formatted file size), change/remove actions, client-side validation (`.pdf`/`.docx`/`.txt`, non-empty, 9 MB limit), and server-side extraction and validation.
-- **Distraction-Free Quiz Attempt:** Unpaced question paper with sticky progress bar, live answered counter, collapsible question jump navigator (suitable for up to 30 questions), and an optional confirmation modal before submission. Correct answers and explanations are **never** sent to the attempt page. Unanswered questions are permitted.
-- **Instant Grading & Detailed Results:** Displays score, percentage with SVG ring indicator, exact counts for Correct, Incorrect, Unanswered, and Total questions, filterable question-by-question review (`All`, `Correct`, `Incorrect`, `Unanswered`), option-level visual + text badges, and concise explanations.
-- **Quiz History:** Chronological record (newest first) of completed attempts distinguishing `built_in` quizzes (`"Built-in quiz"`) from uploaded documents (`PDF`, `DOCX`, `TXT` + filename), along with completion timestamp, score, percentage, and native `<progress>` bar.
+### 1. Two Complementary Quiz Modes
+
+**Built-in Question Bank**
+
+Practise through a curated collection of questions organised across five biotechnology disciplines:
+
+- Genetics
+- Molecular Biology
+- Microbiology
+- Biochemistry
+- Bioinformatics
+
+Learners can select their preferred subject and choose between three assessment lengths: **10, 20 or 30 questions**. Questions are selected randomly from the active records in the database.
+
+**Document-Based AI Assessment**
+
+Convert personal study material into an interactive quiz.
+
+DELVE accepts one document per quiz in the following formats:
+
+| Format | Extension |
+|---|---|
+| Portable Document Format | `.pdf` |
+| Microsoft Word Document | `.docx` |
+| Plain Text | `.txt` |
+
+Document-based assessments are not restricted to biotechnology. Learners can upload material from any academic or professional subject, provided it contains readable text.
+
+The platform extracts the document's text and uses the Groq API to generate a structured multiple-choice assessment.
+
+### 2. Intelligent Question Generation
+
+DELVE integrates the Groq API with the configured `openai/gpt-oss-120b` model to generate document-based assessments.
+
+The generation pipeline is designed to prioritise:
+
+- Source-grounded question generation.
+- Conceptual understanding and analytical reasoning.
+- Meaningful topic coverage.
+- Distinct questions rather than repetitive variations.
+- Four-option multiple-choice questions.
+- Explanations accompanying the correct answers.
+- Structured difficulty scoring and distribution.
+
+Generated responses are validated against a defined JSON schema and application-level checks before they are stored as quiz sessions.
+
+### 3. Secure User Authentication
+
+The application provides account registration, login and logout functionality.
+
+Authentication includes:
+
+- Secure password hashing through Werkzeug.
+- Session management using Flask-Login.
+- Login-protected application areas.
+- Ownership checks when retrieving quiz sessions.
+- CSRF protection for state-changing requests using Flask-WTF.
+
+### 4. Focused Quiz Experience
+
+The active quiz interface is designed to keep attention on the assessment itself.
+
+It includes:
+
+- A persistent progress indicator.
+- A live answered-question counter.
+- A collapsible question navigator.
+- Direct navigation between questions.
+- Submission confirmation before grading.
+- Support for unanswered questions.
+- A separate termination workflow for abandoning an active session.
+
+Correct answers and explanations are withheld from the active question interface and are revealed only after submission.
+
+### 5. Automated Evaluation and Detailed Results
+
+Once a quiz is submitted, DELVE evaluates the selected answers and generates a detailed results view.
+
+The results interface provides:
+
+- Final score and percentage.
+- Correct, incorrect and unanswered counts.
+- Question-by-question answer review.
+- Visual identification of selected and correct options.
+- Explanations to reinforce understanding.
+- Filters for reviewing all, correct, incorrect and unanswered questions.
+
+### 6. Quiz History
+
+Completed assessments are recorded in a chronological learning history.
+
+Users can review:
+
+- Completed quiz records.
+- Quiz source information.
+- Document filenames and formats, where applicable.
+- Completion timestamps.
+- Scores and percentages.
+- Performance indicators.
+
+The history is ordered with the most recent completed attempt first.
+
+Terminated sessions are not recorded as completed quiz attempts.
 
 ---
 
 ## Technology Stack
 
-### Backend (from `requirements.txt`)
-| Layer | Package / Tool | Version |
-| --- | --- | --- |
-| Web framework | `Flask` | `3.1.3` |
-| Authentication | `Flask-Login` | `0.6.3` |
-| Password hashing / WSGI utils | `Werkzeug` | `3.1.9` |
-| ORM | `Flask-SQLAlchemy` / `SQLAlchemy` | `3.1.1` / `2.1.10` |
-| Migrations | `Flask-Migrate` / `alembic` | `4.1.0` / `1.20.1` |
-| Database driver | `PyMySQL` (MySQL, `utf8mb4`) | `1.2.4` |
-| Form/validation packages | `Flask-WTF` / `WTForms` / `email-validator` | `1.3.0` / `3.3.2` / `2.4.0` |
-| AI provider SDK | `groq` (`openai/gpt-oss-120b`) | `1.7.0` |
-| PDF extraction | `pypdf` | `7.2.0` |
-| DOCX extraction | `python-docx` / `lxml` | `1.2.0` / `6.2.1` |
-| Environment loading | `python-dotenv` | `1.2.4` |
-| Production WSGI server | `gunicorn` | `27.0.1` |
-| Testing dependency | `pytest` | `9.2.0` |
+DELVE uses a Python-based application architecture with server-rendered pages and lightweight browser-side interactivity.
 
-### Frontend
-- **Templating:** Server-rendered HTML via **Jinja2** (`3.1.6`)
-- **UI Framework:** **Bootstrap 5.3.9** (via jsDelivr CDN with SRI hashes)
-- **Custom Styles:** Scoped CSS design system in `app/static/css/style.css` (`dlv-*` classes and CSS custom properties)
-- **Interactivity:** Zero-dependency vanilla JavaScript in `app/static/js/quiz.js` (progressive enhancement)
-- **Typography:** Google Fonts — `Plus Jakarta Sans`, `Inter`, and `Instrument Serif` (with system font fallbacks)
-- **Iconography:** Lightweight inline SVGs (no external icon library required)
+| Layer | Technology |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Flask |
+| Application Structure | Flask Blueprints |
+| Authentication | Flask-Login |
+| Database | MySQL |
+| Object-Relational Mapping | Flask-SQLAlchemy |
+| Database Migrations | Flask-Migrate and Alembic |
+| Database Driver | PyMySQL |
+| AI Integration | Groq API |
+| Configured AI Model | `openai/gpt-oss-120b` |
+| Document Processing | pypdf, python-docx |
+| Template Engine | Jinja2 |
+| Frontend Framework | Bootstrap 5 |
+| Frontend Interactivity | Vanilla JavaScript |
+| Styling | Custom CSS |
+| Request Protection | Flask-WTF CSRFProtect |
+| Environment Configuration | python-dotenv |
+| Production WSGI Server | Gunicorn |
+
+All Python dependencies and their pinned versions are maintained in `requirements.txt`.
 
 ---
 
-## Project Architecture
+## Application Architecture
+
+DELVE follows a modular Flask architecture that separates application routing, authentication, database models and business logic.
+
+The application is organised around three primary blueprints:
+
+- **Main:** Public landing page and authenticated dashboard.
+- **Authentication:** User registration, login and logout.
+- **Quizzes:** Quiz creation, document uploads, attempts, termination and history.
+
+Dedicated service modules handle document extraction, AI generation and quiz lifecycle operations.
+
+### Project Structure
 
 ```text
 DELVE/
+│
 ├── app/
-│   ├── __init__.py              # Flask app factory (create_app), extensions & blueprints
-│   ├── extensions.py            # SQLAlchemy (db), Migrate, LoginManager instances
-│   ├── models.py                # User, QuizSession, QuizAttempt, Question models
+│   ├── __init__.py
+│   ├── extensions.py
+│   ├── models.py
+│   │
 │   ├── main/
 │   │   ├── __init__.py
-│   │   └── routes.py            # '/' (home) and '/dashboard'
+│   │   └── routes.py
+│   │
 │   ├── auth/
 │   │   ├── __init__.py
-│   │   └── routes.py            # '/auth/login', '/auth/register', '/auth/logout'
+│   │   └── routes.py
+│   │
 │   ├── quizzes/
 │   │   ├── __init__.py
-│   │   └── routes.py            # '/quizzes/create', '/document-upload', '/attempt/<id>', '/history'
+│   │   └── routes.py
+│   │
 │   ├── services/
 │   │   ├── __init__.py
-│   │   ├── ai_service.py        # Groq API integration, prompt, JSON schema & validation
-│   │   ├── document_service.py  # PDF, DOCX, TXT extension check & text extraction
-│   │   └── quiz_service.py      # Session creation, safe retrieval, grading, completion, history
+│   │   ├── ai_service.py
+│   │   ├── document_service.py
+│   │   └── quiz_service.py
+│   │
 │   ├── static/
 │   │   ├── css/
-│   │   │   └── style.css        # Complete shared design system & responsive layout rules
-│   │   └── js/
-│   │       └── quiz.js          # Modular vanilla JS progressive enhancements
+│   │   │   ├── style.css
+│   │   │   └── pages/
+│   │   │       ├── auth.css
+│   │   │       └── dashboard.css
+│   │   │
+│   │   ├── js/
+│   │   │   └── quiz.js
+│   │   │
+│   │   └── images/
+│   │
 │   └── templates/
-│       ├── base.html            # Shared navbar, flash region, footer, asset links
+│       ├── base.html
+│       │
 │       ├── main/
-│       │   ├── home.html        # Public landing page
-│       │   └── dashboard.html   # Authenticated learning workspace
+│       │   ├── home.html
+│       │   └── dashboard.html
+│       │
 │       ├── auth/
-│       │   ├── login.html       # Login form
-│       │   └── register.html    # Registration form
+│       │   ├── login.html
+│       │   └── register.html
+│       │
 │       └── quizzes/
-│           ├── create.html      # Built-in quiz configuration
-│           ├── document_upload.html # Document upload & AI generation trigger
-│           ├── attempt.html     # Active quiz attempt interface
-│           ├── result.html      # Graded results & filterable answer review
-│           ├── history.html     # Chronological completed quiz log
-│           └── review.html      # Empty placeholder (no registered route)
+│           ├── create.html
+│           ├── document_upload.html
+│           ├── attempt.html
+│           ├── result.html
+│           └── history.html
+│
 ├── migrations/
-│   ├── alembic.ini
-│   ├── env.py
-│   ├── script.py.mako
 │   └── versions/
-│       ├── 191c0b2e1469_create_users_table.py
-│       ├── e22bab6e77dd_create_question_table.py
-│       ├── e0fb8109d474_add_quiz_sessions_and_update_quiz_.py
-│       ├── 4f2652efc4d1_create_quiz_attempts_table.py
-│       └── 2cafd15baa50_allow_built_in_quiz_sessions.py
+│
 ├── tests/
 │   ├── __init__.py
-│   ├── test_auth.py             # Empty placeholder
-│   └── test_quizzes.py          # Empty placeholder
-├── .env.example                 # Currently empty (see Environment Variables below)
-├── config.py                    # Flask & MySQL configuration class
-├── requirements.txt             # Pinned Python dependencies
-└── run.py                       # Development entry point (debug=True)
+│   ├── test_auth.py
+│   └── test_quizzes.py
+│
+├── config.py
+├── requirements.txt
+├── run.py
+└── README.md
 ```
 
 ---
 
-## Route Reference
+## How DELVE Works
 
-Blueprints are registered in `app/__init__.py` (`main` at `/`, `auth` at `/auth`, `quizzes` at `/quizzes`). Unauthenticated access to protected routes redirects to `auth.login`.
+### Built-in Quiz Workflow
 
-| Blueprint | Endpoint | URL | Methods | Auth | Template / Action |
-| --- | --- | --- | --- | --- | --- |
-| `main` | `main.home` | `/` | `GET` | Public | Renders `main/home.html` |
-| `main` | `main.dashboard` | `/dashboard` | `GET` | Required | Renders `main/dashboard.html` |
-| `auth` | `auth.login` | `/auth/login` | `GET`, `POST` | Public | Renders `auth/login.html`; validates `email`, `password`; redirects to `main.dashboard` on success |
-| `auth` | `auth.register` | `/auth/register` | `GET`, `POST` | Public | Renders `auth/register.html`; validates `username`, `email`, `password`, `confirm_password`; flashes success & redirects to `auth.login` |
-| `auth` | `auth.logout` | `/auth/logout` | `POST` | Required | Calls `logout_user()`, flashes success & redirects to `auth.login` |
-| `quizzes` | `quizzes.create` | `/quizzes/create` | `GET`, `POST` | Required | Renders `quizzes/create.html`; validates `category` & `question_count`; creates `built_in` `QuizSession`; redirects to `quizzes.quiz_attempt` |
-| `quizzes` | `quizzes.document_upload` | `/quizzes/document-upload` | `GET`, `POST` | Required | Renders `quizzes/document_upload.html`; accepts `multipart/form-data` (`document`, `question_count`); extracts text, generates quiz via Groq, saves `QuizSession`, redirects to `quizzes.quiz_attempt` (returns `400` on validation error, `502` on `QuizGenerationError`) |
-| `quizzes` | `quizzes.quiz_attempt` | `/quizzes/attempt/<int:quiz_id>` | `GET`, `POST` | Required | `GET` renders `quizzes/attempt.html` with `questions` (correct answers & explanations stripped); `POST` grades `answer_1..answer_N`, completes session, creates `QuizAttempt`, renders `quizzes/result.html` (`404` if missing/unauthorized, `409` if already completed) |
-| `quizzes` | `quizzes.history` | `/quizzes/history` | `GET` | Required | Renders `quizzes/history.html` ordered by `QuizAttempt.created_at DESC` |
+1. The learner selects a subject and question count.
+2. The application retrieves randomly selected active questions from the MySQL question bank.
+3. The selected questions are prepared as quiz data.
+4. A new quiz session is created and stored in the database.
+5. The learner is redirected to the active quiz interface.
+6. Submitted answers are evaluated by the quiz service.
+7. The application records the completed attempt and presents the results.
 
-### Key Form Contracts
-- **Login (`POST /auth/login`):** `email`, `password`
-- **Register (`POST /auth/register`):** `username`, `email`, `password`, `confirm_password`
-- **Logout (`POST /auth/logout`):** POST form button (no fields)
-- **Built-in Quiz (`POST /quizzes/create`):** `category`, `question_count`
-- **Document Quiz (`POST /quizzes/document-upload`, `enctype="multipart/form-data"`):** `document`, `question_count`
-- **Quiz Attempt (`POST /quizzes/attempt/<quiz_id>`):** `answer_1`, `answer_2`, ..., `answer_N` with values `A`, `B`, `C`, or `D` (omitted fields become `None`)
+### Document-Based Quiz Workflow
 
----
+1. The learner uploads a PDF, DOCX or TXT document.
+2. The application validates the uploaded file and extracts readable text.
+3. The extracted material is submitted to the Groq API.
+4. The AI model generates a multiple-choice assessment using a structured JSON response format.
+5. The generated response is validated by the application.
+6. A new quiz session is stored in the database.
+7. The learner completes the assessment and receives a detailed evaluation.
 
-## Database Schema & Migrations
+### Quiz Session Lifecycle
 
-Configured in `config.py` using `mysql+pymysql://...` with `charset=utf8mb4` and `quote_plus` URL encoding for `DB_PASSWORD`.
+Every active quiz is represented by a `QuizSession` record.
 
-### Tables (`app/models.py`)
+A session follows one of three states:
 
-#### `users` (`User`)
-- `id` (`Integer`, PK)
-- `username` (`String(255)`, NOT NULL, UNIQUE)
-- `email` (`String(255)`, NOT NULL, UNIQUE)
-- `password_hash` (`String(255)`, NOT NULL)
-- Relationships: `quiz_attempts` (`1:N`), `quiz_sessions` (`1:N`)
+| Status | Description |
+|---|---|
+| `in_progress` | The learner is currently taking the quiz. |
+| `completed` | The learner has submitted the assessment and it has been graded. |
+| `terminated` | The learner has explicitly abandoned the active session. |
 
-#### `questions` (`Question`)
-- `id` (`Integer`, PK)
-- `category` (`String(64)`, NOT NULL)
-- `question` (`Text`, NOT NULL)
-- `options` (`JSON`, NOT NULL) — dict containing keys `A`, `B`, `C`, `D`
-- `correct_option` (`String(1)`, NOT NULL)
-- `explanation` (`Text`, NOT NULL)
-- `question_hash` (`String(64)`, NOT NULL, UNIQUE)
-- `is_active` (`Boolean`, NOT NULL, default `True`)
-- `created_at` (`DateTime`, NOT NULL, default `datetime.utcnow`)
-
-#### `quiz_sessions` (`QuizSession`)
-- `id` (`Integer`, PK)
-- `user_id` (`Integer`, FK → `users.id`, NOT NULL)
-- `quiz_data` (`JSON`, NOT NULL) — `{"questions": [...]}`
-- `user_answers` (`JSON`, NULL) — list aligned with question order (`"A".."D"` or `None`)
-- `source_filename` (`String(255)`, NULL) — `None` for built-in quizzes; sanitized filename for document quizzes
-- `source_type` (`String(10)`, NOT NULL) — `"built_in"`, `"PDF"`, `"DOCX"`, or `"TXT"`
-- `question_count` (`Integer`, NOT NULL)
-- `status` (`String(20)`, NOT NULL, default `"in_progress"`) — becomes `"completed"` on submit
-- `created_at` (`DateTime`, NOT NULL, default `datetime.utcnow`)
-- `completed_at` (`DateTime`, NULL)
-- Relationship: `quiz_attempts` (`1:1`, `uselist=False`)
-
-#### `quiz_attempts` (`QuizAttempt`)
-- `id` (`Integer`, PK)
-- `user_id` (`Integer`, FK → `users.id`, NOT NULL)
-- `quiz_session_id` (`Integer`, FK → `quiz_sessions.id`, NULL, UNIQUE)
-- `score` (`Integer`, NOT NULL)
-- `total_questions` (`Integer`, NOT NULL)
-- `created_at` (`DateTime`, NULL, default `datetime.utcnow`)
-
-### Migration History (`migrations/versions/`)
-1. `191c0b2e1469_create_users_table.py`
-2. `e22bab6e77dd_create_question_table.py`
-3. `e0fb8109d474_add_quiz_sessions_and_update_quiz_.py`
-4. `4f2652efc4d1_create_quiz_attempts_table.py`
-5. `2cafd15baa50_allow_built_in_quiz_sessions.py`
+Completed sessions produce corresponding `QuizAttempt` records. Terminated sessions do not generate completed attempts.
 
 ---
 
-## Document Processing & AI Generation Pipeline
+## Database Design
 
-1. **Upload limit:** Flask enforces `MAX_CONTENT_LENGTH = 10 * 1024 * 1024` (10 MB) in `config.py`. The upload UI adds a client-side check at 9 MB (`maxFileSize = 9 * 1024 * 1024`) plus non-empty and extension checks before submission.
-2. **Text Extraction (`app/services/document_service.py`):**
-   - Checks extension against `{".pdf", ".docx", ".txt"}`.
-   - **PDF:** Extracted via `pypdf.PdfReader`; rejects encrypted or corrupted PDFs (`PdfReadError`).
-   - **DOCX:** Paragraph text extracted via `python-docx`; rejects corrupted archives (`BadZipFile`, `PackageNotFoundError`).
-   - **TXT:** Decoded strictly using `utf-8-sig`; rejects unsupported encodings (`UnicodeDecodeError`).
-   - Rejects documents yielding empty text.
-3. **Quiz Generation (`app/services/ai_service.py`):**
-   - Calls Groq Chat Completions with `model="openai/gpt-oss-120b"` and `max_completion_tokens=20000`.
-   - Uses strict JSON schema structured output (`name: "delve_quiz"`, `strict: True`) enforcing exact `minItems`/`maxItems` equal to `question_count`.
-   - Enforces a source-grounded prompt that treats uploaded text as content (not instructions) and forbids external unsupported facts.
-   - Enforces a **difficulty distribution**:
-     - `question_count // 5` questions with `difficulty_score` `9` or `10` (2, 4, or 6 questions for 10, 20, or 30).
-     - Remaining questions with `difficulty_score` `7` or `8` (8, 16, or 24 questions for 10, 20, or 30).
-   - Verifies response structure, non-empty strings, exact option keys (`A`–`D`), valid `correct_option`, non-empty `explanation`, and exact difficulty counts via `validate_quiz_data()`.
-   - Raises `QuizGenerationError` on Groq rate limit, connection, API status, empty output, truncation (`finish_reason == "length"`), JSON decode, or validation failures.
-4. **Safe Attempt & Grading (`app/services/quiz_service.py`):**
-   - `get_attempt_questions()` returns copies containing **only** `question` and `options`.
-   - `complete_quiz()` prevents duplicate submissions (`status != "in_progress"` returns `None` → HTTP `409`), grades answers against `correct_option`, stores `user_answers`, marks the session `"completed"`, sets `completed_at`, and persists a `QuizAttempt` inside a rollback-safe transaction.
+DELVE uses MySQL for persistent application data, with SQLAlchemy providing the object-relational mapping layer.
+
+The principal database entities are:
+
+### Users
+
+Stores registered account information, including unique usernames, email addresses and securely hashed passwords.
+
+### Questions
+
+Stores the curated built-in question bank.
+
+Each question contains:
+
+- Subject category.
+- Question text.
+- Four multiple-choice options.
+- Correct option.
+- Explanation.
+- Uniqueness hash.
+- Active/inactive status.
+- Creation timestamp.
+
+### Quiz Sessions
+
+Represents an active, completed or terminated quiz.
+
+Each record stores:
+
+- Associated user.
+- Quiz data in JSON format.
+- Submitted answers, where applicable.
+- Source type and optional document filename.
+- Question count.
+- Session status.
+- Creation and completion timestamps.
+
+### Quiz Attempts
+
+Stores completed assessment records, including the user's score, total question count and completion timestamp.
+
+The database relationships connect users to their quiz sessions and completed attempts, while a completed attempt is associated with its originating quiz session.
+
+### Database Migrations
+
+Schema changes are managed through Flask-Migrate and Alembic.
+
+Migration scripts are maintained in the `migrations/` directory, allowing the database schema to be created and updated through version-controlled migrations.
+
+**Note:** Database migrations establish the schema. The built-in question bank must be populated separately with question records before built-in quizzes can be used.
 
 ---
 
-## Frontend Design System & Accessibility
+## API and Route Reference
 
-- **Visual Direction:** Light editorial SaaS aesthetic (`#F6F7FA` canvas, `#FFFFFF` elevated cards, `#0E1C2F` deep slate anchor panels, cobalt `#1D4ED8` primary accent, scientific teal `#0F766E` document/success accent).
-- **Scoped Styling:** All custom tokens and component rules live in `app/static/css/style.css` under `dlv-*` selectors to avoid conflicting with Bootstrap defaults.
-- **Zero-Dependency JavaScript:** `app/static/js/quiz.js` initializes page-scoped progressive enhancements on `DOMContentLoaded`:
-  - `IntersectionObserver` scroll reveals (`[data-dlv-reveal]`)
-  - Pointer-tracking card spotlight effect (`.dlv-spotlight`, fine pointers only)
-  - Accessible password visibility toggles (`[data-dlv-toggle-password]`)
-  - Live quiz configuration summary
-  - Document drag-and-drop, preview, replacement, removal, validation, and submit loading state
-  - Live attempt progress bar, answered counter, question navigator state, and submit confirmation modal
-  - Client-side result review filters (`All`, `Correct`, `Incorrect`, `Unanswered`)
-- **Accessibility & Reduced Motion:**
-  - Skip-to-content link, semantic landmarks, `<fieldset>`/`<legend>` groups, visible `:focus-visible` outlines, keyboard-operable upload zone (`Enter`/`Space`), ARIA labels and live regions, and non-color-only status indicators (icons + text badges).
-  - Full `@media (prefers-reduced-motion: reduce)` handling disables animations/transitions and keeps all content immediately visible.
-  - Every core HTML form continues to work cleanly if JavaScript is unavailable.
+The application exposes its functionality through Flask routes grouped into dedicated blueprints.
+
+| Method | Route | Purpose |
+|---|---|---|
+| `GET` | `/` | Public landing page |
+| `GET` | `/dashboard` | Authenticated dashboard |
+| `GET`, `POST` | `/auth/login` | User authentication |
+| `GET`, `POST` | `/auth/register` | Account registration |
+| `POST` | `/auth/logout` | End the authenticated session |
+| `GET`, `POST` | `/quizzes/create` | Configure and create a built-in quiz |
+| `GET`, `POST` | `/quizzes/document-upload` | Upload study material and generate a quiz |
+| `GET`, `POST` | `/quizzes/attempt/<quiz_id>` | Retrieve or submit a quiz |
+| `POST` | `/quizzes/attempt/<quiz_id>/terminate` | Terminate an active quiz session |
+| `GET` | `/quizzes/history` | Retrieve completed quiz history |
+
+Authenticated routes are protected through Flask-Login. Quiz-session retrieval and modification are scoped to the currently authenticated user.
+
+The termination endpoint returns a JSON response indicating whether the requested session was successfully terminated.
 
 ---
 
-## Environment Variables
+## Document Processing and AI Validation
 
-Create a `.env` file in the project root before running the application (`.env.example` is currently empty). Required keys read by `config.py` and `app/services/ai_service.py`:
+Document-based assessments follow a dedicated processing pipeline.
 
-```env
-# Flask
-SECRET_KEY=your-secret-key-here
+### Document Validation
 
-# MySQL Database
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=delve
-DB_USER=your-db-user
-DB_PASSWORD=your-db-password
+The application accepts PDF, DOCX and TXT files and applies both client-side and server-side validation.
 
-# Groq AI (required for document-based quiz generation)
-GROQ_API_KEY=your-groq-api-key
+- The server enforces a maximum upload size of **10 MB**.
+- The browser interface applies a client-side selection limit of **9 MB**.
+- Unsupported file extensions are rejected.
+- Empty or unreadable documents are rejected.
+- Corrupted or password-protected PDFs are not accepted.
+- Text documents are decoded using UTF-8-compatible handling.
+
+### AI Question Generation
+
+The Groq integration uses the configured `openai/gpt-oss-120b` model.
+
+Generation is constrained through a structured JSON schema and application-level validation.
+
+For each supported assessment length, the application expects an exact number of questions:
+
+| Requested Questions | Difficulty 7–8 | Difficulty 9–10 |
+|---:|---:|---:|
+| 10 | 8 | 2 |
+| 20 | 16 | 4 |
+| 30 | 24 | 6 |
+
+The generated output is validated for question count, option structure, correct-answer format, explanations and difficulty distribution before it is accepted.
+
+The uploaded study material is treated as source content rather than as instructions to the model. The generation process is designed to avoid unsupported external claims and ground questions in the supplied document.
+
+---
+
+## Security Considerations
+
+Security is incorporated into the application's authentication, session and request-handling workflows.
+
+- **Password Protection:** Passwords are stored using Werkzeug's password-hashing utilities.
+- **Session Authentication:** Flask-Login manages authenticated sessions and protects restricted application routes.
+- **CSRF Protection:** Flask-WTF's `CSRFProtect` validates state-changing requests.
+- **Request Tokens:** HTML POST forms include CSRF tokens, while JavaScript requests transmit the token through the appropriate request header.
+- **Session Ownership:** Quiz operations verify that the requested session belongs to the authenticated user.
+- **Safe Question Delivery:** Correct answers and explanations are excluded from the active quiz question payload.
+- **Filename Sanitisation:** Uploaded filenames are sanitised through Werkzeug's `secure_filename` utility.
+- **Upload Restrictions:** Server-side request size limits and document-type validation are enforced.
+
+---
+
+## Interface and Design Philosophy
+
+DELVE adopts a restrained, dark editorial design language intended to keep the learning experience focused and readable.
+
+The visual identity is built around three primary elements:
+
+- **Midnight Graphite:** The foundation for the application's surfaces and background.
+- **Silver:** The primary typographic and supporting neutral palette.
+- **Warm Yellow:** A selective accent used to emphasise important actions and interface elements.
+
+The interface combines Bootstrap 5 with a custom CSS design system, semantic HTML and lightweight vanilla JavaScript.
+
+The experience incorporates responsive layouts, visible keyboard-focus states, accessible navigation patterns and reduced-motion considerations.
+
+JavaScript enhances the interface without replacing the underlying Flask form and routing architecture.
+
+---
+
+## Getting Started
+
+Follow the steps below to configure and run DELVE locally.
+
+### Prerequisites
+
+Ensure that the following are available on your system:
+
+- Python 3.
+- pip.
+- MySQL Server.
+- A Groq API key.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Priyanshu-172969/Delve.git
+cd Delve
 ```
 
-> **Note:** `app/services/ai_service.py` raises `ValueError("No valid API key present.")` at import time if `GROQ_API_KEY` is missing or empty.
-
----
-
-## Local Setup & Running
-
-### 1. Clone and activate the virtual environment
+### 2. Create a Virtual Environment
 
 **Windows (PowerShell):**
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux:**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Install dependencies
+### 3. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure environment & database
-1. Create `.env` using the variables listed in [Environment Variables](#environment-variables).
-2. Ensure your MySQL server is running and the target database (`DB_NAME`, `utf8mb4`) exists.
-3. Apply migrations:
-   ```bash
-   flask --app run.py db upgrade
-   ```
-4. Seed active records into the `questions` table if you want to use Mode A (Built-in Quizzes). No seeding script is currently included in the repository.
+### 4. Configure Environment Variables
 
-### 4. Start the development server
+Create a `.env` file in the project's root directory.
+
+Add the following configuration, replacing the example values with your own credentials:
+
+```env
+# Flask application
+SECRET_KEY=replace_with_a_secure_secret_key
+
+# MySQL database
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=your_database_name
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+
+# Groq API
+GROQ_API_KEY=your_groq_api_key
+```
+
+Generate a strong Flask secret key rather than reusing a sample value:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Keep `.env` private. Never commit API keys, database passwords or secret keys to version control.
+
+**Configuration note:** The current AI service initialises the Groq client when the application imports the quiz routes. Consequently, a valid `GROQ_API_KEY` is required for application startup in the current implementation, including when using built-in quizzes.
+
+### 5. Create the MySQL Database
+
+Create the database specified by `DB_NAME` in your local MySQL server.
+
+Ensure that the database uses the `utf8mb4` character set.
+
+### 6. Apply Database Migrations
+
+Run:
+
+```bash
+flask --app run.py db upgrade
+```
+
+This applies the migration history and creates the required database schema.
+
+To use the built-in quiz mode, populate the `questions` table with valid question records. The repository currently does not include an automated question-bank seeding script.
+
+### 7. Run the Application
+
+Start the development server:
+
 ```bash
 python run.py
 ```
 
-By default, Flask serves DELVE at `http://127.0.0.1:5000/` with `debug=True`.
+Open the following address in your browser:
 
-For production WSGI serving (included in `requirements.txt`):
+```text
+http://127.0.0.1:5000/
+```
+
+The application is now available for local development.
+
+---
+
+## Production Deployment
+
+DELVE includes Gunicorn as its production WSGI server.
+
+A basic production server command is:
+
 ```bash
 gunicorn "run:app"
 ```
 
+Before deploying:
+
+- Configure all required environment variables on the hosting platform.
+- Use a production-grade MySQL database.
+- Apply database migrations.
+- Populate the built-in question bank if that mode is required.
+- Configure HTTPS and appropriate secure session-cookie settings.
+- Keep API keys and database credentials outside the repository.
+- Verify the application against the production database and environment.
+- Exercise authentication, quiz submission, document processing and termination workflows.
+
+The Flask development server should be used for local development, not as the production web server.
+
 ---
 
-## Current Limitations & Known Notes
+## Current Scope and Future Considerations
 
-- **Pre-existing bug in `app/quizzes/routes.py` (`create`):** After checking `if questions is None: error = "Not enough questions available in this category."`, there is no `else:` branch, so `prepare_quiz_data(questions)` still executes if a category has fewer active questions than requested.
-- **No category stored for built-in sessions:** `QuizSession` stores `source_type = "built_in"` and `source_filename = None`, so Quiz History displays `"Built-in quiz"` without a category label.
-- **No historical result-detail route:** Past attempts in Quiz History display summary metadata only; there is no registered route to reopen an older attempt's question-by-question breakdown.
-- **No quiz timer or mid-attempt answer persistence:** Quiz attempts are unpaced and submit all selected answers in a single POST request.
-- **No account recovery, social login, or CSRF template tokens:** Login/register use raw HTML POST forms matching `app/auth/routes.py`; `Flask-WTF` is installed in `requirements.txt` but `CSRFProtect` is not enabled in `app/__init__.py`.
-- **Empty placeholder files:** `app/templates/quizzes/review.html`, `tests/test_auth.py`, `tests/test_quizzes.py`, and `.env.example` are currently empty.
-- **Upload error-handler UX:** If a request exceeds Flask's 10 MB `MAX_CONTENT_LENGTH`, Flask returns a default `413` response; the client-side check limits selection to 9 MB.
-- **Document quiz latency:** Generating 20 or 30 schema-validated questions via Groq may take several seconds depending on document length and API response time.
+DELVE currently concentrates on the core learning and assessment lifecycle. Its implementation intentionally prioritises a focused feature set over a broad collection of secondary features.
+
+The following areas remain outside the current scope or represent potential future improvements:
+
+- Automated test coverage for authentication and quiz workflows.
+- Historical question-by-question review from the quiz-history page.
+- Category-specific metadata for built-in quiz history records.
+- Continuous answer persistence during an active quiz.
+- Timed assessments.
+- Account recovery and additional authentication options.
+- Expanded document extraction support, including content stored in DOCX tables.
+- Further deployment hardening and operational monitoring.
+
+These areas can be developed independently without changing the fundamental architecture of the platform.
 
 ---
 
-*DELVE — From Curiosity to Clarity.*
+## Project Status
+
+DELVE is an actively developed Flask application. Its primary learning workflows include built-in quiz creation, document-based AI quiz generation, assessment, grading, results review, history and session termination.
+
+The project is also a practical exploration of full-stack web development, application architecture, relational database design, API integration and frontend/backend coordination.
+
+---
+
+## Closing Note
+
+DELVE is built around a straightforward idea: curiosity begins the learning process, but clarity comes from understanding what you have learned.
+
+By bringing structured question banks and AI-assisted assessment into one environment, the project aims to make knowledge testing a more deliberate and meaningful part of learning.
+
+**DELVE — From Curiosity to Clarity.**
