@@ -1,10 +1,10 @@
 
-from flask import Blueprint, render_template, request, redirect, url_for, abort
+from flask import Blueprint, render_template, request, redirect, url_for, abort, jsonify
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app.services.document_service import extract_document_text
 from app.services.ai_service import generate_quiz, QuizGenerationError
-from app.services.quiz_service import create_quiz_session, get_attempt_questions, complete_quiz, get_user_quiz_history,get_questions_by_category,prepare_quiz_data
+from app.services.quiz_service import create_quiz_session, get_attempt_questions, complete_quiz, get_user_quiz_history,get_questions_by_category,prepare_quiz_data, terminate_quiz_session
 
 quizzes = Blueprint("quizzes", __name__)
 
@@ -41,12 +41,12 @@ def create():
             questions = get_questions_by_category(selected_category, question_count)
             if questions is None:
                error = "Not enough questions available in this category."
-               
-            success = "Quiz Configuration accepted! Ready to generate your quiz" 
-            quiz_data =  prepare_quiz_data(questions)  
-            quiz_session = create_quiz_session(current_user.id, quiz_data, None, "built_in", question_count)
+            else :
+                success = "Quiz Configuration accepted! Ready to generate your quiz" 
+                quiz_data =  prepare_quiz_data(questions)  
+                quiz_session = create_quiz_session(current_user.id, quiz_data, None, "built_in", question_count)
 
-            return redirect(url_for("quizzes.quiz_attempt",quiz_id = quiz_session.id))
+                return redirect(url_for("quizzes.quiz_attempt",quiz_id = quiz_session.id))
         
     return render_template("quizzes/create.html",categories=QUIZ_CATEGORIES, question_counts=QUESTION_COUNTS, selected_category = selected_category
     ,selected_count = selected_count,error = error,success = success)
@@ -142,6 +142,25 @@ def quiz_attempt(quiz_id):
         return render_template( "quizzes/result.html",attempt=completed_attempt )
     
     return render_template("quizzes/attempt.html", questions = attempted_questions)
+
+
+@quizzes.route("/attempt/<int:quiz_id>/terminate", methods = ['POST'])
+@login_required
+def terminate_quiz(quiz_id):
+    termination  = terminate_quiz_session(quiz_id, current_user.id)
+    if termination is None:
+        return jsonify({
+            "success": False,
+            "message": "Quiz session not found or is no longer active."
+        }), 404
+
+    return jsonify({
+        "success": True,
+        "message": "Quiz session terminated successfully."
+    }), 200
+    
+
+
 
 
 

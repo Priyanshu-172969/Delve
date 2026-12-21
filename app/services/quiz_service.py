@@ -25,10 +25,19 @@ def get_quiz_session_for_user(quiz_id, user_id):
     else:
         return None
 
-def get_attempt_questions(quiz_id , user_id):  #Retrieves a quiz using get_quiz_session_for_user() and prepares safe question data for the attempt interface. Creates a dictionary(safe_question) such that question and options are only visible.
+def get_attempt_questions(quiz_id , user_id):
+     #Retrieves a quiz using get_quiz_session_for_user() and prepares safe question data for the attempt interface. Creates a dictionary(safe_question) such that question and options are only visible.
+
     user_session = get_quiz_session_for_user(quiz_id, user_id)
+
     if not user_session:
         return None
+    
+    if user_session.status != "in_progress" :
+        return None
+
+    
+
     
     questions = user_session.quiz_data["questions"]
     attempt_questions = []
@@ -49,9 +58,26 @@ def save_quiz_answers(quiz_id, user_id, user_answers):
     session = get_quiz_session_for_user(quiz_id, user_id)
     if not session :
         return None
+
+    if session.status != "in_progress":
+        return None
+    
     session.user_answers = user_answers
     db.session.commit()
     return session
+
+def terminate_quiz_session(quiz_id, user_id):
+    user_session = get_quiz_session_for_user(quiz_id, user_id)
+
+    if not user_session:
+        return None
+
+    if user_session.status != "in_progress":
+        return None
+
+    user_session.status = "terminated"
+    db.session.commit()
+    return user_session
 
 
 
