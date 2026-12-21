@@ -4,9 +4,13 @@
 
 **An intelligent learning environment designed to turn study material into meaningful assessment.**
 
-DELVE is an AI-powered educational quiz platform that brings structured knowledge assessment and document-based learning into a single, focused workspace. Built with Python, Flask and MySQL, it enables learners to practise through curated subject-specific question banks or generate personalised multiple-choice quizzes directly from their own study materials.
+DELVE is an interactive educational quiz platform that brings structured knowledge assessment and document-based learning into a single, focused workspace. Built with Python, Flask and MySQL, it enables learners to practise through curated subject-specific question banks or generate personalised multiple-choice quizzes directly from their own study materials.
 
 Rather than treating assessment as a simple exercise in recall, DELVE emphasises conceptual understanding, analytical reasoning and the ability to apply knowledge.
+
+## Live Demo
+
+[Visit DELVE](https://delve-production-1cba4640.up.railway.app/)
 
 ---
 
@@ -21,9 +25,7 @@ The platform offers two complementary learning experiences:
 
 Both workflows share a consistent quiz experience, including progress tracking, answer submission, automatic evaluation, detailed explanations and completed-attempt history.
 
-## Live Demo
 
-[Visit DELVE](https://delve-production-1cba4640.up.railway.app/)
 ---
 
 ## Core Features
