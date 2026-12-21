@@ -141,7 +141,7 @@ def quiz_attempt(quiz_id):
 
         return render_template( "quizzes/result.html",attempt=completed_attempt )
     
-    return render_template("quizzes/attempt.html", questions = attempted_questions)
+    return render_template("quizzes/attempt.html", questions = attempted_questions, quiz_id = quiz_id)
 
 
 @quizzes.route("/attempt/<int:quiz_id>/terminate", methods = ['POST'])
