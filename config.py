@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 from urllib.parse import quote_plus   #quote_plus() safely encodes special characters in your password so they don't break the database URL.

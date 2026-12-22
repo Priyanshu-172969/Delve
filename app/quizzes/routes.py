@@ -28,6 +28,7 @@ def create():
     selected_count = ""
     error = None
     success = None
+    
     if request.method == 'POST':
         selected_category = request.form.get("category", "").strip()
         selected_count = request.form.get("question_count","").strip()

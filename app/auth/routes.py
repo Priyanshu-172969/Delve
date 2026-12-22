@@ -2,10 +2,12 @@ from flask import Blueprint,render_template,request,redirect,url_for,flash
 from app.extensions import db
 from flask_login import login_user, logout_user, login_required
 from app.models import User
+
 auth = Blueprint("auth", __name__)
 
 @auth.route("/login", methods = ['GET','POST'])
 def login():
+
     if request.method == "POST":
         email = request.form.get("email","").strip()
         password = request.form.get("password","")
@@ -31,6 +33,7 @@ def login():
         
         login_user(user)
         return redirect(url_for("main.dashboard"))
+    
     return render_template("auth/login.html")
 
 
@@ -64,6 +67,7 @@ def register():
 
         flash("Registration successful! Please log in.", "success")         
         return redirect(url_for("auth.login"))
+    
     return render_template("auth/register.html")
 
 

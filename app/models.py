@@ -1,6 +1,6 @@
 from app.extensions import db, login_manager
 from flask_login import UserMixin
-from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash    # pronounce : verk-soyg
 from datetime import datetime
 
 class User(UserMixin, db.Model):
@@ -62,6 +62,7 @@ class QuizAttempt(db.Model):
 class QuizSession(db.Model):
 
     __tablename__ = "quiz_sessions"
+    
     id = db.Column(db.Integer, primary_key = True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"),nullable = False)
     quiz_data = db.Column(db.JSON, nullable = False)
