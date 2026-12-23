@@ -142,7 +142,7 @@ def complete_quiz(quiz_id, user_id, user_answers):
 
 
 def get_user_quiz_history(user_id):
-    history = QuizAttempt.query.filter_by(user_id = user_id).order_by(QuizAttempt.created_at.desc()).all()     
+    history = QuizAttempt.query.filter_by(user_id = user_id).order_by(QuizAttempt.created_at.desc()).limit(10)     
     return history 
 
 

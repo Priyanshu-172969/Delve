@@ -9,8 +9,6 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-if not GROQ_API_KEY:
-    raise ValueError("No valid API key present.")
 
 client = groq.Groq(api_key=GROQ_API_KEY)
 
@@ -18,14 +16,21 @@ class QuizGenerationError(Exception):
     """Raised when DELVE cannot generate a valid quiz."""
 
 
+
 def generate_quiz(source_text, question_count):
 
+    if not GROQ_API_KEY:
+        raise ValueError("No valid API key present.")
+    
+    
     # Validate question count before making an API request.
     if not isinstance(question_count, int) or isinstance(question_count, bool):
         raise ValueError("Question count must be an integer.")
+    
 
     if question_count not in [10, 20, 30]:
         raise ValueError("Question count must be 10, 20, or 30.")
+    
 
     # Validate study material.
     if not isinstance(source_text, str) or not source_text.strip():
@@ -41,7 +46,7 @@ def generate_quiz(source_text, question_count):
     request_schema["properties"]["questions"]["maxItems"] = question_count
 
     try:
-
+        # API Call region
         response = client.chat.completions.create (   # variable which stores the response of the AI
 
             model="openai/gpt-oss-120b",

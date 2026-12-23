@@ -1,6 +1,6 @@
 from pypdf import PdfReader
-from pypdf.errors import PdfReadError
 from docx import Document
+from pypdf.errors import PdfReadError
 from zipfile import BadZipFile
 from docx.opc.exceptions import PackageNotFoundError
 
@@ -9,6 +9,7 @@ ALLOWED_DOCUMENT_EXTENSIONS = {".pdf", ".docx", ".txt"}
 def is_allowed_document(filename):
     if not filename or "." not in filename:
         return False
+    
     extension = "." + filename.rsplit(".", 1)[1].lower()
     return extension in ALLOWED_DOCUMENT_EXTENSIONS
 
@@ -41,6 +42,7 @@ def extract_document_text(uploaded_file):
 
         except PdfReadError as error:
             raise ValueError("The PDF file is corrupted or unreadable.") from error
+        
 
     elif extension == ".docx":
         try:
@@ -68,9 +70,14 @@ def extract_document_text(uploaded_file):
         
     if not extracted_text:
         raise ValueError("No readable text found in the document.")
+
+    
     return extracted_text
     
 
 
 
 
+# - Original exception: PdfReadError.
+# - New exception: ValueError.
+# - from error : connects the two
