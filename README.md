@@ -2,6 +2,14 @@
 
 ### From Curiosity to Clarity.
 
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-Application-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Flask-Web%20Framework-000000?logo=flask&logoColor=white" alt="Flask" />
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/Groq-API-F55036?logo=groq&logoColor=white" alt="Groq API" />
+  <img src="https://img.shields.io/badge/Deployed%20on-Railway-8B5CF6?logo=railway&logoColor=white" alt="Deployed on Railway" />
+</p>
+
 **An intelligent learning environment designed to turn study material into meaningful assessment.**
 
 DELVE is an interactive educational quiz platform that brings structured knowledge assessment and document-based learning into a single, focused workspace. Built with Python, Flask and MySQL, it enables learners to practise through curated subject-specific question banks or generate personalised multiple-choice quizzes directly from their own study materials.
@@ -11,6 +19,13 @@ Rather than treating assessment as a simple exercise in recall, DELVE emphasises
 ## Live Demo
 
 [Visit DELVE](https://delve-production-1cba4640.up.railway.app/)
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/readme/homepage.webp" alt="DELVE public landing page with its graphite background, golden navigation actions and curiosity-to-clarity tagline" width="49%" />
+  <img src="assets/readme/document-quiz.webp" alt="DELVE document quiz page showing question-count selection and the study-document upload area" width="49%" />
+</p>
 
 ---
 
@@ -169,6 +184,22 @@ All Python dependencies and their pinned versions are maintained in `requirement
 
 DELVE follows a modular Flask architecture that separates application routing, authentication, database models and business logic.
 
+The diagram below shows how the browser, Flask layers, application services, database and document-generation integration fit together.
+
+```mermaid
+flowchart TD
+    Browser["Browser<br/>Jinja templates and JavaScript"] --> Flask["Flask application"]
+    Flask --> Blueprints["Main · Auth · Quizzes blueprints"]
+    Blueprints --> Services["Application services"]
+    Services --> Database[("MySQL database<br/>SQLAlchemy models")]
+    Services --> Documents["Document extraction<br/>PDF · DOCX · TXT"]
+    Documents --> Groq["Groq API<br/>Configured model"]
+    Groq --> Validation["Structured response validation"]
+    Validation --> Services
+```
+
+The built-in quiz workflow retrieves curated questions from MySQL. The document workflow extracts readable text, requests structured questions from Groq, validates the response and stores the resulting quiz session through the application services.
+
 The application is organised around three primary blueprints:
 
 - **Main:** Public landing page and authenticated dashboard.
@@ -239,9 +270,7 @@ DELVE/
 │   └── versions/
 │
 ├── tests/
-│   ├── __init__.py
-│   ├── test_auth.py
-│   └── test_quizzes.py
+│   └── __init__.py
 │
 ├── config.py
 ├── requirements.txt
@@ -569,22 +598,26 @@ The Flask development server should be used for local development, not as the pr
 
 ---
 
-## Current Scope and Future Considerations
+## Roadmap
 
-DELVE currently concentrates on the core learning and assessment lifecycle. Its implementation intentionally prioritises a focused feature set over a broad collection of secondary features.
+DELVE's next improvements are focused on making practice more continuous, measurable and reliable while keeping the existing Flask and MySQL architecture.
 
-The following areas remain outside the current scope or represent potential future improvements:
+### Planned
 
-- Automated test coverage for authentication and quiz workflows.
-- Historical question-by-question review from the quiz-history page.
-- Category-specific metadata for built-in quiz history records.
-- Continuous answer persistence during an active quiz.
+- **Resume unfinished quizzes:** Persist answers during an active session and let learners continue later.
+- **Review past attempts:** Open a completed quiz from History and revisit each question, selected answer and explanation.
+- **Learning insights:** Add useful dashboard metrics such as total attempts, average score and recent performance.
+- **Engineering reliability:** Introduce automated tests for authentication and quiz workflows, followed by continuous integration.
+- **Question-bank maintenance:** Add a repeatable, idempotent way to import and maintain the built-in question bank.
+
+### Later Considerations
+
 - Timed assessments.
 - Account recovery and additional authentication options.
-- Expanded document extraction support, including content stored in DOCX tables.
+- Expanded document extraction, including content stored in DOCX tables.
 - Further deployment hardening and operational monitoring.
 
-These areas can be developed independently without changing the fundamental architecture of the platform.
+These items describe potential future work, not features currently available in the application.
 
 ---
 
