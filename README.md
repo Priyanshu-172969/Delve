@@ -266,6 +266,11 @@ DELVE/
 │           ├── result.html
 │           └── history.html
 │
+├── assets/
+│   └── readme/
+│       ├── homepage.webp
+│       └── document-quiz.webp
+│
 ├── migrations/
 │   └── versions/
 │
