@@ -63,6 +63,24 @@
 
             <div class="collapse navbar-collapse dlv-nav-collapse" id="dlvNavMenu">
 
+                <!-- Homepage section navigation (shown only on homepage) -->
+                {% if request.endpoint == 'main.home' %}
+                <ul class="navbar-nav dlv-nav-links dlv-nav-links--home">
+                    <li class="nav-item">
+                        <a class="nav-link dlv-nav-link"
+                           href="#dlv-ways">Practice Modes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link dlv-nav-link"
+                           href="#dlv-features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link dlv-nav-link"
+                           href="#dlv-faq">FAQ</a>
+                    </li>
+                </ul>
+                {% endif %}
+
                 {% if current_user.is_authenticated %}
 
                     <ul class="navbar-nav dlv-nav-links">
@@ -122,6 +140,17 @@
     <!-- ============ Page content ============ -->
     <main id="dlv-main" class="dlv-main">
 
+        <!-- Homepage section navigation for mobile (shown only on homepage) -->
+        {% if request.endpoint == 'main.home' %}
+        <nav class="dlv-home-nav d-lg-none" aria-label="Page sections">
+            <ul class="dlv-home-nav-list">
+                <li><a href="#dlv-ways" class="dlv-home-nav-link">Practice Modes</a></li>
+                <li><a href="#dlv-features" class="dlv-home-nav-link">Features</a></li>
+                <li><a href="#dlv-faq" class="dlv-home-nav-link">FAQ</a></li>
+            </ul>
+        </nav>
+        {% endif %}
+
         {% with messages = get_flashed_messages(with_categories=True) %}
             {% if messages %}
                 <div class="dlv-container dlv-flash-region" aria-live="polite">
@@ -142,10 +171,94 @@
 
     <!-- ============ Footer ============ -->
     <footer class="dlv-footer">
+        {% if request.endpoint == 'main.home' %}
+        <!-- Expanded homepage footer -->
+        <div class="dlv-container">
+            <div class="dlv-footer-expanded">
+                <div class="row g-4 dlv-footer-grid">
+                    <!-- Column 1: EXPLORE -->
+                    <div class="col-lg-3 col-md-6">
+                        <h3 class="dlv-footer-heading">Explore</h3>
+                        <ul class="dlv-footer-links">
+                            <li>
+                                <a href="{{ url_for('quizzes.create') }}" class="dlv-footer-link">Built-in Quiz Bank</a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('quizzes.document_upload') }}" class="dlv-footer-link">Document Quiz</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: ON THIS PAGE -->
+                    <div class="col-lg-3 col-md-6">
+                        <h3 class="dlv-footer-heading">On this page</h3>
+                        <ul class="dlv-footer-links">
+                            <li><a href="#dlv-ways" class="dlv-footer-link">Practice Modes</a></li>
+                            <li><a href="#dlv-features" class="dlv-footer-link">Features</a></li>
+                            <li><a href="#dlv-steps" class="dlv-footer-link">How DELVE Works</a></li>
+                            <li><a href="#dlv-faq" class="dlv-footer-link">Frequently Asked Questions</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: ACCOUNT -->
+                    <div class="col-lg-3 col-md-6">
+                        <h3 class="dlv-footer-heading">Account</h3>
+                        <ul class="dlv-footer-links">
+                            {% if current_user.is_authenticated %}
+                                <li>
+                                    <a href="{{ url_for('main.dashboard') }}" class="dlv-footer-link">Dashboard</a>
+                                </li>
+                                <li>
+                                    <a href="{{ url_for('quizzes.history') }}" class="dlv-footer-link">Quiz History</a>
+                                </li>
+                            {% else %}
+                                <li>
+                                    <a href="{{ url_for('auth.login') }}" class="dlv-footer-link">Login</a>
+                                </li>
+                                <li>
+                                    <a href="{{ url_for('auth.register') }}" class="dlv-footer-link">Create Account</a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: PROJECT -->
+                    <div class="col-lg-3 col-md-6">
+                        <h3 class="dlv-footer-heading">Project</h3>
+                        <ul class="dlv-footer-links">
+                            <li>
+                                <a href="https://github.com/Priyanshu-172969/Delve" class="dlv-footer-link" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                            </li>
+                            <li>
+                                <a href="#dlv-hero" class="dlv-footer-link">Back to Top</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Footer bottom row -->
+                <hr class="dlv-footer-divider">
+                <div class="dlv-footer-bottom">
+                    <div class="dlv-footer-brand-group">
+                        <span class="dlv-footer-emblem" aria-hidden="true">
+                            <img src="{{ url_for('static', filename='images/delve-mark.svg') }}" alt="" width="28" height="28">
+                        </span>
+                        <div>
+                            <span class="dlv-footer-brand">DELVE</span>
+                            <span class="dlv-footer-tagline">EXPLORE <span class="dlv-tag-dot">•</span> LEARN <span class="dlv-tag-dot">•</span> GROW</span>
+                        </div>
+                    </div>
+                    <p class="dlv-footer-copyright">&copy; 2025 DELVE. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Compact footer for internal pages -->
         <div class="dlv-container dlv-footer-inner">
             <span class="dlv-footer-brand">DELVE</span>
             <span>From Curiosity to Clarity.</span>
         </div>
+        {% endif %}
     </footer>
 
     <!-- ============ Logout Confirmation Modal ============ -->
