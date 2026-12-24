@@ -1,23 +1,57 @@
 from pypdf import PdfReader
 from docx import Document
 from pypdf.errors import PdfReadError
-from zipfile import BadZipFile
+from zipfile import BadZipFile, ZipFile
 from docx.opc.exceptions import PackageNotFoundError
 
 ALLOWED_DOCUMENT_EXTENSIONS = {".pdf", ".docx", ".txt"}
+
+def validate_file_signature(uploaded_file, extension):
+
+    header = uploaded_file.stream.read(1024)
+    uploaded_file.stream.seek(0)
+
+    if extension == ".pdf" and b"%PDF-" not in header:
+        raise ValueError("Invalid PDF file")
+    
+    # The 'b' prefix represents bytes instead of a normal string.
+    # Uploaded files are read as raw bytes.
+    # b"%PDF-" is the characteristic PDF header marker.
+    # We check the actual file contents instead of trusting its extension.
+    # This is an initial file-format check, not a complete security check.
+    
+    if extension == ".docx":
+        try:
+            with ZipFile(uploaded_file.stream) as docx_archive:
+
+                contents = set(docx_archive.namelist())
+                required_parts = { "[Content_Types].xml", "word/document.xml"}
+
+                if not required_parts.issubset(contents):
+                    raise ValueError("Invalid Docx file")
+                        
+
+        except BadZipFile as error:
+            raise ValueError("Invalid Docx file") from error
+
+        finally:
+            uploaded_file.stream.seek(0)  
+
+    return True
+
 
 def is_allowed_document(filename):
     if not filename or "." not in filename:
         return False
     
     extension = "." + filename.rsplit(".", 1)[1].lower()
+   
     return extension in ALLOWED_DOCUMENT_EXTENSIONS
 
 
-
-
-def extract_document_text(uploaded_file):
-
+ 
+def extract_document_text(uploaded_file):  
+    
     filename = uploaded_file.filename
     
     if not is_allowed_document(filename):
@@ -26,6 +60,8 @@ def extract_document_text(uploaded_file):
         )
 
     extension = "." + filename.rsplit(".", 1)[1].lower()
+    
+    validate_file_signature(uploaded_file, extension)
 
     if extension == ".pdf":
         try:
@@ -74,6 +110,10 @@ def extract_document_text(uploaded_file):
     
     return extracted_text
     
+
+
+
+
 
 
 

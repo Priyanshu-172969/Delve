@@ -7,21 +7,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-
-
-client = groq.Groq(api_key=GROQ_API_KEY)
-
 class QuizGenerationError(Exception):
     """Raised when DELVE cannot generate a valid quiz."""
 
 
-
+client = None
 def generate_quiz(source_text, question_count):
 
-    if not GROQ_API_KEY:
-        raise ValueError("No valid API key present.")
-    
+    global client
+
     
     # Validate question count before making an API request.
     if not isinstance(question_count, int) or isinstance(question_count, bool):
@@ -35,6 +29,15 @@ def generate_quiz(source_text, question_count):
     # Validate study material.
     if not isinstance(source_text, str) or not source_text.strip():
         raise ValueError("Study material must be a non-empty string.")
+
+    
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+    if not GROQ_API_KEY:
+        raise QuizGenerationError("No valid API key present.")
+
+    if client is None:
+        client = groq.Groq(api_key=GROQ_API_KEY)  # activates the communication of groq with the unique users website interface
 
     
     expected_9_10 = question_count // 5
