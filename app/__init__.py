@@ -1,5 +1,5 @@
 
-from flask import Flask
+from flask import Flask, render_template,request
 from config import Config
 from app.extensions import db,migrate,login_manager, csrf, limiter       #look how to import functions from different files in python
 from werkzeug.middleware.proxy_fix import ProxyFix  
@@ -40,6 +40,22 @@ def create_app():
     app.register_blueprint(main)
     app.register_blueprint(auth, url_prefix = "/auth")
     app.register_blueprint(quizzes, url_prefix = "/quizzes")
+
+    @app.errorhandler(429)
+    def handle_rate_limit(error):
+
+        response = error.get_response()
+
+        if request.endpoint != "auth.login":
+            return response
+
+        response.set_data(
+            render_template("errors/429.html")
+        )
+
+        response.content_type = "text/html; charset=utf-8"
+
+        return response
 
     
     return app

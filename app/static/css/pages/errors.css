@@ -1,0 +1,167 @@
+/* ==========================================================================
+   DELVE  |  errors.css  |  Standalone Error Pages (errors/429.html)
+   Reuses Graphite, Silver & Warm Yellow design tokens and shared components
+   (.dlv-glass, .dlv-badge, .dlv-eyebrow, .dlv-btn, .dlv-brand-*) from style.css.
+   ========================================================================== */
+
+.dlv-page-error .dlv-main {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+}
+
+.dlv-error {
+    position: relative;
+    isolation: isolate;
+    flex: 1 0 auto;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(1.75rem, 5vw, 3.5rem) 1.25rem;
+}
+
+/* Soft ambient graphite-and-gold halo behind the card */
+.dlv-error::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(38rem 26rem at 50% 42%, rgba(255, 201, 60, 0.045), transparent 68%),
+        radial-gradient(46rem 30rem at 50% 50%, rgba(43, 45, 49, 0.30), transparent 72%);
+}
+
+.dlv-error-card {
+    width: 100%;
+    max-width: 31rem;
+    padding: clamp(2rem, 4.8vw, 3rem) clamp(1.5rem, 4.2vw, 2.75rem);
+    border-radius: var(--dlv-radius-xl);
+    text-align: center;
+    animation: dlv-blur-in 0.55s var(--dlv-ease) both;
+}
+
+/* Non-interactive centered brand lockup */
+.dlv-error-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    max-width: 100%;
+}
+
+.dlv-error-brand .dlv-brand-symbol img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.dlv-error-brand .dlv-brand-text-group {
+    text-align: left;
+}
+
+.dlv-error-rule {
+    width: 100%;
+    height: 1px;
+    margin: 1.75rem 0;
+    border: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--dlv-line-strong) 22%,
+        var(--dlv-line-strong) 78%,
+        transparent 100%
+    );
+}
+
+.dlv-error-status {
+    margin-bottom: 1.25rem;
+}
+
+.dlv-error-status .dlv-badge {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+    padding: 0.34rem 0.85rem;
+}
+
+.dlv-error-eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--dlv-muted);
+}
+
+.dlv-error-title {
+    margin: 0 0 0.95rem;
+    font-family: var(--dlv-font-display);
+    font-size: clamp(2.15rem, 5vw, 2.95rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    color: var(--dlv-text-strong);
+    text-wrap: balance;
+}
+
+.dlv-error-desc {
+    max-width: 40ch;
+    margin: 0 auto 2rem;
+    color: var(--dlv-text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    text-wrap: balance;
+}
+
+.dlv-error-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.dlv-error-cta {
+    width: 100%;
+    max-width: 21rem;
+    min-height: 3.25rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dlv-error-cta:hover .dlv-error-cta-arrow {
+        transform: translateX(-3px);
+    }
+}
+
+.dlv-error-motto {
+    margin: 1.75rem 0 0;
+    font-family: var(--dlv-font-display);
+    font-style: italic;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    color: var(--dlv-faint);
+}
+
+@media (max-width: 479.98px) {
+    .dlv-error {
+        padding: 1.25rem 0.9rem;
+    }
+
+    .dlv-error-card {
+        border-radius: var(--dlv-radius-lg);
+        padding: 1.85rem 1.25rem;
+    }
+
+    .dlv-error-rule {
+        margin: 1.4rem 0;
+    }
+
+    .dlv-error-cta {
+        white-space: normal;
+        text-align: center;
+        padding-inline: 1.25rem;
+        font-size: 0.96rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dlv-error-card {
+        animation: none;
+    }
+}

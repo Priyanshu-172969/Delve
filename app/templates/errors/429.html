@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/delve-mark.svg') }}">
+    <title>Too Many Login Attempts | DELVE</title>
+    <meta name="description" content="For your security, DELVE temporarily limits repeated login attempts from the same connection.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/errors.css') }}">
+</head>
+<body class="dlv-body dlv-page-error">
+
+    <main id="dlv-main" class="dlv-main">
+        <section class="dlv-error" aria-labelledby="dlv-error-title">
+            <div class="dlv-error-card dlv-glass">
+
+                <!-- Non-interactive brand lockup (single navigation action lives below) -->
+                <div class="dlv-error-brand">
+                    <span class="dlv-brand-symbol" aria-hidden="true">
+                        <img src="{{ url_for('static', filename='images/delve-emblem.svg') }}"
+                             alt=""
+                             width="140"
+                             height="140">
+                    </span>
+                    <span class="dlv-brand-divider" aria-hidden="true"></span>
+                    <span class="dlv-brand-text-group">
+                        <span class="dlv-brand-name">Delve</span>
+                        <span class="dlv-brand-tagline">EXPLORE <span class="dlv-tag-dot">&bull;</span> LEARN <span class="dlv-tag-dot">&bull;</span> GROW</span>
+                    </span>
+                </div>
+
+                <hr class="dlv-error-rule" aria-hidden="true">
+
+                <div class="dlv-error-status">
+                    <span class="dlv-badge dlv-badge--accent dlv-badge--mono">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <polyline points="12 7 12 12 15 14"/>
+                        </svg>
+                        <span>HTTP 429 &middot; Temporary Limit</span>
+                    </span>
+                </div>
+
+                <p class="dlv-eyebrow dlv-error-eyebrow">Security Notice</p>
+
+                <h1 class="dlv-error-title" id="dlv-error-title">Too Many Login Attempts</h1>
+
+                <p class="dlv-error-desc">
+                    For your security, DELVE temporarily limits repeated login attempts from the same connection. Please wait a little before trying again.
+                </p>
+
+                <div class="dlv-error-actions">
+                    <a href="{{ url_for('main.home') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg dlv-error-cta">
+                        <svg class="dlv-btn-arrow dlv-error-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        <span>Return to DELVE Homepage</span>
+                    </a>
+                </div>
+
+                <p class="dlv-error-motto">From Curiosity to Clarity.</p>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
