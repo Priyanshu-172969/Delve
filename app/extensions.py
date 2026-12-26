@@ -1,3 +1,4 @@
+import os
 from flask import request
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
@@ -13,13 +14,13 @@ csrf = CSRFProtect()
 
 
 def get_client_ip():
-    client_ip = request.headers.get("X-Real_IP") or request.remote_addr
+    client_ip = request.headers.get("X-Real-IP") or request.remote_addr
     #request.headers.get("X-Real-IP"): Retrieves the visitor's IP supplied by Railway.
     #request.remote_addr: Provides a fallback, particularly useful when testing locally.
     return client_ip
 
 
-limiter = Limiter( key_func = get_client_ip, storage_uri= "memory://")   #get_client_ip = Passing a function(not calling) : "Whenever you need to identify the visitor, call this function."
+limiter = Limiter( key_func = get_client_ip, storage_uri= os.getenv("RATELIMIT_STORAGE_URI","memory://"))   #get_client_ip = Passing a function(not calling) : "Whenever you need to identify the visitor, call this function."
 
 
 # 1. key_func = get_client_ip

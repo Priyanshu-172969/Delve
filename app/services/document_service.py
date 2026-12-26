@@ -3,8 +3,15 @@ from docx import Document
 from pypdf.errors import PdfReadError
 from zipfile import BadZipFile, ZipFile
 from docx.opc.exceptions import PackageNotFoundError
+from docx.text.paragraph import Paragraph
+from docx.table import Table
+
+
 
 ALLOWED_DOCUMENT_EXTENSIONS = {".pdf", ".docx", ".txt"}
+MAX_PDF_PAGES = 100
+MAX_EXTRACTED_TEXT_CHARS = 500000
+MAX_DOC_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
 
 def validate_file_signature(uploaded_file, extension):
 
@@ -13,6 +20,7 @@ def validate_file_signature(uploaded_file, extension):
 
     if extension == ".pdf" and b"%PDF-" not in header:
         raise ValueError("Invalid PDF file")
+    
     
     # The 'b' prefix represents bytes instead of a normal string.
     # Uploaded files are read as raw bytes.
@@ -23,12 +31,26 @@ def validate_file_signature(uploaded_file, extension):
     if extension == ".docx":
         try:
             with ZipFile(uploaded_file.stream) as docx_archive:
-
+                                                                                              
                 contents = set(docx_archive.namelist())
+
+                uncompressed_size = sum(
+                    file_info.file_size
+                    for file_info in docx_archive.infolist()   
+                )
+
+                #- infolist() retrieves information about every file inside the ZIP archive.
+                # - file_info.file_size gives the uncompressed size of an individual file.
+                # - sum() adds the sizes of all those files.
+
+                if uncompressed_size > MAX_DOC_UNCOMPRESSED_BYTES:
+                    raise ValueError("DOCX file exceeds the allowed uncompressed size.")
+
                 required_parts = { "[Content_Types].xml", "word/document.xml"}
 
                 if not required_parts.issubset(contents):
                     raise ValueError("Invalid Docx file")
+
                         
 
         except BadZipFile as error:
@@ -69,6 +91,10 @@ def extract_document_text(uploaded_file):
 
             if reader.is_encrypted:
                 raise ValueError("Password-protected PDFs are not supported")
+
+            if len(reader.pages) > MAX_PDF_PAGES:
+                raise ValueError("PDF exceeds the allowed page limit.")
+            
             else:
                 extracted_text = []
                 for page in reader.pages:
@@ -80,16 +106,40 @@ def extract_document_text(uploaded_file):
             raise ValueError("The PDF file is corrupted or unreadable.") from error
         
 
+
     elif extension == ".docx":
         try:
             document = Document(uploaded_file.stream)
             extracted_text = []
-            for paragraph in document.paragraphs:
-                extracted_text.append(paragraph.text)
+
+            for block in document.iter_inner_content():
+
+                if isinstance(block, Paragraph):
+                    extracted_text.append(block.text)
+
+                elif isinstance(block, Table):
+                    for row in block.rows:
+                        cell_texts = []
+
+                        for cell in row.cells:
+                            cleaned_text = cell.text.strip()
+                            cell_texts.append(cleaned_text)
+
+                        row_text = " | ".join(cell_texts)
+
+                        extracted_text.append(row_text)  
+
+                    # Result
+
+                    #Term | Definition
+                    #DNA | Genetic material
+                    #RNA | Ribonucleic acid
+
             extracted_text = "\n".join(extracted_text).strip()
 
         except (BadZipFile, PackageNotFoundError) as error:
             raise ValueError("The DOCX file is corrupted or unreadable.") from error
+ 
 
 
 
@@ -106,6 +156,9 @@ def extract_document_text(uploaded_file):
         
     if not extracted_text:
         raise ValueError("No readable text found in the document.")
+
+    if len(extracted_text) > MAX_EXTRACTED_TEXT_CHARS:
+        raise ValueError("Extracted document text exceeds the allowed limit.")
 
     
     return extracted_text
