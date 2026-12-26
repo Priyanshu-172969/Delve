@@ -110,6 +110,16 @@
             return;
         }
 
+        // Use the individual CSS `translate` property so it composes with any
+        // existing `transform` used for positioning, hover lift, or active scale.
+        if (
+            typeof CSS === "undefined" ||
+            typeof CSS.supports !== "function" ||
+            !CSS.supports("translate", "0px")
+        ) {
+            return;
+        }
+
         const maxShift = 4;
 
         items.forEach((el) => {
@@ -122,11 +132,11 @@
                 const dy = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
                 const x = Math.max(-1, Math.min(1, dx)) * maxShift;
                 const y = Math.max(-1, Math.min(1, dy)) * maxShift;
-                el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+                el.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
             });
 
             el.addEventListener("pointerleave", () => {
-                el.style.transform = "";
+                el.style.translate = "";
             });
         });
     }
@@ -395,6 +405,7 @@
         const allowedExtensions = ["pdf", "docx", "txt"];
         const maxFileSize = 9 * 1024 * 1024;
         let currentErrorMessage = "";
+        let isValidatingFile = false;
         let isSubmitting = false;
         let confirmedBypass = false;
 
@@ -440,7 +451,7 @@
         function updateReadiness() {
             const selectedCount = form.querySelector('input[name="question_count"]:checked');
             const hasAttachedFile = Boolean(documentInput.files && documentInput.files.length > 0);
-            const isReady = Boolean(selectedCount && hasAttachedFile && !currentErrorMessage);
+            const isReady = Boolean(selectedCount && hasAttachedFile && !currentErrorMessage && !isValidatingFile);
 
             if (generateButton) {
                 generateButton.disabled = !isReady;
@@ -450,7 +461,9 @@
 
             if (docHint) {
                 docHint.classList.toggle("is-ready", isReady);
-                if (isReady) {
+                if (isValidatingFile) {
+                    docHint.textContent = "Checking PDF file\u2026";
+                } else if (isReady) {
                     docHint.textContent = "Ready to prepare your quiz.";
                 } else if (!selectedCount) {
                     docHint.textContent = "Select a question count to continue.";
@@ -461,6 +474,7 @@
         }
 
         function resetFileSelection(keepError) {
+            isValidatingFile = false;
             documentInput.value = "";
             uploadZone.classList.remove("dlv-is-hidden");
             filePreview.classList.add("dlv-is-hidden");
@@ -527,7 +541,8 @@
             updateReadiness();
         }
 
-        function displaySelectedFile(file) {
+        async function displaySelectedFile(file) {
+            isValidatingFile = false;
             showError("");
 
             // Only show a selected preview if the underlying form input genuinely holds the file.
@@ -555,6 +570,41 @@
                 showError("This file is larger than the 9 MB maximum.");
                 resetFileSelection(true);
                 return;
+            }
+
+            // Validate the actual PDF signature before displaying the file preview.
+            if (extension === "pdf") {
+                isValidatingFile = true;
+                updateReadiness();
+
+                try {
+                    const headerBuffer = await file.slice(0, 1024).arrayBuffer();
+                    const header = new TextDecoder().decode(headerBuffer);
+
+                    // Ignore outdated validation if the user selected another file.
+                    if (!documentInput.files || documentInput.files[0] !== file) {
+                        return;
+                    }
+
+                    if (!header.includes("%PDF-")) {
+                        isValidatingFile = false;
+                        showError("This file is not a valid PDF. Please choose a genuine PDF document.");
+                        resetFileSelection(true);
+                        return;
+                    }
+
+                    isValidatingFile = false;
+                } catch (_error) {
+                    // Ignore outdated validation errors if the user selected another file.
+                    if (!documentInput.files || documentInput.files[0] !== file) {
+                        return;
+                    }
+
+                    isValidatingFile = false;
+                    showError("Unable to read this file. Please choose another document.");
+                    resetFileSelection(true);
+                    return;
+                }
             }
 
             const upperExt = extension.toUpperCase();
@@ -702,7 +752,7 @@
 
             if (modalConfirm) {
                 modalConfirm.addEventListener("click", () => {
-                    if (isSubmitting || !documentInput.files || !documentInput.files.length) {
+                    if (isSubmitting || isValidatingFile || !documentInput.files || !documentInput.files.length) {
                         return;
                     }
                     isSubmitting = true;
@@ -755,6 +805,11 @@
 
         form.addEventListener("submit", (event) => {
             if (confirmedBypass) {
+                return;
+            }
+            if (isValidatingFile) {
+                event.preventDefault();
+                updateReadiness();
                 return;
             }
             if (!documentInput.files || !documentInput.files.length || currentErrorMessage) {

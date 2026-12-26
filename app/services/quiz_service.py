@@ -7,7 +7,7 @@
 
 
 from app.extensions import db
-from app.models import QuizSession, QuizAttempt, Question
+from app.models import QuizSession, QuizAttempt, Question, utc_now
 from datetime import datetime
 
 def create_quiz_session(user_id, quiz_data, source_filename, source_type, question_count):  #This function takes quiz_data and creates a QuizSession database record.
@@ -120,7 +120,7 @@ def complete_quiz(quiz_id, user_id, user_answers):
         
         session.user_answers = user_answers
         session.status = "completed"
-        session.completed_at = datetime.utcnow()
+        session.completed_at = utc_now()
 
         # 3. Create a completed QuizAttempt.
         attempt = QuizAttempt(
@@ -142,7 +142,7 @@ def complete_quiz(quiz_id, user_id, user_answers):
 
 
 def get_user_quiz_history(user_id):
-    history = QuizAttempt.query.filter_by(user_id = user_id).order_by(QuizAttempt.created_at.desc()).all()     
+    history = QuizAttempt.query.filter_by(user_id = user_id).order_by(QuizAttempt.created_at.desc()).limit(10)     
     return history 
 
 

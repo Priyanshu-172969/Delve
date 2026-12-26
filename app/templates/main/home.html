@@ -6,7 +6,7 @@
 
 {% block content %}
 
-<section class="dlv-hero" aria-labelledby="dlv-hero-title">
+<section class="dlv-hero" id="dlv-hero" aria-labelledby="dlv-hero-title">
 
     <!-- Unified Graphite Atmosphere + Cursor-Reactive Particle Mesh -->
     <div class="dlv-hero-bg" aria-hidden="true">
@@ -66,7 +66,7 @@
 </section>
 
 <!-- Two ways to practise -->
-<section class="dlv-section" aria-labelledby="dlv-ways-title">
+<section class="dlv-section" id="dlv-ways" aria-labelledby="dlv-ways-title">
     <div class="dlv-container dlv-container--narrow">
         <header class="dlv-section-head text-center mb-5" data-dlv-reveal>
             <span class="dlv-eyebrow dlv-eyebrow--accent">How it works</span>
@@ -114,7 +114,7 @@
 </section>
 
 <!-- Process -->
-<section class="dlv-section dlv-section--tint" aria-labelledby="dlv-steps-title">
+<section class="dlv-section dlv-section--tint" id="dlv-steps" aria-labelledby="dlv-steps-title">
     <div class="dlv-container dlv-container--narrow">
         <header class="dlv-section-head text-center mb-5" data-dlv-reveal>
             <span class="dlv-eyebrow">The process</span>
@@ -160,6 +160,139 @@
                     <p class="dlv-text-muted small mb-0">See your score immediately, read clear explanations and keep track of past attempts.</p>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Compact Feature Showcase -->
+<section class="dlv-section" id="dlv-features" aria-labelledby="dlv-features-title">
+    <div class="dlv-container dlv-container--narrow">
+        <header class="dlv-section-head text-center mb-5" data-dlv-reveal>
+            <span class="dlv-eyebrow dlv-eyebrow--accent">Capabilities</span>
+            <h2 class="dlv-page-title" id="dlv-features-title">Built for focused practice</h2>
+        </header>
+
+        <div class="row g-4" data-dlv-reveal>
+            <div class="col-lg-3 col-md-6">
+                <article class="dlv-feature-card dlv-glass text-center">
+                    <div class="dlv-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                        </svg>
+                    </div>
+                    <h3 class="dlv-feature-title">Five Core Subjects</h3>
+                    <p class="dlv-feature-desc">Practise Genetics, Molecular Biology, Microbiology, Biochemistry and Bioinformatics.</p>
+                </article>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <article class="dlv-feature-card dlv-glass text-center">
+                    <div class="dlv-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 3 14 8 19 8"/>
+                            <line x1="9" y1="13" x2="15" y2="13"/>
+                            <line x1="9" y1="17" x2="13" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3 class="dlv-feature-title">Your Own Study Material</h3>
+                    <p class="dlv-feature-desc">Upload PDF, DOCX or TXT material to create a document-based quiz.</p>
+                </article>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <article class="dlv-feature-card dlv-glass text-center">
+                    <div class="dlv-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <line x1="8" y1="9" x2="16" y2="9"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                            <line x1="8" y1="17" x2="12" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3 class="dlv-feature-title">Flexible Quiz Lengths</h3>
+                    <p class="dlv-feature-desc">Choose an assessment containing 10, 20 or 30 questions.</p>
+                </article>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <article class="dlv-feature-card dlv-glass text-center">
+                    <div class="dlv-feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="dlv-feature-title">Review and Learn</h3>
+                    <p class="dlv-feature-desc">Review your score, answers and explanations, and revisit previous attempts through Quiz History.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Accordion -->
+<section class="dlv-section dlv-section--tint" id="dlv-faq" aria-labelledby="dlv-faq-title">
+    <div class="dlv-container dlv-container--narrow">
+        <header class="dlv-section-head text-center mb-5" data-dlv-reveal>
+            <span class="dlv-eyebrow dlv-eyebrow--accent">Support</span>
+            <h2 class="dlv-page-title" id="dlv-faq-title">Frequently Asked Questions</h2>
+        </header>
+
+        <div class="dlv-faq-list" data-dlv-reveal>
+            <details class="dlv-faq-item">
+                <summary class="dlv-faq-question">
+                    <span>Which subjects can I practise on DELVE?</span>
+                    <svg class="dlv-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </summary>
+                <div class="dlv-faq-answer">
+                    <p>DELVE currently offers five biotechnology subjects: Genetics, Molecular Biology, Microbiology, Biochemistry and Bioinformatics.</p>
+                </div>
+            </details>
+            <details class="dlv-faq-item">
+                <summary class="dlv-faq-question">
+                    <span>Can I create quizzes from my own study material?</span>
+                    <svg class="dlv-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </summary>
+                <div class="dlv-faq-answer">
+                    <p>Yes. You can upload one PDF, DOCX or TXT document and use its content to create a multiple-choice quiz.</p>
+                </div>
+            </details>
+            <details class="dlv-faq-item">
+                <summary class="dlv-faq-question">
+                    <span>How many questions can I choose?</span>
+                    <svg class="dlv-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </summary>
+                <div class="dlv-faq-answer">
+                    <p>You can select an assessment containing 10, 20 or 30 questions.</p>
+</div>
+            </details>
+            <details class="dlv-faq-item">
+                <summary class="dlv-faq-question">
+                    <span>Is there a timer while attempting a quiz?</span>
+                    <svg class="dlv-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </summary>
+                <div class="dlv-faq-answer">
+                    <p>No. You can answer at your own pace, skip questions and return to them before submitting.</p>
+                </div>
+            </details>
+            <details class="dlv-faq-item">
+                <summary class="dlv-faq-question">
+                    <span>What happens after I submit a quiz?</span>
+                    <svg class="dlv-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </summary>
+                <div class="dlv-faq-answer">
+                    <p>You receive your result and can review your answers and their explanations. Previous attempts can also be accessed through Quiz History.</p>
+                </div>
+            </details>
         </div>
     </div>
 </section>

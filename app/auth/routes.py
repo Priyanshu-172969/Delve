@@ -1,11 +1,12 @@
 from flask import Blueprint,render_template,request,redirect,url_for,flash
-from app.extensions import db
+from app.extensions import db, limiter
 from flask_login import login_user, logout_user, login_required
 from app.models import User
 
 auth = Blueprint("auth", __name__)
 
 @auth.route("/login", methods = ['GET','POST'])
+@limiter.limit("5 per minute", methods = ['POST'])
 def login():
 
     if request.method == "POST":
@@ -20,14 +21,14 @@ def login():
         if user is None:
             return render_template(
                     "auth/login.html",
-                    error="Account not found. Please Register first.",
+                    error="Invalid email or password.", # Dont let hackers discover which email addresses have registered accounts on DELVE
                     email=email
             )
         
         if not user.check_password(password):
             return render_template(
                 "auth/login.html",
-                error="Incorrect password.",
+                error="Invalid email or password.",
                 email=email
             )
         

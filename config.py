@@ -16,10 +16,8 @@ class Config:
 
     SQLALCHEMY_DATABASE_URI =  f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-
     SESSION_COOKIE_SECURE = (
     os.getenv("SESSION_COOKIE_SECURE", "False").lower() == "true"
     )
-
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
