@@ -12,7 +12,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 # 4. Flask sees HTTP and might mistakenly think the original visitor also used HTTP.
 # 5. ProxyFix reads Railway's trusted X-Forwarded-Proto header and tells Flask that the original connection was HTTPS
 
-def create_app():
+def create_app(test_config = None):
 
     app = Flask(__name__)
 
@@ -22,6 +22,9 @@ def create_app():
     # - x_for=0: Don't trust forwarded client IP information because we aren't configuring that functionality right now.
 
     app.config.from_object(Config)
+
+    if test_config is not None:
+        app.config.update(test_config)
 
     db.init_app(app)
     csrf.init_app(app)
@@ -56,6 +59,9 @@ def create_app():
         response.content_type = "text/html; charset=utf-8"
 
         return response
+
+
+
 
     
     return app
