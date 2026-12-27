@@ -11,12 +11,15 @@ def app():
 
     test_app = create_app({
         "TESTING" : True,
-        "SQL_ALCHEMY_DATABASE_URI" : "sqlite:///:memory:",
+        "SQLALCHEMY_DATABASE_URI" : "sqlite:///:memory:",
         "SECRET_KEY" : "test_secret_key",
         "WTF_CSRF_ENABLED" : False,
         "RATELIMIT_ENABLED" : False
 
     })
+
+    # Safety check: tests must never connect to MySQL.
+    assert test_app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite:")
 
     with test_app.app_context():
         db.create_all()       #	Creates database tables
