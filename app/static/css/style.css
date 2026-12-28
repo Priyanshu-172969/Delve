@@ -1652,6 +1652,7 @@ body.dlv-body::before {
    9. LANDING PAGE (main/home.html) — Antigravity-Inspired Cursor Mesh
    Refined, premium entrance timeline (fully settled in ~1.3s)
    ========================================================================== */
+
 .dlv-page-home .dlv-main {
     padding-top: 0;
 }
@@ -1664,6 +1665,7 @@ body.dlv-body::before {
     z-index: 10;
 }
 
+
 .dlv-hero {
     position: relative;
     isolation: isolate;
@@ -1675,6 +1677,7 @@ body.dlv-body::before {
     overflow: hidden;
     text-align: center;
 }
+
 
 /* Unified Hero Background Plate + Canvas 2D Cursor-Reactive Mesh */
 .dlv-hero-bg {
@@ -1768,8 +1771,8 @@ body.dlv-body::before {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    animation: dlv-char-in 0.85s var(--dlv-ease) both;
-    animation-delay: calc(0.12s + var(--i, 0) * 0.055s);
+    animation: dlv-char-in 1.1s var(--dlv-ease) both;
+    animation-delay: calc(0.3s + var(--i, 0) * 0.10s);
 }
 
 .dlv-hero-tagline {
@@ -1811,7 +1814,7 @@ body.dlv-body::before {
     margin: 0 0 0.85rem;
 }
 
-.dlv-hero-eyebrow .dlv-eyebrow {
+/* .dlv-hero-eyebrow .dlv-eyebrow {
     margin: 0;
     padding: 0.42rem 1rem;
     font-size: 0.66rem;
@@ -1821,7 +1824,7 @@ body.dlv-body::before {
     border-radius: 999px;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-}
+} */
 
 /* Subtle section wash between below-the-fold sections */
 .dlv-section--tint {

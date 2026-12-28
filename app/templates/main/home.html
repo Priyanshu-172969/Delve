@@ -6,6 +6,8 @@
 
 {% block content %}
 
+
+
 <section class="dlv-hero" id="dlv-hero" aria-labelledby="dlv-hero-title">
 
     <!-- Unified Graphite Atmosphere + Cursor-Reactive Particle Mesh -->
@@ -17,12 +19,15 @@
     <div class="dlv-hero-inner">
 
         <!-- Wordmark: masked letter-by-letter reveal -->
+        <strong>
         <h1 class="dlv-hero-title" id="dlv-hero-title">
             <span class="visually-hidden">DELVE</span>
             <span aria-hidden="true">
                 <span class="dlv-char-mask"><span class="dlv-char" style="--i: 0;">D</span></span><span class="dlv-char-mask"><span class="dlv-char" style="--i: 1;">E</span></span><span class="dlv-char-mask"><span class="dlv-char" style="--i: 2;">L</span></span><span class="dlv-char-mask"><span class="dlv-char" style="--i: 3;">V</span></span><span class="dlv-char-mask"><span class="dlv-char" style="--i: 4;">E</span></span>
             </span>
         </h1>
+        </strong>
+
 
         <!-- Tagline -->
         <p class="dlv-hero-tagline">
@@ -32,21 +37,18 @@
             <span class="dlv-word dlv-word--accent" style="--i: 3;">Clarity.</span>
         </p>
 
-        <p class="dlv-hero-eyebrow">
-            <span class="dlv-eyebrow dlv-eyebrow--accent">Focused Practice for Curiosity</span>
-        </p>
-
         <p class="dlv-hero-desc">
-            Master five core biotechnology subjects, or upload your own 
+            Master five core Biotechnology subjects, or upload your own 
             PDF, DOCX or TXT notes to generate personalized multiple-choice questions.
         </p>
 
         <!-- Primary call to action -->
         <div class="dlv-hero-cta">
             {% if current_user.is_authenticated %}
-                <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet>
+                <a href="{{ url_for('quizzes.create') }}" class="dlv-btn dlv-btn--primary dlv-btn--lg" data-dlv-magnet> 
+                     <!-- dlv-btn, dlv-btn--primary and dlv-btn--lg are user created names -> "This is equivalent to assigning three different CSS classes to the same element. -->
                     <span>Start Exploring</span>
-                    <svg class="dlv-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="dlv-btn-arrow" viewBox="0 0 24 24 " fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"/>
                         <polyline points="12 5 19 12 12 19"/>
                     </svg>
@@ -64,6 +66,9 @@
 
     </div>
 </section>
+
+
+
 
 <!-- Two ways to practise -->
 <section class="dlv-section" id="dlv-ways" aria-labelledby="dlv-ways-title">
@@ -84,7 +89,7 @@
                         </svg>
                     </span>
                     <h3 class="dlv-action-title">Built-in Quiz Bank</h3>
-                    <p class="dlv-action-desc">Practise five core biotechnology subjects using questions selected from our curated question bank.</p>
+                    <h5 class="dlv-action-desc">Practise five core biotechnology subjects using questions selected from our curated question bank.</h5>
                     <span class="dlv-action-go">
                         Open quiz bank
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -246,7 +251,7 @@
                     </svg>
                 </summary>
                 <div class="dlv-faq-answer">
-                    <p>DELVE currently offers five biotechnology subjects: Genetics, Molecular Biology, Microbiology, Biochemistry and Bioinformatics.</p>
+                    <p>DELVE currently offers five Biotechnology subjects: Genetics, Molecular Biology, Microbiology, Biochemistry and Bioinformatics.</p>
                 </div>
             </details>
             <details class="dlv-faq-item">
@@ -296,6 +301,7 @@
         </div>
     </div>
 </section>
+
 
 <!-- Closing CTA -->
 <section class="dlv-section" aria-labelledby="dlv-cta-title">

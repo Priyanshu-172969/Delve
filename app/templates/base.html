@@ -7,7 +7,9 @@
     {{ csrf_meta_tag() }}
 
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/delve-mark.svg') }}">
+
     <title>{% block title %}DELVE | From Curiosity to Clarity.{% endblock %}</title>
+
     <meta name="description" content="{% block meta_description %}DELVE is a study platform. Practise with built-in biotechnology quizzes or upload your own documents to generate personalized multiple-choice questions.{% endblock %}">
     <meta property="og:title" content="{% block og_title %}DELVE | From Curiosity to Clarity.{% endblock %}">
     <meta property="og:description" content="{% block og_description %}Practise with built-in biotechnology quizzes or upload your own documents to generate personalized multiple-choice questions.{% endblock %}">
@@ -27,6 +29,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
     {% block head_extra %}{% endblock %}
+
 </head>
 <body class="dlv-body {% block body_class %}{% endblock %}">
 
@@ -294,6 +297,8 @@
         </div>
     </div>
 
+
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
     {% block scripts %}{% endblock %}

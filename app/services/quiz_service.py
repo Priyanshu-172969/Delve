@@ -87,6 +87,7 @@ def grade_quiz(quiz_data, user_answers):
         raise ValueError("Answers must be provided in form of a list")
     
     questions = quiz_data["questions"]
+    
     if len(user_answers) != len(questions):
         raise ValueError("Answer count does not match question count")
     
