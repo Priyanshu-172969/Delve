@@ -66,6 +66,7 @@ def save_quiz_answers(quiz_id, user_id, user_answers):
     db.session.commit()
     return session
 
+
 def terminate_quiz_session(quiz_id, user_id):
     user_session = get_quiz_session_for_user(quiz_id, user_id)
 
