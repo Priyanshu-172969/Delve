@@ -11,9 +11,15 @@ from app.services.quiz_service import (
     get_questions_by_category,
     prepare_quiz_data
 )
+from app.services.document_service import is_allowed_document
 import pytest
 from app.extensions import db
 from app.models import User, QuizSession, QuizAttempt, Question
+
+
+
+
+
 
 def test_grade_quiz_counts_correct_and_unanswered_answers():
 
@@ -234,7 +240,7 @@ def test_get_attempt_questions_hides_correct_answers():
     assert len(question) == 1
     assert "question" in question[0]
     assert "options" in  question[0]
-    assert "correct_options" not in question[0]
+    assert "correct_option" not in question[0]
     assert "explanation" not in question[0]
 
 
@@ -818,4 +824,6 @@ def test_prepare_quiz_data_handles_empty_question_list():
     assert quiz_data == {
         "questions": []
     }
+
+
 

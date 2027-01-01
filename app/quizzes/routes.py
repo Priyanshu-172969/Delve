@@ -57,7 +57,7 @@ def create():
 @quizzes.route("/history")
 @login_required
 def history():
-    quiz_history = get_user_quiz_history(current_user.id)
+    quiz_history = get_user_quiz_history(current_user.id).all()
     return render_template("quizzes/history.html", quiz_history = quiz_history)
 
 
